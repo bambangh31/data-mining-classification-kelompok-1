@@ -1,0 +1,8 @@
+{
+  "model": "NGBoost default make_models",
+  "features": "direct clinical",
+  "folds": 5,
+  "seed": 42,
+  "threshold": "max F1 on 20% patient-grouped inner holdout of each training fold; same model scores held-out fold",
+  "test_evaluated": false
+}
