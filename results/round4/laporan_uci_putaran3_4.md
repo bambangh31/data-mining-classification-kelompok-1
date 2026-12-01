@@ -284,6 +284,19 @@ NGBoost (fitur klinis langsung) pada 5-fold CV berbasis pasien yang sama dengan 
 | LightGBM leaf-wise (Putaran 4) | 0,699 | 0,262 | 0,253 | - |
 | Stacking Stack_NonNeg_FE4 | 0,701 | 0,267 | 0,256 | 31,4% |
 
+Percobaan peningkatan lanjutan pada 5-fold CV berbasis pasien yang sama, memakai skor OOF Putaran 4 (src/uci_oof_blend_check.py dan src/uci_history_features_stack2.py). Bobot dan ambang dipilih dari fold lain.
+
+| Metode | Precision | Recall | F1 | ROC-AUC | AP |
+| --- | --- | --- | --- | --- | --- |
+| Stack_NonNeg_FE4 (referensi) | 25,08% | 41,99% | 31,40% | 0,7009 | 0,2666 |
+| Rata-rata persentil 8 model dasar | 23,53% | 45,47% | 31,00% | 0,6998 | 0,2609 |
+| Rata-rata persentil 4 stacker | 25,17% | 41,83% | 31,43% | 0,7012 | 0,2674 |
+| NNLS pada logit 8 model dasar | 25,02% | 40,99% | 31,05% | 0,6998 | 0,2669 |
+| Tingkat 2: skor stacking + LightGBM | 24,76% | 42,18% | 31,19% | 0,6998 | 0,2625 |
+| Tingkat 2 + 32 fitur riwayat pasien baru | 23,98% | 43,91% | 30,95% | 0,6996 | 0,2635 |
+
+Tidak ada metode yang melampaui stacking Putaran 4 di luar noise antar fold (sekitar 1 poin F1). Fitur riwayat baru menurunkan AP di 5/5 fold. Plafon valid pada data ini sekitar F1 31%, dan TabPFN belum diuji.
+
 ### 8.2 Diagnostik praktik tidak valid
 
 Diagnostik satu split 80/20 dengan LightGBM, ambang dipilih pada set uji sehingga sedikit optimistis. Skenario B-E tidak valid dan hanya demonstrasi (src/uci_invalid_practices_demo.py).

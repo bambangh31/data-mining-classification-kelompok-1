@@ -126,6 +126,23 @@ TARGET80_NGB_CV = [
     ["LightGBM leaf-wise (Putaran 4)", "0,699", "0,262", "0,253", "-"],
     ["Stacking Stack_NonNeg_FE4", "0,701", "0,267", "0,256", "31,4%"],
 ]
+TARGET80_LATE_NOTE = (
+    "Percobaan peningkatan lanjutan pada 5-fold CV berbasis pasien yang sama, memakai skor OOF Putaran 4 "
+    "(src/uci_oof_blend_check.py dan src/uci_history_features_stack2.py). Bobot dan ambang dipilih dari fold lain."
+)
+TARGET80_LATE = [
+    ["Metode", "Precision", "Recall", "F1", "ROC-AUC", "AP"],
+    ["Stack_NonNeg_FE4 (referensi)", "25,08%", "41,99%", "31,40%", "0,7009", "0,2666"],
+    ["Rata-rata persentil 8 model dasar", "23,53%", "45,47%", "31,00%", "0,6998", "0,2609"],
+    ["Rata-rata persentil 4 stacker", "25,17%", "41,83%", "31,43%", "0,7012", "0,2674"],
+    ["NNLS pada logit 8 model dasar", "25,02%", "40,99%", "31,05%", "0,6998", "0,2669"],
+    ["Tingkat 2: skor stacking + LightGBM", "24,76%", "42,18%", "31,19%", "0,6998", "0,2625"],
+    ["Tingkat 2 + 32 fitur riwayat pasien baru", "23,98%", "43,91%", "30,95%", "0,6996", "0,2635"],
+]
+TARGET80_LATE_CONCLUSION = (
+    "Tidak ada metode yang melampaui stacking Putaran 4 di luar noise antar fold (sekitar 1 poin F1). "
+    "Fitur riwayat baru menurunkan AP di 5/5 fold. Plafon valid pada data ini sekitar F1 31%, dan TabPFN belum diuji."
+)
 TARGET80_DIAG_NOTE = (
     "Diagnostik satu split 80/20 dengan LightGBM, ambang dipilih pada set uji sehingga sedikit optimistis. "
     "Skenario B-E tidak valid dan hanya demonstrasi (src/uci_invalid_practices_demo.py)."
@@ -927,6 +944,7 @@ Tabel lengkap memuat evaluasi `Stack_LogReg_FE4` pada ambang 0,165. [Audit subgr
         "### 8.1 Percobaan tambahan di CPU\n\n" + format_md_table(TARGET80_TRIALS) +
         "\n" + TARGET80_NGB_NOTE + "\n\n" + format_md_table(TARGET80_NGB) +
         "\n" + TARGET80_NGB_CV_NOTE + "\n\n" + format_md_table(TARGET80_NGB_CV) +
+        "\n" + TARGET80_LATE_NOTE + "\n\n" + format_md_table(TARGET80_LATE) + "\n" + TARGET80_LATE_CONCLUSION + "\n" +
         "\n### 8.2 Diagnostik praktik tidak valid\n\n" + TARGET80_DIAG_NOTE + "\n\n" + format_md_table(TARGET80_DIAG) +
         "\n### 8.3 Kesimpulan\n\n" + TARGET80_CONCLUSION + "\n"
     )
@@ -1189,6 +1207,10 @@ def build_pdf_report(r3_cv, r3_test, r4_cv, r4_test, tab_json, sub_df, followup)
         Spacer(1, 6),
         Paragraph(TARGET80_NGB_CV_NOTE, B),
         make_table(TARGET80_NGB_CV, [6.0 * cm, 2.2 * cm, 2.0 * cm, 3.8 * cm, 3.4 * cm]),
+        Spacer(1, 6),
+        Paragraph(TARGET80_LATE_NOTE, B),
+        make_table(TARGET80_LATE, [6.2 * cm, 2.2 * cm, 2.2 * cm, 2.2 * cm, 2.3 * cm, 2.1 * cm]),
+        Paragraph(TARGET80_LATE_CONCLUSION, B),
     ]))
     story.append(KeepTogether([
         Paragraph("8.2 Diagnostik praktik tidak valid", H2),
