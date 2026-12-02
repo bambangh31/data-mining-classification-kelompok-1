@@ -1,7 +1,7 @@
 # PyTorch CUDA disediakan runtime GPU Colab dan dipakai melalui system-site-packages.
 # aeon hanya untuk reproduksi historis Rotation Forest; eksperimen aktif tidak memerlukannya.
 numpy==2.3.4
-pandas==2.3.3
+pandas==3.1.1
 scipy==1.16.3
 scikit-learn==1.7.2
 joblib==1.5.2
