@@ -1,3 +1,18 @@
+# Eksperimen aktif
+
+Untuk mencoba **seluruh 124.208 baris train sesudah ROS**, gunakan
+`05_colab_full_train.ipynb` dan `output/colab-full/colab_full_project.zip`.
+Konfigurasi ini memakai TabPFN 3.5 Fast, membutuhkan GPU serta akses bobot
+melalui akun Prior Labs. [Panduan Colab](../docs/colab.md).
+
+Gunakan `03_four_models.ipynb` untuk Baseline prior, NGBoost, LightGBM dan
+TabPFN + oversampling. Notebook Week 11 memuat reproduksi historis.
+Panduan: [empat model](../docs/four-models.md).
+
+Untuk Google Colab GPU, gunakan `04_colab_gpu.ipynb` dengan paket
+`output/colab/colab_project.zip`. Notebook melatih empat model dan memakai
+subset 5.000 baris train sebelum ROS untuk TabPFN. Ikuti [langkah Colab](../docs/colab.md).
+
 # Notebook
 
 Buat notebook ketika eksplorasi atau coding dimulai. Rencana penamaan:

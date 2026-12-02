@@ -1,0 +1,32 @@
+{
+  "precision_floor": 0.2167,
+  "seed": 42,
+  "outer_folds": 5,
+  "threshold_inner_folds": 3,
+  "focus": "number_inpatient = 0",
+  "focus_rows": 56659,
+  "focus_positives": 4853,
+  "device": "cpu",
+  "holdout_evaluated": false,
+  "fe4_parameters": {
+    "device_type": "cpu",
+    "n_estimators": 700,
+    "learning_rate": 0.015,
+    "num_leaves": 45,
+    "max_depth": 7,
+    "min_child_samples": 130,
+    "subsample": 0.82,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_alpha": 1.0,
+    "reg_lambda": 8.0,
+    "min_split_gain": 0.1,
+    "n_jobs": 6,
+    "verbosity": -1,
+    "objective": "binary",
+    "random_state": 42
+  },
+  "fe4_features": "Round 4 clinical and longitudinal features with fold-trained one-hot encoding",
+  "threshold_tie_break": "Higher threshold for equal F1",
+  "model_selection": "Highest constrained F1, then highest precision, on inner out-of-fold scores"
+}

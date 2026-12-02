@@ -1,0 +1,13 @@
+{
+  "source_sha256": "b70f5c1f928479bd90a9ed4364bf700f15ddbc8b47069e34e45c490c8b7cbf04",
+  "seed": 42,
+  "train_rows_before_ros": 500,
+  "train_rows_after_ros": 886,
+  "validation_rows": 1489,
+  "validation_positives": 146,
+  "validation_patients": 1045,
+  "test_evaluated": false,
+  "validation_subset": "First holdout of 10 stratified patient-grouped folds.",
+  "threshold": "Crossfit metrics use F1 cutoffs from complementary patient-grouped folds.",
+  "tabpfn": "v2 CPU, one estimator; both variants use identical ROS rows."
+}

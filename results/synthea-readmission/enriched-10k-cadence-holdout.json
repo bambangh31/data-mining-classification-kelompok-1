@@ -1,0 +1,197 @@
+{
+  "source": {
+    "source_sha256": "559757dc849f4361a328f456d2c0a20c6df72419068321c753c6be787161e937",
+    "total_patients": 12352,
+    "encounters": 321528,
+    "latest_start": "2020-05-27T19:46:05Z",
+    "eligible_episodes": 828,
+    "eligible_patients": 291,
+    "positive_episodes": 224,
+    "positive_patients": 34,
+    "overlap_with_10k_source_patients_removed": 0,
+    "excluded": {
+      "death_during_followup": 91,
+      "death_at_discharge": 52,
+      "cutoff": 4
+    }
+  },
+  "seed_split": {
+    "holdout": 1729,
+    "validation": 1730
+  },
+  "splits": {
+    "train": {
+      "patients": 174,
+      "positive_patients": 20,
+      "episodes": 506,
+      "positive_episodes": 151,
+      "patient_ids_sha256": "d790251a4f2935a6298ee55c54d7cfa58f67c95c5cb3cef835baf9de1e47c5fa"
+    },
+    "validation": {
+      "patients": 58,
+      "positive_patients": 7,
+      "episodes": 157,
+      "positive_episodes": 24,
+      "patient_ids_sha256": "7bc7b44fd2b17a481a6fdf95dd48121381be16c3803d1d1c2ee099595b94528c"
+    },
+    "test": {
+      "patients": 59,
+      "positive_patients": 7,
+      "episodes": 165,
+      "positive_episodes": 49,
+      "patient_ids_sha256": "3c838aa18d4f64b36769a6ea0e2e2023888dc1cb9ef6b7435e6ab0758f9e7f8a"
+    }
+  },
+  "models": {
+    "NGBoost": {
+      "variant": "full-standard",
+      "threshold": 0.6975393760670486,
+      "validation": {
+        "accuracy": 0.8662420382165605,
+        "balanced_accuracy": 0.75031328320802,
+        "precision": 0.56,
+        "recall": 0.5833333333333334,
+        "f1": 0.5714285714285714,
+        "roc_auc": 0.8634085213032582,
+        "average_precision": 0.6438744694173806,
+        "brier_score": 0.11249975630491227,
+        "log_loss": 0.39535994542290415,
+        "tn": 122.0,
+        "fp": 11.0,
+        "fn": 10.0,
+        "tp": 14.0
+      },
+      "test": {
+        "accuracy": 0.7272727272727273,
+        "balanced_accuracy": 0.5584975369458128,
+        "precision": 0.7,
+        "recall": 0.14285714285714285,
+        "f1": 0.23728813559322035,
+        "roc_auc": 0.8560872624912034,
+        "average_precision": 0.6644167857127643,
+        "brier_score": 0.15253961688305573,
+        "log_loss": 0.4752854225492008,
+        "tn": 113.0,
+        "fp": 3.0,
+        "fn": 42.0,
+        "tp": 7.0
+      },
+      "first_eligible_stay": {
+        "accuracy": 0.9661016949152542,
+        "balanced_accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.7192982456140351,
+        "average_precision": 0.11781609195402298,
+        "brier_score": 0.03443101796199966,
+        "log_loss": 0.2180875326458236,
+        "tn": 57.0,
+        "fp": 0.0,
+        "fn": 2.0,
+        "tp": 0.0
+      },
+      "train_rows_after_sampling": 506,
+      "features": [
+        "age",
+        "male",
+        "duration",
+        "priors_total",
+        "priors_30",
+        "priors_90",
+        "priors_365",
+        "emergency_365",
+        "visits_365",
+        "diagnoses",
+        "days_since_diabetes",
+        "gap_last",
+        "gap_median",
+        "gap_below_30_count",
+        "previous_readmission_fraction",
+        "same_admission_type_365",
+        "same_reason_365",
+        "current_code",
+        "current_reason",
+        "previous_code",
+        "hba1c",
+        "creatinine",
+        "glucose"
+      ]
+    },
+    "LightGBM": {
+      "variant": "full-regularized",
+      "threshold": 0.6799123250428732,
+      "validation": {
+        "accuracy": 0.8853503184713376,
+        "balanced_accuracy": 0.7786654135338346,
+        "precision": 0.625,
+        "recall": 0.625,
+        "f1": 0.625,
+        "roc_auc": 0.8659147869674186,
+        "average_precision": 0.5613343219384209,
+        "brier_score": 0.11026125974858163,
+        "log_loss": 0.34629412913155727,
+        "tn": 124.0,
+        "fp": 9.0,
+        "fn": 9.0,
+        "tp": 15.0
+      },
+      "test": {
+        "accuracy": 0.7393939393939394,
+        "balanced_accuracy": 0.578905700211119,
+        "precision": 0.75,
+        "recall": 0.1836734693877551,
+        "f1": 0.29508196721311475,
+        "roc_auc": 0.8384940182969739,
+        "average_precision": 0.6652091490227069,
+        "brier_score": 0.15713201817703754,
+        "log_loss": 0.47098158530202194,
+        "tn": 113.0,
+        "fp": 3.0,
+        "fn": 40.0,
+        "tp": 9.0
+      },
+      "first_eligible_stay": {
+        "accuracy": 0.9661016949152542,
+        "balanced_accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.6228070175438596,
+        "average_precision": 0.12439024390243902,
+        "brier_score": 0.03307827859868758,
+        "log_loss": 0.14592132594960075,
+        "tn": 57.0,
+        "fp": 0.0,
+        "fn": 2.0,
+        "tp": 0.0
+      },
+      "train_rows_after_sampling": 506,
+      "features": [
+        "age",
+        "male",
+        "duration",
+        "priors_total",
+        "priors_30",
+        "priors_90",
+        "priors_365",
+        "emergency_365",
+        "visits_365",
+        "diagnoses",
+        "days_since_diabetes",
+        "gap_last",
+        "gap_median",
+        "gap_below_30_count",
+        "previous_readmission_fraction",
+        "same_admission_type_365",
+        "same_reason_365",
+        "current_code",
+        "current_reason",
+        "previous_code",
+        "hba1c",
+        "creatinine",
+        "glucose"
+      ]
+    }
+  }
+}

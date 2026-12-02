@@ -1,0 +1,37 @@
+{
+  "source_archive_sha256": "571eb76d25b33d4139645f67cf2109050751227913f51c04ddc1520ae97fcf94",
+  "validation_thresholds_sha256": "38976f8c2c38fdaa1428d8725d153e2c616950e20f8fe20477e736a9fb6bd95a",
+  "model_sha256": {
+    "Dummy_prior": "98eadb5888c96caa2eb8cb8d38ca336f5abc1ba293f8f1de57bf100f53784b86",
+    "NGBoost": "e7ea604060cfb8413b62cb5047d70557564600c872c1d5861087e34da6addd64",
+    "LightGBM": "8de993acda51dc753a8cd9a2e394008264e24e836685f1643a66c599b9da74c8",
+    "TabPFN": "c27bab935b3123d1323f7b42e5a48a7587381cd1494fbb105b9d05c9ddea1f69"
+  },
+  "adapter_sha256": "34fb2e7d01964f0c7f1b91d6b47fcd434c793ba67c255e7225340358e0e887c3",
+  "thresholds": {
+    "Dummy_prior": 0.5,
+    "NGBoost": 0.13155364993386212,
+    "LightGBM": 0.16105677514464514,
+    "TabPFN": 0.002141358330845833
+  },
+  "split_counts": {
+    "train": {
+      "rows": 70071,
+      "patients": 49307
+    },
+    "validation": {
+      "rows": 15065,
+      "patients": 10566
+    },
+    "test": {
+      "rows": 14978,
+      "patients": 10566
+    }
+  },
+  "patient_overlap": {
+    "train/validation": 0,
+    "train/test": 0,
+    "validation/test": 0
+  },
+  "historical_test_reuse": "Week 12 previously evaluated the UCI test partition."
+}

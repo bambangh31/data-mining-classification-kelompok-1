@@ -423,7 +423,7 @@
   "scope": "Stored Week 10-12 results and Week 13 revision; no new model training or test evaluation.",
   "hash_method": "SHA-256 of UTF-8 text with universal newline normalization",
   "sources": {
-    "requirements.txt": "5563731f001b65267d47c4b676a56e4f13a10c41e9df204e586d7a11035c5122",
+    "requirements.txt": "1cf2cc6d8557b1b6fb9c14279364a3fff3d29f9f5ce2e18d0be0d6613214a091",
     "results/dataset/admin_code_dictionary.csv": "219f4cdce9c8e045e8058c885ba8f140a1640738e53c523f527659f52671cebf",
     "results/dataset/data_dictionary.csv": "6160e06edf54954f0b86eb314dbcda77f3c625adfb99ae8c58b0fc8c0a19d104",
     "results/dataset/data_preview.csv": "98f9abfd3d80dd1569d5f475aa59725b78ebea3ec2fa21baab82aeccf35bbb82",
@@ -442,10 +442,10 @@
     "results/week-12/test/calibration.csv": "028c173d9441df702b126840b60da5c80c086600fca5ddceef96fa43a4e3bfdf",
     "results/week-12/test/error_groups.csv": "35a6333555a7fff61f4a2e510b8a5cbd29657617cb4d6de6c346cba1b146f303",
     "results/week-12/test/metrics.csv": "f006fd5f28d7808670579e31f3fa58946cc07767ccac15844a583cdba52d0c11",
-    "src/mining.py": "66805a354abec93801c980a0f1c41939a351313442f5a9623415b14f1a09360f",
+    "src/mining.py": "90128b5d3f4bdd01733b66b6aa6ad7a0ff66f3a7a6847b0a8d2d1e2290c710c9",
     "src/preprocess.py": "a17859b57a325cb84af2feb4103dd3f012da87c9248e89eb08d6330c9ee66ed3",
     "src/profile_data.py": "6fafba16f8f3d30aa4ebf0f47cf170f6a9652115981986619490610d99592429",
-    "src/revision.py": "7613bbc7575238527fda4156a00a057a5813dd4feaa54d4c07999c5a161c669a",
+    "src/revision.py": "9e734802111ebc3dd03245f31622a105048b05fb05430434dfe363bea5509018",
     "src/revision_thresholds.py": "04ae0303425fb1236c60348622977207a135959ce1a40ddb9bc9407a721d58e9",
     "src/week12.py": "7ee36dc3c62bd1c7e218017977a504ab319c5761036e502f8a7150503244c58e"
   }

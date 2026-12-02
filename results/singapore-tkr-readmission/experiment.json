@@ -1,0 +1,20 @@
+{
+  "source_doi": "10.5061/dryad.73250",
+  "sha256": "d8c96d5ec981c4ee0a5bf0aa53c2e7646063f7da9faa0ecbc2118ffeea7f4739",
+  "seed": 42,
+  "cohort": "Unilateral elective knee arthroplasty admissions with documented diabetes",
+  "outcome": "Surgery-related readmission on days 1–29 after discharge",
+  "source_unilateral_positives": 42,
+  "visits": 450,
+  "patients": 442,
+  "positives": 8,
+  "fold_positives": [
+    2,
+    2,
+    2,
+    2
+  ],
+  "threshold": "Validation F1 maximization in each fold",
+  "ngboost_minibatch_frac": 1.0,
+  "tabpfn": "v2 CPU, one estimator, train-only ROS"
+}

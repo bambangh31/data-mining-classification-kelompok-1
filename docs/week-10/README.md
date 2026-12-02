@@ -1,3 +1,5 @@
+> Catatan riwayat: dokumen ini memuat eksperimen terdahulu. Eksperimen aktif telah mengganti Rotation Forest dengan LightGBM dan menambah TabPFN + oversampling. Lihat [protokol empat model](../four-models.md); angka historis di bawah bukan hasil kedua model baru.
+
 # Week 10 — dataset, karakteristik, BOD dan algoritma
 
 Dokumen siap baca: [PDF week 10](../laporan/week-10-data-mining-kelompok-1.pdf).

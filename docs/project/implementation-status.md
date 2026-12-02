@@ -1,5 +1,12 @@
 # Status implementasi Classification
 
+Pembaruan model 17 November 2026: eksperimen aktif kini terdiri dari Baseline
+prior, NGBoost, LightGBM dan TabPFN v2 dengan RandomOverSampler. Kode dan
+notebook tersedia; lihat [protokol empat model](../four-models.md) dan status
+hasil aktual di `results/four-models-cpu/experiment.json`. TabPFN pada CPU memakai
+subset 500 baris train sebelum ROS; model lain menggunakan seluruh train.
+Bagian di bawah mencatat implementasi dan hasil historis.
+
 Pembaruan: 14 November 2026. Status berikut membedakan fondasi repo dari
 pekerjaan analisis yang belum dilakukan.
 

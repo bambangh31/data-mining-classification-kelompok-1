@@ -1,0 +1,83 @@
+{
+  "dataset": "Lucerne Cantonal Hospital public minimal dataset",
+  "source": "https://doi.org/10.5061/dryad.70rxwdbxw",
+  "source_sha256": "9ef1b726e0de1247b07f07bad88e2a09237901261dbe6cf1e7b3f9d2e07cd991",
+  "target": "Outcome_Readmission_within_30days",
+  "cohort": "General inpatients; no diabetes indicator or patient ID in public file.",
+  "split": "Stratified by outcome, 70/15/15. Publication describes first stay per patient; independent ID-based verification is not possible with the public file.",
+  "seed": 42,
+  "records": 23116,
+  "positive": 1181,
+  "splits": {
+    "train": {
+      "rows": 16181,
+      "positive": 827
+    },
+    "validation": {
+      "rows": 3467,
+      "positive": 177
+    },
+    "test": {
+      "rows": 3468,
+      "positive": 177
+    }
+  },
+  "source_features": [
+    "Age",
+    "Residence_before_admission",
+    "Admission_type",
+    "Referring_party",
+    "Treatment_type",
+    "Insurance",
+    "Discharge_decision",
+    "Residence_after_discharge",
+    "Current_LOS_Groups",
+    "Number_Past_Hospital_Admissions",
+    "Number_Past_ED_Visits_Subsequent_HospitalStay",
+    "Number_Past_ED_AmbulantVisits",
+    "Number_Past_ED_Visits_Total",
+    "Ten_Days_LOS_Prior_Stay",
+    "Dx_Cancer",
+    "Dx_Electrolyte_Disorder",
+    "Dx_Deficiency_Anemia",
+    "Dx_Renal_Failure",
+    "Dx_Drug_Abuse",
+    "Hemoglobin_Low_Total",
+    "Calcium_Low_Total",
+    "BUN_High_Total",
+    "Creatinine_High_Total",
+    "PO4_Tested_Total",
+    "INR_High_TOTAL",
+    "On_Anticoagulants_Total",
+    "On_NSAIDS_Total",
+    "On_Corticosteroids_Total",
+    "On_Corticosteroids_Total_Mild",
+    "On_Antipsychotics_Total",
+    "On_Ulcer_Medications_Total",
+    "Number_Medications",
+    "Imaging_Orders",
+    "ECG_Order",
+    "Restraining_Order",
+    "Charlson_Comorbidity_Index"
+  ],
+  "encoded_feature_count": 64,
+  "excluded_columns": {
+    "EPIC": "published risk score",
+    "SQLAPE": "published risk score",
+    "LACEp_Prob_REG": "published risk score",
+    "Future_Scheduled_Appointments": "availability at discharge not verified in the public extract",
+    "Care_after_discharge": "availability at discharge not verified in the public extract",
+    "Case_Mix_Effective": "billing measure with unverified availability at discharge"
+  },
+  "preprocessing": "Age and stay interval midpoints, median imputation and one-hot encoding fit on train.",
+  "threshold_rule": "Maximum positive-class F1 on validation, higher threshold breaks ties; applied unchanged to test.",
+  "tabpfn": "v2, one estimator on CPU, stratified train-only subset of 500 before ROS.",
+  "versions": {
+    "openpyxl": "3.1.5",
+    "scikit-learn": "1.7.2",
+    "ngboost": "0.5.11",
+    "lightgbm": "4.7.0",
+    "tabpfn": "10.1.0",
+    "torch": "2.15.0"
+  }
+}

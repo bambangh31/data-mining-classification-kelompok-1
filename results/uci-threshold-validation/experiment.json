@@ -1,0 +1,10 @@
+{
+  "archive_sha256": "571eb76d25b33d4139645f67cf2109050751227913f51c04ddc1520ae97fcf94",
+  "rows": 15065,
+  "positives": 1659,
+  "patients": 10566,
+  "folds": 5,
+  "seed": 42,
+  "test_evaluated": false,
+  "method": "Frozen Colab model scores. Each validation patient's cutoff is selected using the other four validation folds."
+}

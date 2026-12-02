@@ -1,3 +1,5 @@
+> Catatan riwayat: dokumen ini memuat eksperimen terdahulu. Eksperimen aktif telah mengganti Rotation Forest dengan LightGBM dan menambah TabPFN + oversampling. Lihat [protokol empat model](../four-models.md); angka historis di bawah bukan hasil kedua model baru.
+
 # Klasifikasi Rawat Inap Ulang Pasien Diabetes Menggunakan NGBoost dan Rotation Forest serta Evaluasi Random Oversampling
 
 Bambang Herlambang (5803024019), Benedictus Erlangga (5803024011), Robertus Geraldyn Alexandro Gabeler (5803024025)

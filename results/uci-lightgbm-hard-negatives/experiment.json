@@ -1,0 +1,14 @@
+{
+  "data_sha256": "b70f5c1f928479bd90a9ed4364bf700f15ddbc8b47069e34e45c490c8b7cbf04",
+  "seed": 42,
+  "fit_rows": 56127,
+  "calibration_rows": 13944,
+  "validation_rows": 15065,
+  "negative_fit_rows": 49775,
+  "hard_negative_rows": 12116,
+  "hard_negative_weight": 3.0,
+  "scoring_folds": 3,
+  "method": "Negatives at or above maximum-F1 cutoff in patient-grouped out-of-fold fit scores.",
+  "thresholds": "Both cutoffs selected using a separate patient-held-out portion of training.",
+  "test_evaluated": false
+}

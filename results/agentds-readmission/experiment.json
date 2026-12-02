@@ -1,0 +1,38 @@
+{
+  "source": "https://huggingface.co/datasets/lainmn/AgentDS-Healthcare",
+  "revision": "6572edf244c4836040449d571c36d910b283702c",
+  "file_sha256": {
+    "admissions_train.csv": "013fb8e604189865fd0a9c7079e59a77657e057a34d85aa91d01650f6cbe9518",
+    "patients.csv": "af4e35de59cec91dd8dc6d0ff0894b5f03b473efa8bbc18f1496fef43745d1bd"
+  },
+  "synthetic": true,
+  "source_labeled_admissions": 5000,
+  "cohort": "Primary diagnosis DiabetesComp",
+  "target": "readmit_30d as published; exact elapsed days unavailable in the feature table",
+  "splits": {
+    "train": {
+      "rows": 951,
+      "patients": 831,
+      "positive": 395
+    },
+    "validation": {
+      "rows": 208,
+      "patients": 178,
+      "positive": 88
+    },
+    "test": {
+      "rows": 213,
+      "patients": 179,
+      "positive": 95
+    }
+  },
+  "split_seed": 42,
+  "threshold_selection": "Maximum F1 in validation",
+  "tabpfn": {
+    "version": "v2",
+    "estimators": 1,
+    "device": "cpu",
+    "rows_before_ros": 500,
+    "rows_after_ros": 584
+  }
+}

@@ -1,3 +1,5 @@
+> Catatan riwayat: dokumen ini memuat eksperimen terdahulu. Eksperimen aktif telah mengganti Rotation Forest dengan LightGBM dan menambah TabPFN + oversampling. Lihat [protokol empat model](four-models.md); angka historis di bawah bukan hasil kedua model baru.
+
 # Kandidat algoritma untuk arah paper
 
 Penelusuran dan revisi: 3 November 2026. NGBoost dan Rotation Forest dipilih

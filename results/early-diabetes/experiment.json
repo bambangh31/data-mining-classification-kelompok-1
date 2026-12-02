@@ -1,0 +1,42 @@
+{
+  "dataset": "UCI Early Stage Diabetes Risk Prediction",
+  "source_url": "https://archive.ics.uci.edu/static/public/529/early+stage+diabetes+risk+prediction+dataset.zip",
+  "license": "CC BY 4.0",
+  "doi": "10.24432/C5VG8H",
+  "csv_sha256": "7889d9d0beb7dd1ccc58da99f72763f16afb259b5dbbaa086f8195366ff66137",
+  "raw_rows": 520,
+  "unique_rows_used": 251,
+  "features": [
+    "Age",
+    "Gender",
+    "Polyuria",
+    "Polydipsia",
+    "sudden weight loss",
+    "weakness",
+    "Polyphagia",
+    "Genital thrush",
+    "visual blurring",
+    "Itching",
+    "Irritability",
+    "delayed healing",
+    "partial paresis",
+    "muscle stiffness",
+    "Alopecia",
+    "Obesity"
+  ],
+  "positive_rows": 173,
+  "negative_rows": 78,
+  "outer_folds": 5,
+  "seed": 42,
+  "threshold_fixed_before_evaluation": 0.5,
+  "tabpfn_checkpoint": "v2",
+  "tabpfn_estimators": 4,
+  "tabpfn_ros": "fold train only",
+  "versions": {
+    "scikit-learn": "1.7.2",
+    "lightgbm": "4.7.0",
+    "ngboost": "0.5.11",
+    "tabpfn": "10.1.0",
+    "torch": "2.15.0"
+  }
+}

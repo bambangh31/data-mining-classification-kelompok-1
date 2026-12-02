@@ -1,3 +1,5 @@
+> Catatan riwayat: dokumen ini memuat eksperimen terdahulu. Eksperimen aktif telah mengganti Rotation Forest dengan LightGBM dan menambah TabPFN + oversampling. Lihat [protokol empat model](../four-models.md); angka historis di bawah bukan hasil kedua model baru.
+
 # Week 12 — Tuning ambang dan evaluasi uji
 
 Week 12 menggunakan preprocessing dan model terlatih Week 11. Target positif

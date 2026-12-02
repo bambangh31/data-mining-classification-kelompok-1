@@ -1,0 +1,26 @@
+{
+  "data_sha256": "b70f5c1f928479bd90a9ed4364bf700f15ddbc8b47069e34e45c490c8b7cbf04",
+  "seed": 42,
+  "parameters": {
+    "objective": "binary",
+    "n_estimators": 500,
+    "learning_rate": 0.03,
+    "num_leaves": 31,
+    "min_child_samples": 40,
+    "colsample_bytree": 0.9,
+    "reg_lambda": 1.0,
+    "random_state": 42,
+    "n_jobs": 2,
+    "verbosity": -1
+  },
+  "fit_rows": 56127,
+  "calibration_rows": 13944,
+  "validation_rows": 15065,
+  "focal_initial_margins": {
+    "focal_gamma_1": -1.156459075091182,
+    "focal_gamma_2": -0.7683451700001783
+  },
+  "focal_class_weights": "equal",
+  "thresholds": "Locked on a patient-held-out part of UCI training.",
+  "test_evaluated": false
+}

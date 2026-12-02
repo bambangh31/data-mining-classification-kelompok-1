@@ -1,3 +1,10 @@
+[Draf IMRAD UCI dan HDHI](artikel-imrad-uci-hdhi.md) memuat tabel perbandingan
+tiga model pada dua dataset yang dapat diunduh langsung.
+
+[Draf IMRAD eksperimen tiga model](artikel-imrad-tiga-model.md) memuat evaluasi
+uji UCI dengan ambang dari validasi serta pilot HDHI dan Zigong. Bagian di
+bawah mendokumentasikan artikel Week 15 tentang NGBoost dan Rotation Forest.
+
 # Artikel Week 15
 
 Artikel bahasa Indonesia sudah disusun dengan struktur IMRAD, abstrak,

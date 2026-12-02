@@ -1,0 +1,599 @@
+{
+  "source_audit": {
+    "patient_rows": 12352,
+    "encounters": 321528,
+    "inpatient_rows": 9584,
+    "inpatient_patients": 4024,
+    "invalid_inpatient_dates": 0,
+    "merged_rows": 739,
+    "inpatient_episodes": 8845,
+    "diabetes_patients": 839,
+    "diabetes_patients_any_inpatient": 405,
+    "latest_start_day": "2020-05-27",
+    "primary": {
+      "patients_positive_at_first_stay": 13,
+      "positive_followup_first_record_descriptions": {
+        "Encounter for problem": 215,
+        "Hospital admission for isolation (procedure)": 2,
+        "Inpatient stay (finding)": 3,
+        "Screening surveillance (regime/therapy)": 1,
+        "Admission to intensive care unit (procedure)": 2,
+        "Hospital admission": 1
+      },
+      "counts": {
+        "index_candidates": 975,
+        "death_within_30_without_readmission": 91,
+        "before_diabetes": 101,
+        "death_by_discharge": 52,
+        "short_observation": 4
+      },
+      "rows": 828,
+      "patients": 291,
+      "positives": 224,
+      "positive_patients": 34,
+      "positive_stays_per_positive_patient": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        4,
+        4,
+        4,
+        5,
+        6,
+        7,
+        7,
+        7,
+        7,
+        7,
+        8,
+        8,
+        8,
+        8,
+        8,
+        9,
+        9,
+        9,
+        10,
+        13,
+        14,
+        14,
+        16,
+        18
+      ]
+    },
+    "earlier_cutoff": {
+      "patients_positive_at_first_stay": 13,
+      "positive_followup_first_record_descriptions": {
+        "Encounter for problem": 213,
+        "Hospital admission for isolation (procedure)": 2,
+        "Inpatient stay (finding)": 3,
+        "Screening surveillance (regime/therapy)": 1,
+        "Admission to intensive care unit (procedure)": 2,
+        "Hospital admission": 1
+      },
+      "counts": {
+        "index_candidates": 975,
+        "short_observation": 46,
+        "death_within_30_without_readmission": 91,
+        "before_diabetes": 101,
+        "death_by_discharge": 47
+      },
+      "rows": 791,
+      "patients": 261,
+      "positives": 222,
+      "positive_patients": 34,
+      "positive_stays_per_positive_patient": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        4,
+        4,
+        4,
+        5,
+        6,
+        6,
+        7,
+        7,
+        7,
+        7,
+        7,
+        8,
+        8,
+        8,
+        8,
+        9,
+        9,
+        9,
+        10,
+        13,
+        14,
+        14,
+        16,
+        18
+      ]
+    },
+    "archive_sha256": "559757dc849f4361a328f456d2c0a20c6df72419068321c753c6be787161e937"
+  },
+  "features": [
+    "age",
+    "male",
+    "length_of_stay",
+    "prior_inpatient_30d",
+    "prior_inpatient_365d",
+    "prior_inpatient_total",
+    "prior_ed_365d",
+    "prior_visits_365d",
+    "prior_diagnoses",
+    "days_since_diabetes",
+    "lab_4548-4",
+    "lab_2160-0",
+    "lab_2339-0"
+  ],
+  "missing_lab_counts": {
+    "lab_4548-4": 389,
+    "lab_2160-0": 657,
+    "lab_2339-0": 372
+  },
+  "method": {
+    "outer_seed": 42,
+    "folds": 5,
+    "validation_fraction_of_development_patients": 0.25,
+    "threshold": "maximize min(precision,recall) at validation, tie-break F1 then higher threshold",
+    "tabpfn_estimators": 4,
+    "tabpfn_ros_ratio": 0.5
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "split": {
+        "train": {
+          "patients": 174,
+          "positive_patients": 20,
+          "episodes": 505,
+          "positive_episodes": 138
+        },
+        "validation": {
+          "patients": 58,
+          "positive_patients": 7,
+          "episodes": 165,
+          "positive_episodes": 49
+        },
+        "test": {
+          "patients": 59,
+          "positive_patients": 7,
+          "episodes": 158,
+          "positive_episodes": 37
+        }
+      },
+      "models": {
+        "NGBoost": {
+          "threshold": 0.41681303845303047,
+          "fit_rows": 505,
+          "accuracy": 0.8037974683544303,
+          "balanced_accuracy": 0.7499441590350682,
+          "precision": 0.5714285714285714,
+          "recall": 0.6486486486486487,
+          "f1": 0.6075949367088608,
+          "roc_auc": 0.8467723922269377,
+          "average_precision": 0.6235748929325678,
+          "brier_score": 0.14601893125179946,
+          "log_loss": 0.4902418986979102,
+          "tn": 103.0,
+          "fp": 18.0,
+          "fn": 13.0,
+          "tp": 24.0
+        },
+        "LightGBM": {
+          "threshold": 0.4289104207352686,
+          "fit_rows": 505,
+          "accuracy": 0.8037974683544303,
+          "balanced_accuracy": 0.7311815948179585,
+          "precision": 0.5789473684210527,
+          "recall": 0.5945945945945946,
+          "f1": 0.5866666666666667,
+          "roc_auc": 0.8291266473084655,
+          "average_precision": 0.596080587876753,
+          "brier_score": 0.13881287517107413,
+          "log_loss": 0.4374749462750978,
+          "tn": 105.0,
+          "fp": 16.0,
+          "fn": 15.0,
+          "tp": 22.0
+        },
+        "TabPFN": {
+          "threshold": 0.2779989242553711,
+          "fit_rows": 550,
+          "accuracy": 0.8037974683544303,
+          "balanced_accuracy": 0.7968505695778423,
+          "precision": 0.5576923076923077,
+          "recall": 0.7837837837837838,
+          "f1": 0.651685393258427,
+          "roc_auc": 0.8655349564440474,
+          "average_precision": 0.6461982995480202,
+          "brier_score": 0.12090841984699789,
+          "log_loss": 0.37614690888434343,
+          "tn": 98.0,
+          "fp": 23.0,
+          "fn": 8.0,
+          "tp": 29.0
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "split": {
+        "train": {
+          "patients": 174,
+          "positive_patients": 21,
+          "episodes": 470,
+          "positive_episodes": 101
+        },
+        "validation": {
+          "patients": 59,
+          "positive_patients": 7,
+          "episodes": 177,
+          "positive_episodes": 60
+        },
+        "test": {
+          "patients": 58,
+          "positive_patients": 6,
+          "episodes": 181,
+          "positive_episodes": 63
+        }
+      },
+      "models": {
+        "NGBoost": {
+          "threshold": 0.23075009826399603,
+          "fit_rows": 470,
+          "accuracy": 0.8674033149171271,
+          "balanced_accuracy": 0.8502152273338714,
+          "precision": 0.819672131147541,
+          "recall": 0.7936507936507936,
+          "f1": 0.8064516129032258,
+          "roc_auc": 0.9261501210653753,
+          "average_precision": 0.8405245942854724,
+          "brier_score": 0.1360775477128534,
+          "log_loss": 0.41587403789098004,
+          "tn": 107.0,
+          "fp": 11.0,
+          "fn": 13.0,
+          "tp": 50.0
+        },
+        "LightGBM": {
+          "threshold": 0.30746198309248884,
+          "fit_rows": 470,
+          "accuracy": 0.8453038674033149,
+          "balanced_accuracy": 0.8147699757869249,
+          "precision": 0.8181818181818182,
+          "recall": 0.7142857142857143,
+          "f1": 0.7627118644067796,
+          "roc_auc": 0.9020715630885122,
+          "average_precision": 0.7659981639860908,
+          "brier_score": 0.15717607646616338,
+          "log_loss": 0.4642810468258654,
+          "tn": 108.0,
+          "fp": 10.0,
+          "fn": 18.0,
+          "tp": 45.0
+        },
+        "TabPFN": {
+          "threshold": 0.34526291489601135,
+          "fit_rows": 553,
+          "accuracy": 0.850828729281768,
+          "balanced_accuracy": 0.8227064837234328,
+          "precision": 0.8214285714285714,
+          "recall": 0.7301587301587301,
+          "f1": 0.773109243697479,
+          "roc_auc": 0.9101425881086898,
+          "average_precision": 0.8096246846020371,
+          "brier_score": 0.15534653802762574,
+          "log_loss": 0.4489146641871504,
+          "tn": 108.0,
+          "fp": 10.0,
+          "fn": 17.0,
+          "tp": 46.0
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "split": {
+        "train": {
+          "patients": 174,
+          "positive_patients": 20,
+          "episodes": 503,
+          "positive_episodes": 152
+        },
+        "validation": {
+          "patients": 59,
+          "positive_patients": 7,
+          "episodes": 174,
+          "positive_episodes": 31
+        },
+        "test": {
+          "patients": 58,
+          "positive_patients": 7,
+          "episodes": 151,
+          "positive_episodes": 41
+        }
+      },
+      "models": {
+        "NGBoost": {
+          "threshold": 0.6974253394888316,
+          "fit_rows": 503,
+          "accuracy": 0.8278145695364238,
+          "balanced_accuracy": 0.7211751662971175,
+          "precision": 0.8,
+          "recall": 0.4878048780487805,
+          "f1": 0.6060606060606061,
+          "roc_auc": 0.930820399113082,
+          "average_precision": 0.7983445894918035,
+          "brier_score": 0.09895824512534708,
+          "log_loss": 0.3042447411659396,
+          "tn": 105.0,
+          "fp": 5.0,
+          "fn": 21.0,
+          "tp": 20.0
+        },
+        "LightGBM": {
+          "threshold": 0.5366211110323748,
+          "fit_rows": 503,
+          "accuracy": 0.8609271523178808,
+          "balanced_accuracy": 0.797450110864745,
+          "precision": 0.7941176470588235,
+          "recall": 0.6585365853658537,
+          "f1": 0.72,
+          "roc_auc": 0.9239467849223947,
+          "average_precision": 0.7873361537044268,
+          "brier_score": 0.10030493035356323,
+          "log_loss": 0.31940917672299124,
+          "tn": 103.0,
+          "fp": 7.0,
+          "fn": 14.0,
+          "tp": 27.0
+        },
+        "TabPFN": {
+          "threshold": 0.5622408390045166,
+          "fit_rows": 526,
+          "accuracy": 0.7947019867549668,
+          "balanced_accuracy": 0.6831485587583148,
+          "precision": 0.6923076923076923,
+          "recall": 0.43902439024390244,
+          "f1": 0.5373134328358209,
+          "roc_auc": 0.8926829268292683,
+          "average_precision": 0.6976435707610807,
+          "brier_score": 0.12103207766908215,
+          "log_loss": 0.35731752835408975,
+          "tn": 102.0,
+          "fp": 8.0,
+          "fn": 23.0,
+          "tp": 18.0
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "split": {
+        "train": {
+          "patients": 174,
+          "positive_patients": 20,
+          "episodes": 493,
+          "positive_episodes": 121
+        },
+        "validation": {
+          "patients": 59,
+          "positive_patients": 7,
+          "episodes": 172,
+          "positive_episodes": 48
+        },
+        "test": {
+          "patients": 58,
+          "positive_patients": 7,
+          "episodes": 163,
+          "positive_episodes": 55
+        }
+      },
+      "models": {
+        "NGBoost": {
+          "threshold": 0.5264870867229955,
+          "fit_rows": 493,
+          "accuracy": 0.7914110429447853,
+          "balanced_accuracy": 0.731060606060606,
+          "precision": 0.7692307692307693,
+          "recall": 0.5454545454545454,
+          "f1": 0.6382978723404256,
+          "roc_auc": 0.8351851851851853,
+          "average_precision": 0.6880809081008815,
+          "brier_score": 0.15961035863309295,
+          "log_loss": 0.6574173498856547,
+          "tn": 99.0,
+          "fp": 9.0,
+          "fn": 25.0,
+          "tp": 30.0
+        },
+        "LightGBM": {
+          "threshold": 0.5381457771286892,
+          "fit_rows": 493,
+          "accuracy": 0.803680981595092,
+          "balanced_accuracy": 0.7403198653198653,
+          "precision": 0.8108108108108109,
+          "recall": 0.5454545454545454,
+          "f1": 0.6521739130434783,
+          "roc_auc": 0.8822390572390573,
+          "average_precision": 0.7715426426236571,
+          "brier_score": 0.13784433675769234,
+          "log_loss": 0.4334422893165057,
+          "tn": 101.0,
+          "fp": 7.0,
+          "fn": 25.0,
+          "tp": 30.0
+        },
+        "TabPFN": {
+          "threshold": 0.27524763345718384,
+          "fit_rows": 558,
+          "accuracy": 0.8098159509202454,
+          "balanced_accuracy": 0.7984848484848486,
+          "precision": 0.7,
+          "recall": 0.7636363636363637,
+          "f1": 0.7304347826086957,
+          "roc_auc": 0.8737373737373738,
+          "average_precision": 0.7847087943651457,
+          "brier_score": 0.14721942829222884,
+          "log_loss": 0.4695001727662805,
+          "tn": 90.0,
+          "fp": 18.0,
+          "fn": 13.0,
+          "tp": 42.0
+        }
+      }
+    },
+    {
+      "fold": 5,
+      "split": {
+        "train": {
+          "patients": 174,
+          "positive_patients": 20,
+          "episodes": 515,
+          "positive_episodes": 160
+        },
+        "validation": {
+          "patients": 59,
+          "positive_patients": 7,
+          "episodes": 138,
+          "positive_episodes": 36
+        },
+        "test": {
+          "patients": 58,
+          "positive_patients": 7,
+          "episodes": 175,
+          "positive_episodes": 28
+        }
+      },
+      "models": {
+        "NGBoost": {
+          "threshold": 0.6389251527399794,
+          "fit_rows": 515,
+          "accuracy": 0.8057142857142857,
+          "balanced_accuracy": 0.6386054421768708,
+          "precision": 0.39285714285714285,
+          "recall": 0.39285714285714285,
+          "f1": 0.39285714285714285,
+          "roc_auc": 0.7959183673469388,
+          "average_precision": 0.41259804254386345,
+          "brier_score": 0.1426328491815439,
+          "log_loss": 0.45054254524028564,
+          "tn": 130.0,
+          "fp": 17.0,
+          "fn": 17.0,
+          "tp": 11.0
+        },
+        "LightGBM": {
+          "threshold": 0.5692137802205206,
+          "fit_rows": 515,
+          "accuracy": 0.7828571428571428,
+          "balanced_accuracy": 0.7406462585034014,
+          "precision": 0.3958333333333333,
+          "recall": 0.6785714285714286,
+          "f1": 0.5,
+          "roc_auc": 0.7759961127308066,
+          "average_precision": 0.34638559130198926,
+          "brier_score": 0.1655537792046116,
+          "log_loss": 0.4900679763472473,
+          "tn": 118.0,
+          "fp": 29.0,
+          "fn": 9.0,
+          "tp": 19.0
+        },
+        "TabPFN": {
+          "threshold": 0.3758876323699951,
+          "fit_rows": 532,
+          "accuracy": 0.7885714285714286,
+          "balanced_accuracy": 0.7295918367346939,
+          "precision": 0.4,
+          "recall": 0.6428571428571429,
+          "f1": 0.4931506849315068,
+          "roc_auc": 0.8117103984450923,
+          "average_precision": 0.4676502315268736,
+          "brier_score": 0.11971294003826895,
+          "log_loss": 0.3763181891237589,
+          "tn": 120.0,
+          "fp": 27.0,
+          "fn": 10.0,
+          "tp": 18.0
+        }
+      }
+    }
+  ],
+  "pooled": {
+    "NGBoost": {
+      "precision": 0.6923076923076923,
+      "recall": 0.6026785714285714,
+      "f1": 0.6443914081145584,
+      "tn": 544.0,
+      "fp": 60.0,
+      "fn": 89.0,
+      "tp": 135.0
+    },
+    "LightGBM": {
+      "precision": 0.6745283018867925,
+      "recall": 0.6383928571428571,
+      "f1": 0.6559633027522935,
+      "tn": 535.0,
+      "fp": 69.0,
+      "fn": 81.0,
+      "tp": 143.0
+    },
+    "TabPFN": {
+      "precision": 0.6401673640167364,
+      "recall": 0.6830357142857143,
+      "f1": 0.6609071274298056,
+      "tn": 518.0,
+      "fp": 86.0,
+      "fn": 71.0,
+      "tp": 153.0
+    }
+  },
+  "pooled_first_eligible_stay": {
+    "NGBoost": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tn": 278.0,
+      "fp": 0.0,
+      "fn": 13.0,
+      "tp": 0.0
+    },
+    "LightGBM": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tn": 277.0,
+      "fp": 1.0,
+      "fn": 13.0,
+      "tp": 0.0
+    },
+    "TabPFN": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tn": 277.0,
+      "fp": 1.0,
+      "fn": 13.0,
+      "tp": 0.0
+    }
+  }
+}

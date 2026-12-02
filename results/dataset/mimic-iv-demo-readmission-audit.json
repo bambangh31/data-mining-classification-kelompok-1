@@ -1,0 +1,18 @@
+{
+  "source_tables_sha256": {
+    "admissions.csv.gz": "910b9f160ffdf1e08ea673585393f347c773ccc87d66875c627584a903ae8493",
+    "diagnoses_icd.csv.gz": "958565670c0b3903c0c12825366dc2bae8561d2d55f16feac0c949dd630ed3e4"
+  },
+  "patients": 100,
+  "hospitalizations": 275,
+  "hospitalizations_with_diabetes_code": 112,
+  "eligible_discharges_alive_with_positive_duration": 107,
+  "eligible_patients": 33,
+  "observed_readmissions_lt_30_days": 23,
+  "patients_with_observed_readmission_lt_30_days": 9,
+  "eligible_discharges_1_to_14_calendar_days": 91,
+  "observed_readmissions_lt_30_days_in_1_to_14_day_stays": 22,
+  "scope": "Observed inpatient admission in the same data source, including zero-day gaps",
+  "negative_labels_materialized": false,
+  "model_evaluated": false
+}

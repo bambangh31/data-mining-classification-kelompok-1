@@ -1,4 +1,9 @@
+> Catatan riwayat: dokumen ini memuat eksperimen terdahulu. Eksperimen aktif telah mengganti Rotation Forest dengan LightGBM dan menambah TabPFN + oversampling. Lihat [protokol empat model](../four-models.md); angka historis di bawah bukan hasil kedua model baru.
+
 # Week 13 Laporan pertama
+
+Hasil lanjutan untuk Baseline prior, NGBoost, LightGBM dan TabPFN v2 + ROS
+tersedia di [tabel validasi Colab 20 November 2026](../../results/README.md#hasil-colab-20-november-2026).
 
 Laporan pertama sudah disusun dari hasil nyata Week 10-12 serta revisi dosen.
 Pembaruan: 17 November 2026. Dokumen ini terpisah dari laporan tiap minggu.

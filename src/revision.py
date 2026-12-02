@@ -13,7 +13,8 @@ from scipy import sparse
 from sklearn.base import clone
 
 from src.mining import (binary_metrics, calibration_bins, make_feature_adapter,
-                        make_models, plt, positive_probability)
+                        plt, positive_probability)
+from src.mining_historical import make_models
 from src.preprocess import ROOT, write_json
 from src.profile_data import md_table
 from src.revision_thresholds import run as compare_thresholds

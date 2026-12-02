@@ -1,0 +1,41 @@
+{
+  "rows": 85136,
+  "patients": 59873,
+  "folds": 5,
+  "test_evaluated": false,
+  "parameters": {
+    "device_type": "cpu",
+    "n_estimators": 700,
+    "learning_rate": 0.015,
+    "num_leaves": 45,
+    "max_depth": 7,
+    "min_child_samples": 130,
+    "subsample": 0.82,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_alpha": 1.0,
+    "reg_lambda": 8.0,
+    "min_split_gain": 0.1,
+    "n_jobs": 6,
+    "verbosity": -1
+  },
+  "objective_parameters": {
+    "lambdarank": {
+      "lambdarank_truncation_level": 400
+    },
+    "rank_xendcg": {
+      "reg_alpha": 0.0,
+      "reg_lambda": 1.0,
+      "min_split_gain": 0.0
+    }
+  },
+  "lightgbm_version": "4.7.0",
+  "matching": "Round 4 labels and validation assignments verified against archived predictions.",
+  "random_training_batch_seeds": [
+    42,
+    143
+  ],
+  "training_batch_max_size": 512,
+  "score_aggregation": "Mean percentile ranks across seeds, then equal-weight rank blend with archived LeafWise.",
+  "precision_at_recall": "First point reaching target recall as score cutoff decreases. Descriptive only."
+}

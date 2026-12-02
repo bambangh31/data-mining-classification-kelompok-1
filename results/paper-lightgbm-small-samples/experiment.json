@@ -1,0 +1,10 @@
+{
+  "raw_csv_sha256": "0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97",
+  "trials": 200,
+  "target": "<30 vs NO or >30",
+  "sample": "123 positive and 177 negative eligible encounters without replacement within each trial.",
+  "split": "Stratified 70/30 encounter split within each sample; no guarantee of patient disjointness.",
+  "threshold": 0.5,
+  "model": "LightGBM using the preprocessing and defaults from src.paper_lightgbm.",
+  "scope": "Simulation with intentionally changed prevalence; repeated samples can overlap."
+}

@@ -1,0 +1,23 @@
+{
+  "reference": "https://arxiv.org/abs/2406.19980",
+  "raw_csv_sha256": "0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97",
+  "raw_rows": 101766,
+  "raw_complete_cases": 1043,
+  "raw_complete_case_labels": {
+    ">30": 478,
+    "NO": 465,
+    "<30": 100
+  },
+  "cohorts": {
+    "project_eligible": 100114,
+    "raw_complete_case": 1036,
+    "raw_complete_case_rule": "Require all original fields before normalizing administrative codes."
+  },
+  "preprocessing": "Existing eligibility rules, train-only imputation and scaling, one-hot categories.",
+  "target": "<30 vs NO or >30",
+  "seed": 42,
+  "outer_split": "70/30 by patient or encounter",
+  "validation_f1": "Threshold chosen from 20% of outer train; final model refit on outer train.",
+  "model": "LightGBM default hyperparameters apart from seed, threads, and verbosity.",
+  "test_scope": "Exploratory reproduction; these partitions can overlap historical project data."
+}

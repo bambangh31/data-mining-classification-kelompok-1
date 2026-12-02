@@ -1,0 +1,416 @@
+{
+  "scenario": "sinyal-kuat",
+  "synthetic": true,
+  "target": "Simulated inpatient readmission less than 30 days after discharge",
+  "success_rule": {
+    "operator": ">",
+    "minimum": 0.8,
+    "required": [
+      "precision",
+      "recall",
+      "f1"
+    ]
+  },
+  "features": [
+    "age",
+    "prior_admissions",
+    "prior_emergency_visits",
+    "hba1c",
+    "creatinine",
+    "comorbidities",
+    "length_of_stay",
+    "discharge_medication_count",
+    "regimen_change"
+  ],
+  "config": {
+    "seeds": [
+      43,
+      44,
+      45,
+      46,
+      47
+    ],
+    "noise_strength": 0.08,
+    "split_sizes": [
+      550,
+      500,
+      1000
+    ],
+    "tabpfn_ros": 1.0,
+    "torch_threads": 4,
+    "tabpfn_fit_mode": "fit_preprocessors",
+    "tabpfn_batch_size": null,
+    "lightgbm_params": {},
+    "compare_recall_threshold": false
+  },
+  "split_order": [
+    "train",
+    "validation",
+    "test"
+  ],
+  "tabpfn_version": "v2",
+  "tabpfn_estimators": 1,
+  "threshold_split": "validation",
+  "recall_target": null,
+  "versions": {
+    "numpy": "2.3.4",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "torch": "2.15.0",
+    "lightgbm": "4.7.0",
+    "ngboost": "0.5.11",
+    "tabpfn": "10.1.0",
+    "imbalanced-learn": "0.14.0"
+  },
+  "summary": {
+    "seimbang": {
+      "joint_passes": 5,
+      "passes_by_model": {
+        "LightGBM": 5,
+        "NGBoost": 5,
+        "TabPFN": 5
+      },
+      "mean_by_model": {
+        "LightGBM": {
+          "precision": 0.9098103814482034,
+          "recall": 0.9099863211837809,
+          "f1": 0.9096187442427677
+        },
+        "NGBoost": {
+          "precision": 0.8828455539953446,
+          "recall": 0.8702865143105969,
+          "f1": 0.8761201551819896
+        },
+        "TabPFN": {
+          "precision": 0.9524211068413558,
+          "recall": 0.9360420748058557,
+          "f1": 0.9440425494433603
+        }
+      },
+      "minimum_by_model": {
+        "LightGBM": {
+          "precision": 0.893719806763285,
+          "recall": 0.8944954128440367,
+          "f1": 0.9016393442622951
+        },
+        "NGBoost": {
+          "precision": 0.8526315789473684,
+          "recall": 0.8418367346938775,
+          "f1": 0.8613861386138614
+        },
+        "TabPFN": {
+          "precision": 0.9354838709677419,
+          "recall": 0.9190751445086706,
+          "f1": 0.9352941176470588
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "seed": 43,
+      "positive_counts": {
+        "train": 104,
+        "validation": 100,
+        "test": 173
+      },
+      "results": [
+        {
+          "model": "NGBoost",
+          "threshold_rule": "seimbang",
+          "used_balanced_fallback": false,
+          "fit_rows": 550,
+          "threshold": 0.28977696251360463,
+          "precision": 0.8705882352941177,
+          "recall": 0.8554913294797688,
+          "f1": 0.8629737609329446,
+          "roc_auc": 0.9853883736047138,
+          "average_precision": 0.9454250476602761,
+          "tn": 805,
+          "fp": 22,
+          "fn": 25,
+          "tp": 148,
+          "passed": true
+        },
+        {
+          "model": "LightGBM",
+          "threshold_rule": "seimbang",
+          "used_balanced_fallback": false,
+          "fit_rows": 550,
+          "threshold": 0.34550263308055146,
+          "precision": 0.8944444444444445,
+          "recall": 0.930635838150289,
+          "f1": 0.9121813031161473,
+          "roc_auc": 0.9940588938359276,
+          "average_precision": 0.9752253199921946,
+          "tn": 808,
+          "fp": 19,
+          "fn": 12,
+          "tp": 161,
+          "passed": true
+        },
+        {
+          "model": "TabPFN",
+          "threshold_rule": "seimbang",
+          "used_balanced_fallback": false,
+          "fit_rows": 892,
+          "threshold": 0.37521687150001526,
+          "precision": 0.9520958083832335,
+          "recall": 0.9190751445086706,
+          "f1": 0.9352941176470588,
+          "roc_auc": 0.9975047354110895,
+          "average_precision": 0.9896829944796691,
+          "tn": 819,
+          "fp": 8,
+          "fn": 14,
+          "tp": 159,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "seed": 44,
+      "positive_counts": {
+        "train": 114,
+        "validation": 99,
+        "test": 184
+      },
+      "results": [
+        {
+          "model": "NGBoost",
+          "threshold_rule": "seimbang",
+          "used_balanced_fallback": false,
+          "fit_rows": 550,
+          "threshold": 0.43202778483923143,
+          "precision": 0.8526315789473684,
+          "recall": 0.8804347826086957,
+          "f1": 0.8663101604278075,
+          "roc_auc": 0.9877184569479966,
+          "average_precision": 0.9577259204878125,
+          "tn": 788,
+          "fp": 28,
+          "fn": 22,
+          "tp": 162,
+          "passed": true
+        },
+        {
+          "model": "LightGBM",
+          "threshold_rule": "seimbang",
+          "used_balanced_fallback": false,
+          "fit_rows": 550,
+          "threshold": 0.5213163539059356,
+          "precision": 0.9065934065934066,
+          "recall": 0.8967391304347826,
+          "f1": 0.9016393442622951,
+          "roc_auc": 0.9921608589087809,
+          "average_precision": 0.9704589525514922,
+          "tn": 799,
+          "fp": 17,
+          "fn": 19,
+          "tp": 165,
+          "passed": true
+        },
+        {
+          "model": "TabPFN",
+          "threshold_rule": "seimbang",
+          "used_balanced_fallback": false,
+          "fit_rows": 872,
+          "threshold": 0.1494912952184677,
+          "precision": 0.9354838709677419,
+          "recall": 0.9456521739130435,
+          "f1": 0.9405405405405406,
+          "roc_auc": 0.997169384057971,
+          "average_precision": 0.9882063759182256,
+          "tn": 804,
+          "fp": 12,
+          "fn": 10,
+          "tp": 174,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "seed": 45,
+      "positive_counts": {
+        "train": 130,
+        "validation": 102,
+        "test": 200
+      },
+      "results": [
+        {
+          "model": "NGBoost",
+          "threshold_rule": "seimbang",
+          "used_balanced_fallback": false,
+          "fit_rows": 550,
+          "threshold": 0.4130685786510534,
+          "precision": 0.8529411764705882,
+          "recall": 0.87,
+          "f1": 0.8613861386138614,
+          "roc_auc": 0.9838218750000001,
+          "average_precision": 0.9421559992625991,
+          "tn": 770,
+          "fp": 30,
+          "fn": 26,
+          "tp": 174,
+          "passed": true
+        },
+        {
+          "model": "LightGBM",
+          "threshold_rule": "seimbang",
+          "used_balanced_fallback": false,
+          "fit_rows": 550,
+          "threshold": 0.4404545568000163,
+          "precision": 0.893719806763285,
+          "recall": 0.925,
+          "f1": 0.9090909090909091,
+          "roc_auc": 0.9951125000000001,
+          "average_precision": 0.982597194143977,
+          "tn": 778,
+          "fp": 22,
+          "fn": 15,
+          "tp": 185,
+          "passed": true
+        },
+        {
+          "model": "TabPFN",
+          "threshold_rule": "seimbang",
+          "used_balanced_fallback": false,
+          "fit_rows": 840,
+          "threshold": 0.24205335974693298,
+          "precision": 0.9642857142857143,
+          "recall": 0.945,
+          "f1": 0.9545454545454546,
+          "roc_auc": 0.99778125,
+          "average_precision": 0.9920103114205653,
+          "tn": 793,
+          "fp": 7,
+          "fn": 11,
+          "tp": 189,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "seed": 46,
+      "positive_counts": {
+        "train": 119,
+        "validation": 99,
+        "test": 196
+      },
+      "results": [
+        {
+          "model": "NGBoost",
+          "threshold_rule": "seimbang",
+          "used_balanced_fallback": false,
+          "fit_rows": 550,
+          "threshold": 0.6277625463731203,
+          "precision": 0.9217877094972067,
+          "recall": 0.8418367346938775,
+          "f1": 0.88,
+          "roc_auc": 0.9888979845669611,
+          "average_precision": 0.9611514720544394,
+          "tn": 790,
+          "fp": 14,
+          "fn": 31,
+          "tp": 165,
+          "passed": true
+        },
+        {
+          "model": "LightGBM",
+          "threshold_rule": "seimbang",
+          "used_balanced_fallback": false,
+          "fit_rows": 550,
+          "threshold": 0.48748870012187595,
+          "precision": 0.9076923076923077,
+          "recall": 0.9030612244897959,
+          "f1": 0.9053708439897699,
+          "roc_auc": 0.993698598842522,
+          "average_precision": 0.977615527929826,
+          "tn": 786,
+          "fp": 18,
+          "fn": 19,
+          "tp": 177,
+          "passed": true
+        },
+        {
+          "model": "TabPFN",
+          "threshold_rule": "seimbang",
+          "used_balanced_fallback": false,
+          "fit_rows": 862,
+          "threshold": 0.29483142495155334,
+          "precision": 0.9390862944162437,
+          "recall": 0.9438775510204082,
+          "f1": 0.9414758269720102,
+          "roc_auc": 0.9964336480861,
+          "average_precision": 0.9821746419959932,
+          "tn": 792,
+          "fp": 12,
+          "fn": 11,
+          "tp": 185,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "seed": 47,
+      "positive_counts": {
+        "train": 104,
+        "validation": 88,
+        "test": 218
+      },
+      "results": [
+        {
+          "model": "NGBoost",
+          "threshold_rule": "seimbang",
+          "used_balanced_fallback": false,
+          "fit_rows": 550,
+          "threshold": 0.34307471234665066,
+          "precision": 0.9162790697674419,
+          "recall": 0.9036697247706422,
+          "f1": 0.9099307159353349,
+          "roc_auc": 0.9912040404514417,
+          "average_precision": 0.9716472837152127,
+          "tn": 764,
+          "fp": 18,
+          "fn": 21,
+          "tp": 197,
+          "passed": true
+        },
+        {
+          "model": "LightGBM",
+          "threshold_rule": "seimbang",
+          "used_balanced_fallback": false,
+          "fit_rows": 550,
+          "threshold": 0.45105671773369554,
+          "precision": 0.9466019417475728,
+          "recall": 0.8944954128440367,
+          "f1": 0.9198113207547169,
+          "roc_auc": 0.9941164738731552,
+          "average_precision": 0.9807485385072336,
+          "tn": 771,
+          "fp": 11,
+          "fn": 23,
+          "tp": 195,
+          "passed": true
+        },
+        {
+          "model": "TabPFN",
+          "threshold_rule": "seimbang",
+          "used_balanced_fallback": false,
+          "fit_rows": 892,
+          "threshold": 0.26240089535713196,
+          "precision": 0.9711538461538461,
+          "recall": 0.926605504587156,
+          "f1": 0.9483568075117371,
+          "roc_auc": 0.9979645228653887,
+          "average_precision": 0.9928766323236481,
+          "tn": 776,
+          "fp": 6,
+          "fn": 16,
+          "tp": 202,
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

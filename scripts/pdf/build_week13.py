@@ -377,10 +377,10 @@ section("Revisi dosen dan oversampling")
 paragraph("Percobaan tambahan membandingkan NGBoost tanpa oversampling dan NGBoost dengan RandomOverSampler (ROS). Parameter, seed, split dan adapter dibuat sama. ROS diterapkan pada train setelah adapter di-fit pada train asli; validation/test tidak di-resample. Metode ini menggandakan sampel minoritas tanpa membuat interpolasi kategori diagnosis dan obat.")
 figure("results/revisi-dosen/class_balance.png", "Gambar 5. Distribusi kelas train sebelum dan sesudah random oversampling", 9/4)
 paragraph("Train asli terdiri dari 62.104 kelas 0 dan 7.967 kelas 1. Sesudah ROS, masing-masing menjadi 62.104, total 124.208 baris. Tambahan 54.137 baris adalah duplikasi sampel minoritas, bukan pasien atau kunjungan baru.")
-tab([["Model", "AP", "Precision", "Recall", "F1", "Brier"]] + [
-    [labels[r["model"]], *[dec(r[k]) for k in ["average_precision", "precision", "recall", "f1", "brier_score"]]]
-    for r in revision], [36, 25, 26, 26, 25, 26])
-paragraph("Tabel memakai validation dengan ambang 0,5. ROS menangkap 869 kasus positif dan menghasilkan 4.597 false positive, sedangkan NGBoost biasa belum memprediksi positif. Namun AP hanya berubah dari 0,1994 menjadi 0,2001. Brier score memburuk dari 0,0948 menjadi 0,2255 dan log loss dari 0,3329 menjadi 0,6434. Penyeimbangan train mengubah prior dan dapat menggeser probabilitas; model belum dikalibrasi ulang.")
+tab([["Model", "Accuracy", "Balanced accuracy", "AP", "Precision", "Recall", "F1", "Brier"]] + [
+    [labels[r["model"]], *[dec(r[k]) for k in ["accuracy", "balanced_accuracy", "average_precision", "precision", "recall", "f1", "brier_score"]]]
+    for r in revision], [32, 23, 32, 20, 22, 22, 20, 22])
+paragraph("Tabel memakai validation dengan ambang 0,5. Dummy prior dan NGBoost biasa mempunyai accuracy 0,8899, sedangkan NGBoost dengan ROS turun menjadi 0,6424. Balanced accuracy berubah dari 0,5000 menjadi 0,5905. ROS menangkap 869 kasus positif dan menghasilkan 4.597 false positive, sedangkan NGBoost biasa belum memprediksi positif. Namun AP hanya berubah dari 0,1994 menjadi 0,2001. Brier score memburuk dari 0,0948 menjadi 0,2255 dan log loss dari 0,3329 menjadi 0,6434. Penyeimbangan train mengubah prior dan dapat menggeser probabilitas; model belum dikalibrasi ulang.")
 
 section("Perbandingan setelah memilih ambang")
 paragraph("Untuk membandingkan kedua model dengan aturan yang sama, ambang masing-masing dipilih agar F1 kelas positif maksimum pada validation. Jika seri, dipilih ambang tertinggi. Prediksi validation yang tersimpan dipakai kembali tanpa training ulang; target dan metrik sumber diperiksa sebelum pemilihan.")

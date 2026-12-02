@@ -7,9 +7,15 @@ data, preprocessing, atau evaluasi. Buat modul ketika dibutuhkan oleh kode.
 Diabetes. Jalankan `python -m src.preprocess --help` dari root repo.
 Lihat [panduan preprocessing](../docs/preprocessing.md).
 
+`comparison.py` menjalankan empat model aktif: Baseline prior, NGBoost,
+LightGBM, dan TabPFN + RandomOverSampler (train saja). Jalankan
+`python -m src.comparison` atau `python -m src.mining`; output baru di
+`results/four-models/`. Petunjuk: [empat model](../docs/four-models.md).
+
 `profile_data.py` menghasilkan bahan karakteristik week 10. `mining.py`
-menjalankan baseline dan NGBoost/Rotation Forest, mengevaluasi validation saja.
-Jalankan `python -m src.profile_data` lalu `python -m src.mining` dari root repo.
+menyediakan utilitas bersama serta API `run`/`make_models` untuk empat model
+aktif. `mining_historical.py` menyimpan reproduksi NGBoost/Rotation Forest
+Week 11; `week12.py` tetap khusus artefak historis.
 
 `revision.py` menjalankan perbandingan terkontrol NGBoost tanpa oversampling dan
 NGBoost + RandomOverSampler (train saja). Jalankan `python -m src.revision`;

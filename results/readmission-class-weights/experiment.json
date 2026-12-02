@@ -1,0 +1,9 @@
+{
+  "archive_sha256": "571eb76d25b33d4139645f67cf2109050751227913f51c04ddc1520ae97fcf94",
+  "training_rows": 70071,
+  "validation_rows": 15065,
+  "positive_training_weight": 2.791980482459457,
+  "negative_training_weight": 1.0,
+  "threshold_selection": "Maximum validation F1; also checked every distinct score cutoff for the joint target.",
+  "test_evaluated": false
+}

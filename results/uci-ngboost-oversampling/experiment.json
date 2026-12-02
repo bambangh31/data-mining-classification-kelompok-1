@@ -1,0 +1,24 @@
+{
+  "source_sha256": "b70f5c1f928479bd90a9ed4364bf700f15ddbc8b47069e34e45c490c8b7cbf04",
+  "seed": 42,
+  "original_fit_rows": 56127,
+  "internal_calibration_rows": 13944,
+  "validation_rows": 15065,
+  "test_evaluated": false,
+  "fit_counts": {
+    "original": {
+      "rows": 56127,
+      "positives": 6352
+    },
+    "ros_0_25": {
+      "rows": 62218,
+      "positives": 12443
+    },
+    "ros_1_00": {
+      "rows": 99550,
+      "positives": 49775
+    }
+  },
+  "ros_ratio_definition": "Post-oversampling minority count divided by majority count.",
+  "thresholds": "Fixed on the patient-held-out calibration part of training."
+}

@@ -1,0 +1,58 @@
+{
+  "archive_sha256": "571eb76d25b33d4139645f67cf2109050751227913f51c04ddc1520ae97fcf94",
+  "seed": 42,
+  "folds": 5,
+  "validation_rows": 15065,
+  "validation_positives": 1659,
+  "test_evaluated": false,
+  "selection": "Highest average precision among fixed weight candidates on the other four folds.",
+  "threshold": "Maximum F1 on the other four folds.",
+  "weight_order": [
+    "NGBoost",
+    "LightGBM",
+    "TabPFN"
+  ],
+  "candidate_weights": [
+    [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    [
+      0.2,
+      0.2,
+      0.6
+    ],
+    [
+      0.2,
+      0.4,
+      0.4
+    ],
+    [
+      0.2,
+      0.6,
+      0.2
+    ],
+    [
+      0.4,
+      0.2,
+      0.4
+    ],
+    [
+      0.4,
+      0.4,
+      0.2
+    ],
+    [
+      0.6,
+      0.2,
+      0.2
+    ]
+  ],
+  "positives_detected_by_n_individual_models": [
+    485,
+    550,
+    300,
+    324
+  ]
+}

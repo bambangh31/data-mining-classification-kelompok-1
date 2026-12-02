@@ -761,13 +761,13 @@ Train asli terdiri dari 62.104 kelas 0 dan 7.967 kelas 1. Sesudah ROS, masing-ma
 
 Tabel 38. Hasil validation revisi pada ambang 0,5
 
-| Model | AP | Precision | Recall | F1 | Brier |
-|---|---|---|---|---|---|
-| Baseline prior | 0,1101 | 0,0000 | 0,0000 | 0,0000 | 0,0980 |
-| NGBoost | 0,1994 | 0,0000 | 0,0000 | 0,0000 | 0,0948 |
-| NGBoost + ROS | 0,2001 | 0,1590 | 0,5238 | 0,2439 | 0,2255 |
+| Model | Accuracy | Balanced accuracy | AP | Precision | Recall | F1 | Brier |
+|---|---|---|---|---|---|---|---|
+| Baseline prior | 0,8899 | 0,5000 | 0,1101 | 0,0000 | 0,0000 | 0,0000 | 0,0980 |
+| NGBoost | 0,8899 | 0,5000 | 0,1994 | 0,0000 | 0,0000 | 0,0000 | 0,0948 |
+| NGBoost + ROS | 0,6424 | 0,5905 | 0,2001 | 0,1590 | 0,5238 | 0,2439 | 0,2255 |
 
-Tabel memakai validation dengan ambang 0,5. ROS menangkap 869 kasus positif dan menghasilkan 4.597 false positive, sedangkan NGBoost biasa belum memprediksi positif. Namun AP hanya berubah dari 0,1994 menjadi 0,2001. Brier score memburuk dari 0,0948 menjadi 0,2255 dan log loss dari 0,3329 menjadi 0,6434. Penyeimbangan train mengubah prior dan dapat menggeser probabilitas; model belum dikalibrasi ulang.
+Tabel memakai validation dengan ambang 0,5. Dummy prior dan NGBoost biasa mempunyai accuracy 0,8899, sedangkan NGBoost dengan ROS turun menjadi 0,6424. Balanced accuracy berubah dari 0,5000 menjadi 0,5905. ROS menangkap 869 kasus positif dan menghasilkan 4.597 false positive, sedangkan NGBoost biasa belum memprediksi positif. Namun AP hanya berubah dari 0,1994 menjadi 0,2001. Brier score memburuk dari 0,0948 menjadi 0,2255 dan log loss dari 0,3329 menjadi 0,6434. Penyeimbangan train mengubah prior dan dapat menggeser probabilitas; model belum dikalibrasi ulang.
 
 ### 8.1 Pemetaan masukan dosen ke perubahan nyata
 
@@ -1039,6 +1039,7 @@ Tabel 55. Dependensi training yang dikunci pada repository
 |---|---|
 | numpy | 2.3.4 |
 | pandas | 2.3.3 |
+| openpyxl | 3.1.5 |
 | scipy | 1.16.3 |
 | scikit-learn | 1.7.2 |
 | joblib | 1.5.2 |
@@ -1046,6 +1047,8 @@ Tabel 55. Dependensi training yang dikunci pada repository
 | ngboost | 0.5.11 |
 | aeon | 1.6.0 |
 | imbalanced-learn | 0.14.0 |
+| lightgbm | 4.7.0 |
+| tabpfn | 10.1.0 |
 
 Metadata preprocessing mencatat Python 3.12.14 pada run sumber. Versi training dipisahkan dari dependensi penulisan laporan seperti ReportLab dan pypdf. Reproduksi angka model memerlukan data, konfigurasi, seed dan dependensi training yang cocok; mengubah library dapat mengubah detail numerik meskipun kode dan seed sama.
 

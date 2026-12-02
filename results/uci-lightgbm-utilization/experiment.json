@@ -1,0 +1,10 @@
+{
+  "source_sha256": "b70f5c1f928479bd90a9ed4364bf700f15ddbc8b47069e34e45c490c8b7cbf04",
+  "seed": 42,
+  "train_rows": 70071,
+  "validation_rows": 15065,
+  "test_evaluated": false,
+  "patient_overlap": 0,
+  "routing": "At least one inpatient visit in the pre-encounter history.",
+  "threshold": "One global F1-maximizing threshold per method from patient-grouped training predictions."
+}

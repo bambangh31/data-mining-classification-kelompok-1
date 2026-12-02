@@ -1,0 +1,52 @@
+{
+  "reference_sha256": "85fd44c2c595c420325caa4b19fde2f033381db68088a49ab86b2eed3c7a0777",
+  "raw_csv_sha256": "0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97",
+  "evaluation_set": "validation",
+  "test_evaluated": false,
+  "threshold_selection": "maximum F1 on the same validation set",
+  "rows": {
+    "train": 70071,
+    "validation": 15065
+  },
+  "positive_validation_rows": 1659,
+  "model_parameters": {
+    "boosting_type": "gbdt",
+    "class_weight": null,
+    "colsample_bytree": 0.9,
+    "importance_type": "split",
+    "learning_rate": 0.03,
+    "max_depth": -1,
+    "min_child_samples": 40,
+    "min_child_weight": 0.001,
+    "min_split_gain": 0.0,
+    "n_estimators": 500,
+    "n_jobs": 2,
+    "num_leaves": 31,
+    "objective": "binary",
+    "random_state": 42,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0,
+    "subsample": 1.0,
+    "subsample_for_bin": 200000,
+    "subsample_freq": 0,
+    "verbosity": -1
+  },
+  "lightgbm_version": "4.7.0",
+  "feature_groups": {
+    "original": [],
+    "prior_visits": [
+      "prior_visits"
+    ],
+    "diagnoses": [
+      "diagnoses"
+    ],
+    "medications_and_care": [
+      "medications_and_care"
+    ],
+    "all": [
+      "prior_visits",
+      "diagnoses",
+      "medications_and_care"
+    ]
+  }
+}

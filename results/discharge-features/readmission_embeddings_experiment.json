@@ -1,0 +1,20 @@
+{
+  "evaluation_set": "validation",
+  "test_evaluated": false,
+  "patient_overlap": 0,
+  "target": "readmitted == <30",
+  "threshold_selection": "maximum validation F1",
+  "train_rows": 70071,
+  "validation_rows": 15065,
+  "epochs": 16,
+  "batch_size": 512,
+  "positive_weights": [
+    1.0,
+    3.0
+  ],
+  "seeds": [
+    42,
+    43
+  ],
+  "torch_version": "2.15.0+cpu"
+}

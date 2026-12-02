@@ -32,7 +32,58 @@ Sumber dan lisensi ada di [data/README.md](data/README.md).
 
 ## Algoritma
 
-### Revisi dosen: karakteristik, oversampling, dan data train
+### Eksperimen aktif: empat model
+
+**Seluruh train di Colab:** gunakan `notebooks/05_colab_full_train.ipynb` dengan
+`output/colab-full/colab_full_project.zip`. Ini percobaan TabPFN 3.5 Fast pada
+seluruh **124.208 baris sesudah ROS**, tanpa subset eksternal/internal, dengan
+satu estimator. Memerlukan akses bobot/lisensi dan memori GPU yang cukup;
+belum ada skor GPU baru. Paket: `python scripts/build_colab_bundle.py --full-train`.
+
+**Jalankan di Google Colab GPU:** buka `notebooks/04_colab_gpu.ipynb` dan unggah
+paket `output/colab/colab_project.zip` saat diminta notebook. Panduan dari awal:
+[cara memakai Colab](docs/colab.md). Paket dapat dibuat ulang dengan
+`python scripts/build_colab_bundle.py`. Konfigurasi Colab memakai subset
+5.000 baris train TabPFN sebelum ROS, sementara model lain tetap memakai seluruh train.
+
+Rotation Forest diganti dengan **LightGBM**, dan **TabPFN dengan oversampling**
+ditambahkan. Susunan saat ini:
+
+| Model | Data pelatihan | Representasi |
+|---|---|---|
+| Baseline prior (`Dummy_prior`) | Train asli | Fitur preprocessing |
+| NGBoost | Train asli | SVD 32 komponen + scaling |
+| LightGBM | Train asli | Seluruh fitur preprocessing sparse |
+| TabPFN | Train setelah RandomOverSampler | SVD 32 komponen + scaling |
+
+Metrik ranking utama **ROC-AUC**, didampingi average precision (AP), F1,
+precision, recall, balanced accuracy, accuracy, Brier score dan log loss.
+ROC-AUC 0,8–0,9 merupakan sasaran, bukan angka hasil yang ditentukan sebelumnya.
+Accuracy saja menyesatkan pada data ini: baseline mayoritas bisa sekitar 0,88
+walaupun recall positif nol. Oversampling tidak menjamin skor meningkat.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m src.comparison
+# Perintah python -m src.mining juga menjalankan eksperimen empat model.
+```
+
+Hasil baru berada di `results/four-models/`; artefak dan prediksi di subfolder
+`models/`. Runner hanya membaca train/validation, memeriksa pemisahan pasien,
+dan melakukan oversampling pada train TabPFN saja. Ambang F1 dipilih pada
+validation; skor setelah pemilihan ambang bukan evaluasi uji independen.
+LightGBM memakai fitur penuh agar informasi kategori tidak hilang melalui SVD;
+perbedaan representasi dicatat sebagai perbandingan pipeline.
+
+TabPFN memakai checkpoint v2 dan secara default subset **500 baris train
+sebelum ROS** agar berjalan pada CPU. Ketiga model lain memakai seluruh train;
+hasil TabPFN ini adalah percobaan subset. Batas dapat dinaikkan sesuai GPU dan
+checkpoint. TabPFN memerlukan bobot pralatih dan akses lisensi model yang sesuai.
+Lihat [petunjuk empat model](docs/four-models.md) untuk checkpoint lokal,
+batas CPU/GPU dan opsi subset train. Kegagalan model ditandai `failed`, tanpa
+mengisi skor; eksperimen belum lengkap sampai keempat model berhasil.
+
+### Riwayat revisi dosen: karakteristik, oversampling, dan data train
 
 Arti kode administrasi (termasuk kode meninggal), jumlah tiap kode, dan
 perlakuan cleaning tersedia di [rincian kode kategori](docs/week-10/kode-kategori.md).
@@ -100,7 +151,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m src.preprocess
 .\.venv\Scripts\python.exe -m src.profile_data
-.\.venv\Scripts\python.exe -m src.mining
+.\.venv\Scripts\python.exe -m src.comparison
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 

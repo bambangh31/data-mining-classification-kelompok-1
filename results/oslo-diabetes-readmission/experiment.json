@@ -1,0 +1,32 @@
+{
+  "source_doi": "10.5061/dryad.f3h26j3",
+  "sha256": "9ade037de8e1ac59e0740e06e082ab1218c9d72c5c4618061ec223fb1d99aba8",
+  "seed": 42,
+  "cohort": "ED visits with ICD-10 E10-E14 at discharge",
+  "target": "Recorded readmission on days 1–29; blank and day 30 treated as negative",
+  "limitations": [
+    "Inpatient status and chronological split cannot be verified from the public workbook.",
+    "Follow-up completeness and readmissions elsewhere cannot be verified."
+  ],
+  "splits": {
+    "train": {
+      "visits": 1911,
+      "patients": 1075,
+      "positives": 370
+    },
+    "validation": {
+      "visits": 612,
+      "patients": 347,
+      "positives": 132
+    },
+    "test": {
+      "visits": 594,
+      "patients": 348,
+      "positives": 109
+    }
+  },
+  "patient_overlap": 0,
+  "threshold": "Validation F1 maximization",
+  "tabpfn": "v2 CPU, one estimator, train-only ROS",
+  "tabpfn_train_limit_before_ros": 600
+}

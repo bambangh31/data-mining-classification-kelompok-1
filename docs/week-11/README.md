@@ -1,3 +1,5 @@
+> Catatan riwayat: dokumen ini memuat eksperimen terdahulu. Eksperimen aktif telah mengganti Rotation Forest dengan LightGBM dan menambah TabPFN + oversampling. Lihat [protokol empat model](../four-models.md); angka historis di bawah bukan hasil kedua model baru.
+
 # Week 11 — pipeline awal preprocessing, mining dan evaluasi
 
 Dokumen siap baca: [PDF week 11](../laporan/week-11-data-mining-kelompok-1.pdf).
@@ -63,7 +65,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m src.preprocess --input "C:\lokasi\diabetes+130-us+hospitals+for+years+1999-2008.zip"
 .\.venv\Scripts\python.exe -m src.profile_data
-.\.venv\Scripts\python.exe -m src.mining
+.\.venv\Scripts\python.exe -m src.mining_historical
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 

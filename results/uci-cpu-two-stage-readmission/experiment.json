@@ -1,0 +1,32 @@
+{
+  "device": "cpu",
+  "parameters": {
+    "device_type": "cpu",
+    "n_estimators": 700,
+    "learning_rate": 0.015,
+    "num_leaves": 45,
+    "max_depth": 7,
+    "min_child_samples": 130,
+    "subsample": 0.82,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5,
+    "reg_alpha": 1.0,
+    "reg_lambda": 8.0,
+    "min_split_gain": 0.1,
+    "n_jobs": 6,
+    "verbosity": -1,
+    "objective": "binary",
+    "random_state": 42
+  },
+  "seed": 42,
+  "target": "<30 vs NO and >30",
+  "two_stage": "P(readmitted) times P(<30 given readmitted).",
+  "rows": 85136,
+  "patients": 59873,
+  "early_readmissions": 9626,
+  "any_recorded_readmissions": 39873,
+  "no_inpatient_rows": 56659,
+  "outer_folds": 5,
+  "threshold_inner_folds": 3,
+  "holdout_evaluated": false
+}

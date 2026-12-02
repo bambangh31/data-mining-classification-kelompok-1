@@ -1,0 +1,51 @@
+{
+  "source_sha256": "b70f5c1f928479bd90a9ed4364bf700f15ddbc8b47069e34e45c490c8b7cbf04",
+  "seed": 42,
+  "inner_folds": 3,
+  "train_rows": 70071,
+  "validation_rows": 15065,
+  "test_evaluated": false,
+  "selection": "Maximum pooled out-of-fold precision at recall >= 0.80 within training.",
+  "selected": "row_and_feature_sampling",
+  "parameters": {
+    "objective": "binary",
+    "n_estimators": 500,
+    "learning_rate": 0.03,
+    "num_leaves": 31,
+    "min_child_samples": 40,
+    "colsample_bytree": 0.9,
+    "reg_lambda": 1.0,
+    "random_state": 42,
+    "n_jobs": 2,
+    "verbosity": -1
+  },
+  "candidate_overrides": {
+    "reference": {},
+    "smaller_trees": {
+      "num_leaves": 15,
+      "min_child_samples": 100
+    },
+    "stronger_regularization": {
+      "num_leaves": 15,
+      "min_child_samples": 150,
+      "reg_lambda": 12.0
+    },
+    "larger_leaves": {
+      "num_leaves": 7,
+      "min_child_samples": 250,
+      "n_estimators": 750
+    },
+    "row_and_feature_sampling": {
+      "num_leaves": 15,
+      "min_child_samples": 100,
+      "subsample": 0.75,
+      "subsample_freq": 1,
+      "colsample_bytree": 0.7
+    },
+    "positive_weight_2": {
+      "num_leaves": 15,
+      "min_child_samples": 100,
+      "scale_pos_weight": 2.0
+    }
+  }
+}

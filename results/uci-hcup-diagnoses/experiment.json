@@ -1,0 +1,22 @@
+{
+  "mapping_url": "https://hcup-us.ahrq.gov/toolssoftware/ccs/%24DXREF%202008_Archive.csv",
+  "mapping_sha256": "87cc47a33771965b50f7a1db52d3f135e04c2054088506b88fc01d5f9d1efe13",
+  "source_sha256": "b70f5c1f928479bd90a9ed4364bf700f15ddbc8b47069e34e45c490c8b7cbf04",
+  "train_rows": 70071,
+  "validation_rows": 15065,
+  "patient_overlap": 0,
+  "match_counts": {
+    "train": {
+      "mapped_diagnoses": 123369,
+      "nonmissing_diagnoses": 208971,
+      "rows_with_mapped_diagnosis": 64512
+    },
+    "validation": {
+      "mapped_diagnoses": 26423,
+      "nonmissing_diagnoses": 44916,
+      "rows_with_mapped_diagnosis": 13837
+    }
+  },
+  "test_evaluated": false,
+  "threshold": "Descriptive maximum F1 on validation for each configuration."
+}

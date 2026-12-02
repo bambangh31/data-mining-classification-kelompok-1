@@ -50,9 +50,9 @@ class BinaryMetricsTests(unittest.TestCase):
         self.assertEqual(bins[-1]["count"], 2)
         self.assertEqual(bins[-1]["positive_fraction"], 1.)
 
-    def test_new_models_produce_valid_binary_probabilities(self):
+    def test_historical_models_produce_valid_binary_probabilities(self):
         from sklearn.datasets import make_classification
-        from src.mining import make_models
+        from src.mining_historical import make_models
         x, y = make_classification(n_samples=80, n_features=6, n_informative=3, random_state=42)
         for name, model in make_models().items():
             if name != "Dummy_prior":
@@ -67,7 +67,7 @@ class BinaryMetricsTests(unittest.TestCase):
 
     def test_complete_run_exports_metrics_without_any_test_files(self):
         from sklearn.datasets import make_classification
-        from src.mining import make_models, run
+        from src.mining_historical import make_models, run
         x, y = make_classification(n_samples=80, n_features=8, n_informative=4, random_state=42)
         models = make_models()
         for name, model in models.items():
@@ -83,7 +83,7 @@ class BinaryMetricsTests(unittest.TestCase):
                 pd.DataFrame({"target": y[start:end]}).to_csv(data / f"y_{name}.csv", index=False)
                 pd.DataFrame({"patient_nbr": range(start, end)}).to_csv(data / f"ids_{name}.csv", index=False)
             (data / "metadata.json").write_text(json.dumps({"target_mode": "binary", "raw_csv_sha256": "synthetic"}))
-            with patch("src.mining.make_models", return_value=models):
+            with patch("src.mining_historical.make_models", return_value=models):
                 table = run(data, Path(tmp) / "reports")
             self.assertEqual(set(table.model), {"Dummy_prior", "NGBoost", "Rotation_Forest"})
             report = json.loads((Path(tmp) / "reports/experiment.json").read_text())

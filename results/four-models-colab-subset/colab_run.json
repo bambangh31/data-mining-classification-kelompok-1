@@ -1,0 +1,20 @@
+{
+  "runtime": "Google Colab",
+  "gpu": "Tesla T4",
+  "seed": 42,
+  "tabpfn_train_limit_before_ros": 5000,
+  "data_check": {
+    "train_original_rows": 70071,
+    "tabpfn_selected_rows": 5000,
+    "tabpfn_after_ros": 8864,
+    "class_counts_after_ros": {
+      "0": 4432,
+      "1": 4432
+    },
+    "validation_rows": 15065,
+    "patient_overlap": 0,
+    "validation_resampled": false
+  },
+  "bundle_sha256": "c9ad4a5a5a18e12871cdb5744b15d24e319222f76a54633296ead70759a53310",
+  "process_exit_code": 0
+}

@@ -1,0 +1,47 @@
+{
+  "source_sha256": "b70f5c1f928479bd90a9ed4364bf700f15ddbc8b47069e34e45c490c8b7cbf04",
+  "seed": 42,
+  "bags": [
+    {
+      "bag": 1,
+      "patients": 499,
+      "rows_before_ros": 500,
+      "positive_rows_before_ros": 57,
+      "rows_after_ros": 886
+    },
+    {
+      "bag": 2,
+      "patients": 495,
+      "rows_before_ros": 500,
+      "positive_rows_before_ros": 56,
+      "rows_after_ros": 888
+    },
+    {
+      "bag": 3,
+      "patients": 497,
+      "rows_before_ros": 500,
+      "positive_rows_before_ros": 56,
+      "rows_after_ros": 888
+    },
+    {
+      "bag": 4,
+      "patients": 500,
+      "rows_before_ros": 500,
+      "positive_rows_before_ros": 55,
+      "rows_after_ros": 890
+    },
+    {
+      "bag": 5,
+      "patients": 500,
+      "rows_before_ros": 500,
+      "positive_rows_before_ros": 54,
+      "rows_after_ros": 892
+    }
+  ],
+  "validation_rows": 1489,
+  "validation_positives": 146,
+  "validation_patients": 1045,
+  "test_evaluated": false,
+  "ensemble": "Arithmetic mean of five TabPFN v2 CPU estimators fit on disjoint patient subsets.",
+  "threshold": "Maximum F1 on complementary patient-grouped validation folds."
+}

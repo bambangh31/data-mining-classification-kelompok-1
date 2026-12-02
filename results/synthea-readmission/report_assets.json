@@ -1,0 +1,218 @@
+{
+ "cohort": {
+  "episodes": 8770,
+  "patients": 2812,
+  "positives": 2621,
+  "positive_rate": 0.29885974914481184,
+  "positive_patients": 404,
+  "episodes_per_patient": {
+   "count": 2812.0,
+   "mean": 3.12,
+   "std": 4.94,
+   "min": 1.0,
+   "25%": 1.0,
+   "50%": 1.0,
+   "75%": 2.0,
+   "max": 59.0
+  },
+  "age": {
+   "count": 8770.0,
+   "mean": 63.99,
+   "std": 14.1,
+   "min": 14.26,
+   "25%": 54.28,
+   "50%": 66.61,
+   "75%": 73.8,
+   "max": 110.71
+  },
+  "los_days": {
+   "count": 8770.0,
+   "mean": 15.44,
+   "std": 339.03,
+   "min": 1.0,
+   "25%": 1.01,
+   "50%": 1.08,
+   "75%": 1.12,
+   "max": 21837.39
+  },
+  "prior_admissions": {
+   "count": 8770.0,
+   "mean": 4.97,
+   "std": 6.1,
+   "min": 0.0,
+   "25%": 0.0,
+   "50%": 3.0,
+   "75%": 8.0,
+   "max": 58.0
+  },
+  "gender": {
+   "M": 6147,
+   "F": 2623
+  },
+  "n_features_raw": 134,
+  "n_features_final": 146
+ },
+ "rate_by_chemo": {
+  "0": {
+   "n": 5278,
+   "positive_rate": 0.06555513452065176
+  },
+  "1": {
+   "n": 3492,
+   "positive_rate": 0.6514891179839634
+  }
+ },
+ "rate_by_prior": {
+  "0": {
+   "n": 2812,
+   "positive_rate": 0.04054054054054054
+  },
+  "1": {
+   "n": 868,
+   "positive_rate": 0.14861751152073732
+  },
+  "2-3": {
+   "n": 1084,
+   "positive_rate": 0.23247232472324722
+  },
+  "4-7": {
+   "n": 1545,
+   "positive_rate": 0.42265372168284787
+  },
+  ">=8": {
+   "n": 2461,
+   "positive_rate": 0.5985371800081267
+  }
+ },
+ "top_reasons": {
+  "NA": 4328,
+  "COVID-19": 1506,
+  "Primary small cell malignant neoplasm of lung  TNM stage 1 (disorder)": 886,
+  "Impacted molars": 428,
+  "Chronic intractable migraine without aura": 378,
+  "Malignant neoplasm of breast (disorder)": 352,
+  "Chronic pain": 349,
+  "Appendicitis": 173
+ },
+ "lgbm": {
+  "threshold": 0.3549999999999999,
+  "val": {
+   "precision": 0.6197771587743732,
+   "recall": 0.9063136456211812,
+   "f1": 0.7361455748552522
+  },
+  "test": {
+   "precision": 0.6492637215528781,
+   "recall": 0.8434782608695652,
+   "f1": 0.7337367624810892
+  },
+  "val_auc": 0.8876330126595616,
+  "test_auc": 0.8879748933319229,
+  "test_confusion": {
+   "tn": 971,
+   "fp": 262,
+   "fn": 90,
+   "tp": 485
+  }
+ },
+ "val_threshold_table": [
+  {
+   "threshold": 0.2,
+   "precision": 0.5716064757160647,
+   "recall": 0.9348268839103869,
+   "f1": 0.7094281298299846
+  },
+  {
+   "threshold": 0.3,
+   "precision": 0.6098226466575716,
+   "recall": 0.9103869653767821,
+   "f1": 0.7303921568627451
+  },
+  {
+   "threshold": 0.4,
+   "precision": 0.6218130311614731,
+   "recall": 0.8940936863543788,
+   "f1": 0.733500417710944
+  },
+  {
+   "threshold": 0.5,
+   "precision": 0.6205211726384365,
+   "recall": 0.7759674134419552,
+   "f1": 0.6895927601809955
+  },
+  {
+   "threshold": 0.6,
+   "precision": 0.6839080459770115,
+   "recall": 0.4847250509164969,
+   "f1": 0.567342073897497
+  },
+  {
+   "threshold": 0.7,
+   "precision": 0.9253731343283582,
+   "recall": 0.2525458248472505,
+   "f1": 0.3968
+  },
+  {
+   "threshold": 0.8,
+   "precision": 0.9901960784313726,
+   "recall": 0.20570264765784113,
+   "f1": 0.3406408094435076
+  },
+  {
+   "threshold": 0.9,
+   "precision": 1.0,
+   "recall": 0.18126272912423624,
+   "f1": 0.30689655172413793
+  }
+ ],
+ "val_best_min_precision_recall": 0.6297786720321932,
+ "val_recall_when_precision_ge_0.8": 0.32382892057026474,
+ "subgroups_test": {
+  "kemoterapi saat rawat": {
+   "n": 740,
+   "positives": 485,
+   "precision": 0.654421768707483,
+   "recall": 0.9917525773195877,
+   "f1": 0.7885245901639344,
+   "auc": 0.6447624823125127
+  },
+  "tanpa kemoterapi": {
+   "n": 1068,
+   "positives": 90,
+   "precision": 0.3333333333333333,
+   "recall": 0.044444444444444446,
+   "f1": 0.0784313725490196,
+   "auc": 0.85324926153147
+  },
+  "rawat inap pertama": {
+   "n": 563,
+   "positives": 22,
+   "precision": 1.0,
+   "recall": 0.2727272727272727,
+   "f1": 0.42857142857142855,
+   "auc": 0.9203495210888927
+  },
+  "rawat inap ke-2 dst": {
+   "n": 1245,
+   "positives": 553,
+   "precision": 0.6464237516869096,
+   "recall": 0.8661844484629295,
+   "f1": 0.740340030911901,
+   "auc": 0.818462615894386
+  }
+ },
+ "top_features_gain": {
+  "chemo_now": 18054.27543449402,
+  "proc_Combined_chemotherapy_and_radi": 11519.298574924469,
+  "chemo_prev": 3148.1874101161957,
+  "cond_Suspected_lung_cancer__situation_": 3084.0651745796204,
+  "desc": 2274.3781967163086,
+  "cond_Non_small_cell_lung_cancer__disorder_": 2241.1765047311783,
+  "days_since_prev_dc": 2043.4487454891205,
+  "chemo_prior_n": 1416.8007674217224,
+  "adm_in_90d": 1109.9278092384338,
+  "cond_Non_small_cell_carcinoma_of_lung__TNM_st": 782.7160651683807,
+  "n_proc_stay": 776.6606358289719,
+  "los_days": 768.986691236496
+ }
+}
