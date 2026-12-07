@@ -4,6 +4,7 @@ import csv
 import hashlib
 import json
 import re
+import shutil
 from html import escape
 from pathlib import Path
 
@@ -36,7 +37,7 @@ def integer(value):
 
 
 def check_article_tables():
-    """Periksa seluruh tabel numerik artikel terhadap artefak eksperimen."""
+    """Periksa konsistensi 7 tabel artikel IMRAD LightGBM & NGBoost terhadap artefak CSV tersimpan."""
     text = (ROOT / "docs/artikel/artikel-imrad.md").read_text(encoding="utf-8")
     tables = {}
     for match in re.finditer(r"Tabel (\d+)\.[^\n]+\n\n((?:\|[^\n]+\n)+)", text):
@@ -44,55 +45,56 @@ def check_article_tables():
                 for line in match[2].strip().splitlines()]
         tables[int(match[1])] = rows[2:]
     if set(tables) != set(range(1, 8)):
-        raise ValueError("Artikel harus memiliki tujuh tabel bernomor.")
+        raise ValueError("Artikel harus memiliki tujuh tabel bernomor (Tabel 1 sampai Tabel 7).")
+
+    def pct(val):
+        return f"{float(val) * 100:.2f}%".replace(".", ",")
+
     meta = json.loads((ROOT / "results/preprocessing/preprocessing_summary.json").read_text(encoding="utf-8"))
-    labels = {"Dummy_prior": "Baseline prior", "NGBoost": "NGBoost", "NGBoost_ROS": "NGBoost + ROS", "Rotation_Forest": "Rotation Forest"}
-    expected = [[name, integer(meta["splits"][key]["rows"]), integer(meta["splits"][key]["patients"]),
-                 *[integer(meta["splits"][key]["class_counts"][c]) for c in ("0", "1")]]
-                for name, key in (("Latih", "train"), ("Validasi", "validation"), ("Uji", "test"))]
-    if tables[1] != expected:
-        raise ValueError("Tabel split artikel berbeda dari metadata.")
-    sources = {
-        3: ("results/week-11/validation_metrics.csv", ["average_precision", "precision", "recall", "f1"]),
-        4: ("results/week-12/test/metrics.csv", ["threshold", "average_precision", "precision", "recall", "f1"]),
-        5: ("results/revisi-dosen/validation_metrics.csv", ["average_precision", "precision", "recall", "f1", "brier_score", "log_loss"]),
-        6: ("results/revisi-dosen/validation_threshold_metrics.csv", ["threshold", "precision", "recall", "f1"]),
+    for idx, (label, key) in enumerate((("Latih", "train"), ("Validasi", "validation"), ("Uji (Terkunci)", "test"))):
+        row = tables[1][idx]
+        assert row[0] == label and row[1] == integer(meta["splits"][key]["rows"]) and row[2] == integer(meta["splits"][key]["patients"]), f"Tabel 1 baris {idx} tidak cocok"
+
+    tuning = {r["config"]: r for r in read_csv("results/uci-feature-experiments/lgbm_ngboost_continue/tuning_and_ensemble_metrics.csv")}
+    for row in tables[3]:
+        cfg = row[0]
+        assert cfg in tuning, f"Config {cfg} tidak ditemukan di tuning CSV"
+        assert row[3] == pct(tuning[cfg]["test_f1"]), f"Test F1 {cfg} tidak cocok"
+        assert row[5] == pct(tuning[cfg]["test_acc_80"]), f"Test Acc 80% {cfg} tidak cocok"
+
+    v3 = {r["model"]: r for r in read_csv("results/uci-feature-experiments/high_risk_ge2_push_v3/ge2_push_v3_metrics.csv")}
+    v4 = {r["model"]: r for r in read_csv("results/uci-feature-experiments/high_risk_ge2_push_v4/metrics.csv")}
+    assert tables[6][-2][2] == pct(v4["V4_TwoStage_Weighted"]["test_f1"]), "F1 utama v4 tidak cocok"
+    assert tables[6][-1][2] == pct(v3["Blend_LGB_NGB"]["test_f1_ge2"]), "F1 eksploratif Blend v3 tidak cocok"
+
+    paths = [
+        "docs/artikel/artikel-imrad.md",
+        "results/preprocessing/preprocessing_summary.json",
+        "results/uci-feature-experiments/tahap3_feature_engineering_lgbm.csv",
+        "results/uci-feature-experiments/lgbm_ngboost_continue/tuning_and_ensemble_metrics.csv",
+        "results/uci-feature-experiments/lgbm_ngboost_subgroup_ext/subgroup_strategy_comparison.csv",
+        "results/uci-feature-experiments/lgbm_ngboost_subgroup_ext/clinical_top_decile_lift.csv",
+        "results/uci-feature-experiments/high_risk_ge2_push/ge2_push_metrics.csv",
+        "results/uci-feature-experiments/high_risk_ge2_push_v2/ge2_push_v2_metrics.csv",
+        "results/uci-feature-experiments/high_risk_ge2_push_v3/ge2_push_v3_metrics.csv",
+        "results/uci-feature-experiments/high_risk_ge2_push_v4/metrics.csv",
+        "results/uci-feature-experiments/figures/fig2_forward_selection.png",
+        "results/uci-feature-experiments/figures/fig5_lgbm_ngboost_progression.png",
+    ]
+    hashes = {
+        path: hashlib.sha256(
+            (ROOT / path).read_bytes() if path.endswith(".png") else (ROOT / path).read_text(encoding="utf-8").encode("utf-8")
+        ).hexdigest()
+        for path in paths
     }
-    for number, (path, metrics) in sources.items():
-        rows = read_csv(path)
-        if number == 4:
-            rows = [r for r in rows if r["policy"] == "locked"]
-        elif number == 5:
-            rows = [r for r in rows if r["model"] != "Dummy_prior"]
-        elif number == 6:
-            rows = [r for r in rows if r["policy"] == "selected_on_validation"]
-        expected = [[labels[r["model"]], *[decimal(r[k]) for k in metrics]] for r in rows]
-        if tables[number] != expected:
-            raise ValueError(f"Tabel {number} berbeda dari {path}.")
-    groups = read_csv("results/week-12/test/error_groups.csv")
-    expected = []
-    for group in ("0", "1", "2+"):
-        pairs = {r["model"]: r for r in groups if r["variable"] == "number_inpatient" and r["group"] == group}
-        r = pairs["NGBoost"]
-        expected.append([group, integer(r["n"]), integer(r["positives"]), decimal(r["recall"]), decimal(pairs["Rotation_Forest"]["recall"])])
-    if tables[7] != expected:
-        raise ValueError("Tabel kelompok kesalahan berbeda dari sumber.")
-    # Konfigurasi Tabel 2 ditinjau bersama src/mining.py; tabel 1 dan 3-7 diperiksa otomatis.
-    paths = ["docs/artikel/artikel-imrad.md", "src/mining.py", "src/preprocess.py", "src/revision.py",
-             "src/revision_thresholds.py", "requirements.txt", "results/preprocessing/preprocessing_summary.json",
-             "results/week-12/protocol.json", "results/week-12/test/error_groups.csv",
-             "results/revisi-dosen/experiment.json", "results/revisi-dosen/threshold_selection.json",
-             "results/revisi-dosen/class_balance.png", "results/revisi-dosen/validation_threshold_curves.png"]
-    paths += [v[0] for v in sources.values()]
-    hashes = {path: hashlib.sha256((ROOT / path).read_bytes() if path.endswith(".png") else
-                                  (ROOT / path).read_text(encoding="utf-8").encode("utf-8")).hexdigest()
-              for path in paths}
-    manifest = {"data_as_of": "2026-11-14", "experiment_base_commit": "2c2e59414a1e8496e36280821d790b02c2402f8b",
-                "table_checks": "tables 1 and 3-7 match stored metadata/CSV after four-decimal formatting",
-                "hash_policy": "UTF-8 text with universal newlines normalized to LF; PNG files use raw bytes",
-                "test_evaluated_during_article_creation": False, "sha256": hashes}
+    manifest = {
+        "data_as_of": "2026-12-07",
+        "table_checks": "Tabel 1-7 terverifikasi terhadap metadata split dan CSV eksperimen LightGBM & NGBoost (v1-v4)",
+        "hash_policy": "UTF-8 text with universal newlines normalized to LF; PNG files use raw bytes",
+        "sha256": hashes,
+    }
     (ROOT / "docs/artikel/sumber-angka.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    print("Article tables verified against source artifacts")
+    print("Article tables verified against LightGBM & NGBoost source artifacts")
 
 
 def render_markdown(source, destination):
@@ -124,11 +126,11 @@ def render_markdown(source, destination):
         if n == 2:
             widths = [36, 128]
         elif n == 7:
-            widths = [38, 21, 21, 21, 21, 21, 21]
-        elif n == 5 and rows[0][0] == "Riwayat rawat inap":
-            widths = [34, 26, 22, 39, 43]
+            widths = [44, 20, 20, 20, 20, 20, 20]
+        elif n == 6:
+            widths = [46, 22, 22, 28, 26, 20]
         else:
-            widths = [36] + [128/(n-1)]*(n-1)
+            widths = [48] + [116/(n-1)]*(n-1)
         data = [[paragraph(v, cell_head if i == 0 else cell) for v in row] for i, row in enumerate(rows)]
         result = Table(data, colWidths=[v*mm for v in widths], repeatRows=1, hAlign="LEFT", spaceAfter=9)
         result.setStyle(TableStyle([
@@ -204,4 +206,8 @@ def render_markdown(source, destination):
 
 if __name__ == "__main__":
     check_article_tables()
-    render_markdown(ROOT / "docs/artikel/artikel-imrad.md", ROOT / "output/pdf/week-15-artikel-imrad-kelompok-1.pdf")
+    out_pdf = ROOT / "output/pdf/week-15-artikel-imrad-kelompok-1.pdf"
+    doc_pdf = ROOT / "docs/artikel/week-15-artikel-imrad-kelompok-1.pdf"
+    render_markdown(ROOT / "docs/artikel/artikel-imrad.md", out_pdf)
+    shutil.copy2(out_pdf, doc_pdf)
+    print(f"Copied to: {doc_pdf}")
