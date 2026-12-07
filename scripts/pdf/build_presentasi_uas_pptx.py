@@ -79,7 +79,7 @@ def add_textbox(slide, left, top, width, height, text="", font_size=12, bold=Fal
     run.font.bold = bold
     run.font.color.rgb = color
     if hyperlink:
-        run.hyperlink.address = hyperlink
+        tb.click_action.hyperlink.address = hyperlink
     return tb
 
 
