@@ -38,7 +38,10 @@ pdfmetrics.registerFont(TTFont("SlideFont-Bold", "C:/Windows/Fonts/arialbd.ttf")
 TOTAL_SLIDES = 11
 
 
-def draw_header(c: canvas.Canvas, slide_no: int, title: str, subtitle: str, speaker: str):
+GITHUB_URL = "https://github.com/bambangh31/data-mining-classification-kelompok-1"
+
+
+def draw_header(c: canvas.Canvas, slide_no: int, title: str, subtitle: str, speaker: str = ""):
     c.setFillColor(BG_LIGHT)
     c.rect(0, 0, W, H, stroke=0, fill=1)
     # Top navy bar
@@ -54,13 +57,6 @@ def draw_header(c: canvas.Canvas, slide_no: int, title: str, subtitle: str, spea
     c.setFillColor(colors.HexColor("#CBD5E1"))
     c.setFont("SlideFont", 11)
     c.drawString(36, H - 56, subtitle)
-    # Speaker badge top-right
-    badge_w = 185
-    c.setFillColor(TEAL)
-    c.roundRect(W - badge_w - 30, H - 52, badge_w, 26, 5, stroke=0, fill=1)
-    c.setFillColor(colors.white)
-    c.setFont("SlideFont-Bold", 10)
-    c.drawCentredString(W - badge_w / 2 - 30, H - 43, f"Pembicara: {speaker}")
     # Footer
     c.setFillColor(MUTED)
     c.setFont("SlideFont", 9)
@@ -196,6 +192,11 @@ def build_deck():
     c.setFont("SlideFont", 11)
     c.drawString(480, 130, "Program Studi Informatika — Fakultas Teknik")
     c.drawString(480, 112, "Universitas Katolik Widya Mandala Surabaya  |  2026")
+    # GitHub link bar on Slide 1
+    c.setFillColor(colors.HexColor("#5EEAD4"))
+    c.setFont("SlideFont-Bold", 10.5)
+    c.drawString(86, 82, f"GitHub Repository:  {GITHUB_URL}")
+    c.linkURL(GITHUB_URL, (84, 76, 620, 96), relative=0)
     c.showPage()
 
     # ==========================================================================
@@ -541,39 +542,47 @@ def build_deck():
     c.showPage()
 
     # ==========================================================================
-    # SLIDE 11: ANTISIPASI PERTANYAAN DOSEN (Q&A)
+    # SLIDE 11: THANK YOU + GITHUB LINK
     # ==========================================================================
-    draw_header(c, 11, "Antisipasi Pertanyaan Dosen (Ringkasan Q&A)", "Jawaban singkat berbasis bukti eksperimen & standar metodologi", "Semua")
-    draw_table(
-        c,
-        36,
-        438,
-        [
-            ["Pertanyaan Potensial Dosen", "Jawaban Singkat Berbasis Bukti"],
-            [
-                "1. Kenapa F1 keseluruhan masih ~30,9% (tidak bisa 80%)?",
-                "Prevalensi positif hanya 11,56% (1:8,6). Dengan batas sinyal dataset UCI (AUC ~0,696 tanpa leakage), F1 ~30,9% sudah +10,21 poin di atas Dummy (20,72%) dan Top-5% lift mencapai 3,20x. Di kohort >= 2 (prevalensi 22,71%), F1 naik ke 41,17%–41,29%.",
-            ],
-            [
-                "2. Apakah fitur riwayat kausal membocorkan data masa depan?",
-                "Tidak. Pertama, split 100% patient-disjoint (0 overlap pasien). Kedua, seluruh fitur riwayat diurutkan per encounter_id lalu di-shift (strictly prior) sehingga kunjungan ke-t hanya melihat kunjungan 1..(t-1).",
-            ],
-            [
-                "3. Kenapa tidak pakai kohort >= 5 atau >= 6 saja yg F1-nya 56%?",
-                "Karena di >= 5 dan >= 6, Dummy all-positive juga 55,69% dan 56,00%. Selisih model hanya +0,27 poin (>= 5) dan 0,00 poin (>= 6), sehingga tidak memberi manfaat pemilahan dibanding >= 2 (+4,28 poin).",
-            ],
-            [
-                "4. Yang 41% itu milik LightGBM atau NGBoost?",
-                "41,17% (utama pra-uji) milik LightGBM tunggal (V4_TwoStage_Weighted); 41,29% (puncak eksploratif) milik Ensemble Blend LightGBM + NGBoost v3; NGBoost tunggal maksimal 39,84%.",
-            ],
-            [
-                "5. Kenapa NGBoost jauh membaik dibanding Week 12?",
-                "Karena kompresi SVD 32 komponen dihapus. Melatih NGBoost Direct Depth 5 pada fitur kompak Top-35 memulihkan interaksi klinis, menaikkan F1 26,06% -> 30,46% dan recall inpatient=0 >6x (3,28% -> 20,98%).",
-            ],
-        ],
-        [285, 603],
-        font_size=9.8,
-    )
+    c.setFillColor(NAVY)
+    c.rect(0, 0, W, H, stroke=0, fill=1)
+    c.setFillColor(TEAL)
+    c.rect(0, 0, 22, H, stroke=0, fill=1)
+    c.setFillColor(AMBER)
+    c.rect(22, 0, 6, H, stroke=0, fill=1)
+
+    c.setFillColor(colors.white)
+    c.setFont("SlideFont-Bold", 48)
+    c.drawCentredString(W / 2 + 10, H / 2 + 54, "Terima Kasih")
+
+    c.setFillColor(colors.HexColor("#CBD5E1"))
+    c.setFont("SlideFont", 16)
+    c.drawCentredString(W / 2 + 10, H / 2 + 14, "Kelompok 1  |  Mata Kuliah Data Mining  |  Universitas Katolik Widya Mandala Surabaya")
+
+    # Divider line
+    c.setStrokeColor(TEAL)
+    c.setLineWidth(2)
+    c.line(W / 2 - 180, H / 2 - 14, W / 2 + 200, H / 2 - 14)
+
+    # GitHub box
+    box_w, box_h = 620, 64
+    bx = (W - box_w) / 2 + 10
+    by = H / 2 - 102
+    c.setFillColor(colors.HexColor("#1E3A5F"))
+    c.setStrokeColor(TEAL)
+    c.setLineWidth(1.2)
+    c.roundRect(bx, by, box_w, box_h, 10, stroke=1, fill=1)
+    c.setFillColor(colors.HexColor("#94A3B8"))
+    c.setFont("SlideFont-Bold", 10.5)
+    c.drawCentredString(bx + box_w / 2, by + 42, "KODE SUMBER, HASIL EKSPERIMEN, LAPORAN UAS & ARTIKEL IMRAD:")
+    c.setFillColor(colors.HexColor("#5EEAD4"))
+    c.setFont("SlideFont-Bold", 13)
+    c.drawCentredString(bx + box_w / 2, by + 18, GITHUB_URL)
+    c.linkURL(GITHUB_URL, (bx, by, bx + box_w, by + box_h), relative=0)
+
+    c.setFillColor(colors.HexColor("#94A3B8"))
+    c.setFont("SlideFont", 10)
+    c.drawCentredString(W / 2 + 10, 44, "Bambang Herlambang (5803024019)  •  Benedictus Erlangga (5803024011)  •  Robertus Geraldyn A. G. (5803024025)")
     c.showPage()
 
     c.save()
