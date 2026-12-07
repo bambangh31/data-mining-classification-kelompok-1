@@ -1,0 +1,110 @@
+{
+  "baseline_metrics": "history_pruning\\NGBoost_validation.csv",
+  "baseline_variant": "tanpa_agregat",
+  "baseline_columns_before_encoding": [
+    "number_inpatient",
+    "discharge_disposition_id",
+    "diag_3",
+    "diag_2",
+    "diag_1",
+    "time_in_hospital",
+    "number_diagnoses",
+    "medical_specialty",
+    "payer_code",
+    "diabetesMed",
+    "race",
+    "num_procedures",
+    "admission_source_id",
+    "metformin",
+    "number_emergency",
+    "insulin",
+    "fe_discharge_group",
+    "fe_is_home_discharge",
+    "fe_is_facility_or_rehab",
+    "fe_is_ama_or_return",
+    "fe_is_hospice",
+    "fe_diag1_group",
+    "fe_diag2_group",
+    "fe_diag3_group",
+    "fe_is_diabetes_primary",
+    "fe_has_diabetes_complication",
+    "fe_has_heart_failure",
+    "fe_has_renal_disease",
+    "fe_meds_active_count",
+    "fe_meds_up_count",
+    "fe_meds_down_count",
+    "fe_meds_changed_count",
+    "fe_insulin_titrated",
+    "fe_polypharmacy_with_change",
+    "hist_prior_encounters",
+    "hist_is_repeat_patient",
+    "hist_prev_time_in_hospital",
+    "hist_delta_time_in_hospital",
+    "hist_prev_num_medications",
+    "hist_delta_num_medications",
+    "hist_prev_num_lab_procedures",
+    "hist_delta_num_lab_procedures",
+    "hist_prev_num_procedures",
+    "hist_delta_num_procedures",
+    "hist_prev_number_diagnoses",
+    "hist_delta_number_diagnoses",
+    "hist_prev_number_inpatient",
+    "hist_delta_number_inpatient",
+    "hist_prev_number_emergency",
+    "hist_delta_number_emergency",
+    "hist_prev_number_outpatient",
+    "hist_delta_number_outpatient",
+    "hist_prev_meds_changed",
+    "hist_prev_insulin_changed",
+    "hist_ever_insulin",
+    "hist_ever_non_home_discharge",
+    "hist_prev_discharge_disposition_id",
+    "hist_changed_discharge_disposition_id",
+    "hist_prev_admission_source_id",
+    "hist_changed_admission_source_id",
+    "hist_changed_admission_type",
+    "hist_prev_diag_1_band",
+    "hist_same_primary_diag_band"
+  ],
+  "encoding_columns": [
+    "diag_1",
+    "diag_2",
+    "diag_3",
+    "discharge_disposition_id",
+    "medical_specialty"
+  ],
+  "folds": 5,
+  "test_evaluated": false,
+  "history_order": "ascending encounter_id within patient",
+  "variants": {
+    "diagnosis_lintas_kunjungan": {
+      "activity": "Bandingkan kode diagnosis saat ini dengan kunjungan terdahulu",
+      "added_columns": [
+        "add_primary_exact_repeat",
+        "add_primary_seen_last",
+        "add_diagnosis_slots_seen_last",
+        "add_diabetes_code_new_vs_last"
+      ]
+    },
+    "profil_lab_terapi": {
+      "activity": "Gabungkan kategori HbA1c dan glukosa dengan status insulin atau perubahan obat",
+      "added_columns": [
+        "add_lab_profile",
+        "add_a1c_insulin_profile",
+        "add_glucose_change_profile"
+      ]
+    },
+    "gabungan_diagnosis_lab": {
+      "activity": "Tambahkan kedua kelompok fitur sekaligus",
+      "added_columns": [
+        "add_primary_exact_repeat",
+        "add_primary_seen_last",
+        "add_diagnosis_slots_seen_last",
+        "add_diabetes_code_new_vs_last",
+        "add_lab_profile",
+        "add_a1c_insulin_profile",
+        "add_glucose_change_profile"
+      ]
+    }
+  }
+}

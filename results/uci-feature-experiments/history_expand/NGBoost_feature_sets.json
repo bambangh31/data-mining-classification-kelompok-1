@@ -1,0 +1,149 @@
+{
+  "model": "NGBoost",
+  "folds": 5,
+  "selection_policy": "acc_oof_80%",
+  "test_evaluated": false,
+  "selected_variant": "riwayat_16",
+  "prior_results": "strategy_comparison\\NGBoost_validation.csv",
+  "ranking_source": "history_stepwise/NGBoost_ranking.csv",
+  "common_inputs": [
+    "number_inpatient",
+    "discharge_disposition_id",
+    "diag_3",
+    "diag_2",
+    "diag_1",
+    "time_in_hospital",
+    "number_diagnoses",
+    "medical_specialty",
+    "payer_code",
+    "diabetesMed",
+    "race",
+    "num_procedures",
+    "admission_source_id",
+    "metformin",
+    "number_emergency",
+    "insulin",
+    "te_diag_1",
+    "freq_diag_1",
+    "te_diag_2",
+    "freq_diag_2",
+    "te_diag_3",
+    "freq_diag_3",
+    "te_discharge_disposition_id",
+    "freq_discharge_disposition_id",
+    "te_medical_specialty",
+    "freq_medical_specialty"
+  ],
+  "variants": {
+    "seleksi_pruning_lanjut_2": {
+      "history_columns": [
+        "hist_prev_number_inpatient",
+        "hist_delta_number_inpatient",
+        "hist_prev_diag_1_band",
+        "hist_prev_admission_source_id",
+        "hist_delta_number_emergency",
+        "hist_delta_number_outpatient",
+        "hist_prev_num_lab_procedures",
+        "hist_prev_number_emergency"
+      ],
+      "oof_f1": 0.28877385302476655,
+      "thresholds": {
+        "f1_maks": 0.14508113496646066,
+        "acc_oof_76%": 0.14508113496646066,
+        "acc_oof_78%": 0.14855533482143063,
+        "acc_oof_80%": 0.15912093267282432,
+        "acc_oof_82%": 0.1718048524748319
+      }
+    },
+    "seleksi_pruning_lanjut_1": {
+      "history_columns": [
+        "hist_prev_number_inpatient",
+        "hist_delta_number_inpatient",
+        "hist_prev_diag_1_band",
+        "hist_prev_admission_source_id"
+      ],
+      "oof_f1": 0.28928263187287406,
+      "thresholds": {
+        "f1_maks": 0.13250437862796305,
+        "acc_oof_76%": 0.14243491009442263,
+        "acc_oof_78%": 0.1490552294165109,
+        "acc_oof_80%": 0.15951954462241835,
+        "acc_oof_82%": 0.17231475754922776
+      }
+    },
+    "riwayat_10": {
+      "history_columns": [
+        "hist_prev_number_inpatient",
+        "hist_delta_number_inpatient",
+        "hist_prev_diag_1_band",
+        "hist_prev_admission_source_id",
+        "hist_delta_number_emergency",
+        "hist_delta_number_outpatient",
+        "hist_prev_num_lab_procedures",
+        "hist_prev_number_emergency",
+        "hist_prev_discharge_disposition_id",
+        "hist_ever_non_home_discharge"
+      ],
+      "oof_f1": 0.28949637368768066,
+      "thresholds": {
+        "f1_maks": 0.13982925083336895,
+        "acc_oof_76%": 0.13982925083336895,
+        "acc_oof_78%": 0.14873018403358937,
+        "acc_oof_80%": 0.15916505334058476,
+        "acc_oof_82%": 0.172334015704592
+      }
+    },
+    "riwayat_12": {
+      "history_columns": [
+        "hist_prev_number_inpatient",
+        "hist_delta_number_inpatient",
+        "hist_prev_diag_1_band",
+        "hist_prev_admission_source_id",
+        "hist_delta_number_emergency",
+        "hist_delta_number_outpatient",
+        "hist_prev_num_lab_procedures",
+        "hist_prev_number_emergency",
+        "hist_prev_discharge_disposition_id",
+        "hist_ever_non_home_discharge",
+        "hist_prev_insulin_changed",
+        "hist_delta_time_in_hospital"
+      ],
+      "oof_f1": 0.28959643074427094,
+      "thresholds": {
+        "f1_maks": 0.143086013403197,
+        "acc_oof_76%": 0.143086013403197,
+        "acc_oof_78%": 0.14857317176695653,
+        "acc_oof_80%": 0.15924338380619413,
+        "acc_oof_82%": 0.17210007040282274
+      }
+    },
+    "riwayat_16": {
+      "history_columns": [
+        "hist_prev_number_inpatient",
+        "hist_delta_number_inpatient",
+        "hist_prev_diag_1_band",
+        "hist_prev_admission_source_id",
+        "hist_delta_number_emergency",
+        "hist_delta_number_outpatient",
+        "hist_prev_num_lab_procedures",
+        "hist_prev_number_emergency",
+        "hist_prev_discharge_disposition_id",
+        "hist_ever_non_home_discharge",
+        "hist_prev_insulin_changed",
+        "hist_delta_time_in_hospital",
+        "hist_ever_insulin",
+        "hist_changed_discharge_disposition_id",
+        "hist_same_primary_diag_band",
+        "hist_prev_number_outpatient"
+      ],
+      "oof_f1": 0.29024414952892313,
+      "thresholds": {
+        "f1_maks": 0.14555497129477624,
+        "acc_oof_76%": 0.14555497129477624,
+        "acc_oof_78%": 0.14879857658015433,
+        "acc_oof_80%": 0.15901341272381525,
+        "acc_oof_82%": 0.17191535436531719
+      }
+    }
+  }
+}

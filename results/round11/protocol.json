@@ -1,0 +1,29 @@
+{
+  "dataset": "UCI Diabetes 130-US Hospitals 1999–2008",
+  "target": "readmitted <30 days",
+  "models": [
+    "LightGBM",
+    "NGBoost"
+  ],
+  "config": {
+    "LightGBM": "Historical FE4 leaf-wise two-seed configuration",
+    "NGBoost": "Historical NGBoost CV configuration"
+  },
+  "shared_features": "FE4 fold-specific sparse feature bundle with identical matrix values for both models",
+  "top_k_ohe": 180,
+  "encounters": 85136,
+  "patients": 59873,
+  "versions": {
+    "lightgbm": "4.7.0",
+    "ngboost": "0.6.1",
+    "scikit-learn": "1.7.2",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3"
+  },
+  "outer_folds": 5,
+  "outer_seed": 42,
+  "calibration": "First fold of a patient-grouped five-way split of each outer training partition",
+  "threshold": "Maximize positive-class F1 on inner calibration scores over the same 0.05–0.55 grid",
+  "selection_metric": "Pooled held-out positive-class F1",
+  "test_evaluated": false
+}

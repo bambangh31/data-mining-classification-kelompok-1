@@ -1,0 +1,12 @@
+feature,type,nunique_train,missing_pct_train,cramers_v_with_target,spearman_with_target
+number_inpatient,numeric,21,0.0,0.1328,0.1397
+discharge_disposition_id,categorical,21,4.65,0.1147,
+diag_3,categorical,744,1.41,0.084,
+diag_2,categorical,713,0.34,0.0782,
+diag_1,categorical,687,0.02,0.1074,
+time_in_hospital,numeric,14,0.0,0.0487,0.0501
+number_diagnoses,numeric,16,0.0,0.0513,0.0509
+num_medications,numeric,74,0.0,0.0458,0.0462
+medical_specialty,categorical,70,49.04,0.0546,
+payer_code,categorical,17,39.32,0.034,
+diabetesMed,categorical,2,0.0,0.0242,

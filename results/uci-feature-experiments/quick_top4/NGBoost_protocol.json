@@ -1,0 +1,41 @@
+{
+  "model": "NGBoost",
+  "positive_weight": 3.0,
+  "folds": 5,
+  "test_evaluated": false,
+  "selection_policy": "highest positive-class F1 on patient-grouped training OOF",
+  "screened_base": null,
+  "selected_compact_variant": "tambah_profil_lab_terapi",
+  "candidate_source": "LightGBM screening",
+  "variants": {
+    "top4": {
+      "columns": [
+        "number_inpatient",
+        "discharge_disposition_id",
+        "diag_3",
+        "diag_2"
+      ],
+      "threshold": 0.32279198652370655,
+      "oof_f1": 0.27375026145157916
+    },
+    "tambah_profil_lab_terapi": {
+      "columns": [
+        "number_inpatient",
+        "discharge_disposition_id",
+        "diag_3",
+        "diag_2",
+        "diag_1",
+        "time_in_hospital",
+        "number_diagnoses",
+        "num_medications",
+        "hist_prev_number_inpatient",
+        "hist_delta_number_inpatient",
+        "add_lab_profile",
+        "add_a1c_insulin_profile",
+        "add_glucose_change_profile"
+      ],
+      "threshold": 0.3372374349306967,
+      "oof_f1": 0.2856505045093312
+    }
+  }
+}

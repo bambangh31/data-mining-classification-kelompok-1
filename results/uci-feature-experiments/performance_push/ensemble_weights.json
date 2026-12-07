@@ -1,0 +1,22 @@
+{
+  "models": [
+    "LightGBM_ES",
+    "XGBoost",
+    "CatBoost",
+    "NGBoost_Direct"
+  ],
+  "blend_weights": {
+    "LightGBM_ES": 0.0801148811047346,
+    "XGBoost": 0.0,
+    "CatBoost": 0.9198851188952654,
+    "NGBoost_Direct": 7.43526209729514e-17
+  },
+  "stack_coef": {
+    "LightGBM_ES": 0.08831099879060907,
+    "XGBoost": 0.1623508371247272,
+    "CatBoost": 1.2051025266780102,
+    "NGBoost_Direct": -0.4499207901977011
+  },
+  "stack_intercept": -0.010443825319393146,
+  "n_features": 85
+}

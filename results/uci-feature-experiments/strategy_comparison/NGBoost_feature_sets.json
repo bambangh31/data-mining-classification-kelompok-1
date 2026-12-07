@@ -1,0 +1,146 @@
+{
+  "model": "NGBoost",
+  "folds": 5,
+  "test_evaluated": false,
+  "selection_policy": "acc_oof_80%",
+  "winning_strategy": "seleksi_pruning",
+  "selected_variant": "seleksi_pruning_lanjut_1",
+  "common_inputs": [
+    "number_inpatient",
+    "discharge_disposition_id",
+    "diag_3",
+    "diag_2",
+    "diag_1",
+    "time_in_hospital",
+    "number_diagnoses",
+    "medical_specialty",
+    "payer_code",
+    "diabetesMed",
+    "race",
+    "num_procedures",
+    "admission_source_id",
+    "metformin",
+    "number_emergency",
+    "insulin",
+    "te_diag_1",
+    "freq_diag_1",
+    "te_diag_2",
+    "freq_diag_2",
+    "te_diag_3",
+    "freq_diag_3",
+    "te_discharge_disposition_id",
+    "freq_discharge_disposition_id",
+    "te_medical_specialty",
+    "freq_medical_specialty"
+  ],
+  "variants": {
+    "acuan": {
+      "activity": "Acuan 16 fitur asli dengan encoding yang sama",
+      "added_columns": [],
+      "thresholds": {
+        "f1_maks": 0.13195556277811413,
+        "acc_oof_76%": 0.13907910851658284,
+        "acc_oof_78%": 0.14690822652974214,
+        "acc_oof_80%": 0.15761515349515473,
+        "acc_oof_82%": 0.16823697111397679
+      }
+    },
+    "interaksi_korelasi": {
+      "activity": "Tambah empat interaksi kandidat dari analisis asosiasi",
+      "added_columns": [
+        "fe_therapy_profile",
+        "fe_diag1_x_proc",
+        "fe_diag1_x_los",
+        "fe_inpatient_x_diag1"
+      ],
+      "thresholds": {
+        "f1_maks": 0.12613364837400654,
+        "acc_oof_76%": 0.13922494248684178,
+        "acc_oof_78%": 0.1471980048444055,
+        "acc_oof_80%": 0.15636798102218993,
+        "acc_oof_82%": 0.16768785835465322
+      }
+    },
+    "seleksi_pruning": {
+      "activity": "Tambah tiga fitur riwayat hasil seleksi maju dan pemangkasan dari putaran sebelumnya",
+      "added_columns": [
+        "hist_prev_number_inpatient",
+        "hist_delta_number_inpatient",
+        "hist_prev_diag_1_band"
+      ],
+      "thresholds": {
+        "f1_maks": 0.1462761108486552,
+        "acc_oof_76%": 0.1462761108486552,
+        "acc_oof_78%": 0.1485763108755029,
+        "acc_oof_80%": 0.16048578924550194,
+        "acc_oof_82%": 0.17288398443421352
+      }
+    },
+    "rekayasa_klinis": {
+      "activity": "Tambah fitur status pulang, kelompok diagnosis, dan regimen obat",
+      "added_columns": [
+        "fe_discharge_group",
+        "fe_is_home_discharge",
+        "fe_is_facility_or_rehab",
+        "fe_is_ama_or_return",
+        "fe_is_hospice",
+        "fe_diag1_group",
+        "fe_diag2_group",
+        "fe_diag3_group",
+        "fe_is_diabetes_primary",
+        "fe_has_diabetes_complication",
+        "fe_has_heart_failure",
+        "fe_has_renal_disease",
+        "fe_meds_active_count",
+        "fe_meds_up_count",
+        "fe_meds_down_count",
+        "fe_meds_changed_count",
+        "fe_insulin_titrated",
+        "fe_polypharmacy_with_change"
+      ],
+      "thresholds": {
+        "f1_maks": 0.12483867959363966,
+        "acc_oof_76%": 0.14135768238753865,
+        "acc_oof_78%": 0.14716406094682646,
+        "acc_oof_80%": 0.15642248390926747,
+        "acc_oof_82%": 0.16764787229193462
+      }
+    },
+    "seleksi_pruning_lanjut_1": {
+      "activity": "Tambah satu fitur riwayat berikutnya menurut peringkat data latih",
+      "added_columns": [
+        "hist_prev_number_inpatient",
+        "hist_delta_number_inpatient",
+        "hist_prev_diag_1_band",
+        "hist_prev_admission_source_id"
+      ],
+      "thresholds": {
+        "f1_maks": 0.13250437862796305,
+        "acc_oof_76%": 0.14243491009442263,
+        "acc_oof_78%": 0.1490552294165109,
+        "acc_oof_80%": 0.15951954462241835,
+        "acc_oof_82%": 0.17231475754922776
+      }
+    },
+    "seleksi_pruning_lanjut_2": {
+      "activity": "Perluas subset menjadi delapan fitur riwayat",
+      "added_columns": [
+        "hist_prev_number_inpatient",
+        "hist_delta_number_inpatient",
+        "hist_prev_diag_1_band",
+        "hist_prev_admission_source_id",
+        "hist_delta_number_emergency",
+        "hist_delta_number_outpatient",
+        "hist_prev_num_lab_procedures",
+        "hist_prev_number_emergency"
+      ],
+      "thresholds": {
+        "f1_maks": 0.14508113496646066,
+        "acc_oof_76%": 0.14508113496646066,
+        "acc_oof_78%": 0.14855533482143063,
+        "acc_oof_80%": 0.15912093267282432,
+        "acc_oof_82%": 0.1718048524748319
+      }
+    }
+  }
+}

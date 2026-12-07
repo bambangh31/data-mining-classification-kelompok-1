@@ -1,0 +1,175 @@
+{
+  "test_evaluated": false,
+  "selection": "maximum pooled F1 from patient-grouped training predictions",
+  "focus_group": "number_inpatient == 0",
+  "selected": [
+    "acuan",
+    "ambang_per_kelompok"
+  ],
+  "general_features": [
+    "number_inpatient",
+    "discharge_disposition_id",
+    "diag_3",
+    "diag_2",
+    "diag_1",
+    "time_in_hospital",
+    "number_diagnoses",
+    "medical_specialty",
+    "payer_code",
+    "diabetesMed",
+    "race",
+    "num_procedures",
+    "admission_source_id",
+    "metformin",
+    "number_emergency",
+    "insulin",
+    "hist_prev_number_inpatient",
+    "hist_delta_number_inpatient",
+    "hist_delta_number_outpatient",
+    "hist_delta_number_emergency",
+    "hist_prior_encounters",
+    "hist_prev_diag_1_band",
+    "hist_delta_number_diagnoses",
+    "hist_prev_admission_source_id",
+    "te_diag_1",
+    "freq_diag_1",
+    "te_diag_2",
+    "freq_diag_2",
+    "te_diag_3",
+    "freq_diag_3",
+    "te_discharge_disposition_id",
+    "freq_discharge_disposition_id",
+    "te_medical_specialty",
+    "freq_medical_specialty"
+  ],
+  "specialist_features": [
+    "number_inpatient",
+    "discharge_disposition_id",
+    "diag_3",
+    "diag_2",
+    "diag_1",
+    "time_in_hospital",
+    "number_diagnoses",
+    "medical_specialty",
+    "payer_code",
+    "diabetesMed",
+    "race",
+    "num_procedures",
+    "admission_source_id",
+    "metformin",
+    "number_emergency",
+    "insulin",
+    "hist_prev_number_inpatient",
+    "hist_delta_number_inpatient",
+    "hist_delta_number_outpatient",
+    "hist_delta_number_emergency",
+    "hist_prior_encounters",
+    "hist_prev_diag_1_band",
+    "hist_delta_number_diagnoses",
+    "hist_prev_admission_source_id",
+    "te_diag_1",
+    "freq_diag_1",
+    "te_diag_2",
+    "freq_diag_2",
+    "te_diag_3",
+    "freq_diag_3",
+    "te_discharge_disposition_id",
+    "freq_discharge_disposition_id",
+    "te_medical_specialty",
+    "freq_medical_specialty",
+    "age",
+    "admission_type_id",
+    "num_lab_procedures",
+    "number_outpatient",
+    "add_lab_profile",
+    "add_a1c_insulin_profile",
+    "add_glucose_change_profile"
+  ],
+  "candidates": [
+    {
+      "score": "acuan",
+      "threshold_policy": "global",
+      "thresholds": {
+        "0": 0.2670464921725178
+      },
+      "oof_f1": 0.29856247696277183
+    },
+    {
+      "score": "acuan",
+      "threshold_policy": "ambang_per_kelompok",
+      "thresholds": {
+        "0": 0.2590942508055501,
+        "1": 0.26793840718861045
+      },
+      "oof_f1": 0.29927788178657394
+    },
+    {
+      "score": "spesialis_25%",
+      "threshold_policy": "global",
+      "thresholds": {
+        "0": 0.25959406297424775
+      },
+      "oof_f1": 0.29808625099215097
+    },
+    {
+      "score": "spesialis_25%",
+      "threshold_policy": "ambang_per_kelompok",
+      "thresholds": {
+        "0": 0.2590942508055501,
+        "1": 0.2711664365834112
+      },
+      "oof_f1": 0.29884024094219186
+    },
+    {
+      "score": "spesialis_50%",
+      "threshold_policy": "global",
+      "thresholds": {
+        "0": 0.2596179213926452
+      },
+      "oof_f1": 0.2975812146892655
+    },
+    {
+      "score": "spesialis_50%",
+      "threshold_policy": "ambang_per_kelompok",
+      "thresholds": {
+        "0": 0.2590942508055501,
+        "1": 0.263462560330735
+      },
+      "oof_f1": 0.2978252203570005
+    },
+    {
+      "score": "spesialis_75%",
+      "threshold_policy": "global",
+      "thresholds": {
+        "0": 0.2502754575330137
+      },
+      "oof_f1": 0.29643153526970956
+    },
+    {
+      "score": "spesialis_75%",
+      "threshold_policy": "ambang_per_kelompok",
+      "thresholds": {
+        "0": 0.2590942508055501,
+        "1": 0.26339871082355015
+      },
+      "oof_f1": 0.29685912444228474
+    },
+    {
+      "score": "spesialis_100%",
+      "threshold_policy": "global",
+      "thresholds": {
+        "0": 0.25906944332987075
+      },
+      "oof_f1": 0.2949408901251738
+    },
+    {
+      "score": "spesialis_100%",
+      "threshold_policy": "ambang_per_kelompok",
+      "thresholds": {
+        "0": 0.2590942508055501,
+        "1": 0.24344618084195863
+      },
+      "oof_f1": 0.2957244157260941
+    }
+  ]
+}

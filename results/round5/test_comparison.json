@@ -1,0 +1,23 @@
+{
+  "test_rows": 14978,
+  "test_patients": 10566,
+  "test_positives": 1731,
+  "reproduced_components": {
+    "Stack_Isotonic_FE3": {
+      "historical_f1": 0.31885714285714284,
+      "current_f1": 0.31891788912173746,
+      "confusion_matrix_reproduced": false
+    },
+    "LGB_LeafWise_FE4": {
+      "historical_f1": 0.3174980205859066,
+      "current_f1": 0.31601903251387786,
+      "confusion_matrix_reproduced": false
+    }
+  },
+  "delta_f1": -0.00034496152467555774,
+  "paired_patient_bootstrap_ci95": [
+    -0.007076828418503421,
+    0.006490804361336319
+  ],
+  "winner_on_historical_test": "Stack_Isotonic_FE3"
+}

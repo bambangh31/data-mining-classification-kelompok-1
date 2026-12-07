@@ -1,0 +1,31 @@
+{
+  "models": [
+    "LightGBM_LeafWise",
+    "LightGBM_ExtraTrees",
+    "XGBoost_Native",
+    "HistGB_Native",
+    "CatBoost_Depth6"
+  ],
+  "logloss_weights": {
+    "LightGBM_LeafWise": 0.09871679171820039,
+    "LightGBM_ExtraTrees": 0.11276367258827724,
+    "XGBoost_Native": 2.805224967363482e-17,
+    "HistGB_Native": 0.19405163819908938,
+    "CatBoost_Depth6": 0.594467897494433
+  },
+  "f1opt_weights": {
+    "LightGBM_LeafWise": 0.1448092776271404,
+    "LightGBM_ExtraTrees": 0.08312751033050257,
+    "XGBoost_Native": 0.020653976018190714,
+    "HistGB_Native": 0.1373209753145712,
+    "CatBoost_Depth6": 0.6140882607095951
+  },
+  "stack_coef": {
+    "LightGBM_LeafWise": -0.04683517220372473,
+    "LightGBM_ExtraTrees": 0.20016435815095207,
+    "XGBoost_Native": -0.0309249164439133,
+    "HistGB_Native": 0.27955192007617113,
+    "CatBoost_Depth6": 0.6684582645750643
+  },
+  "n_features": 119
+}

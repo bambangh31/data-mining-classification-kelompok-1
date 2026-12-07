@@ -1,0 +1,45 @@
+{
+  "seed": 42,
+  "train_rows": 70071,
+  "validation_rows": 15065,
+  "validation_positives": 1659,
+  "kept_features_stage2": [
+    "number_inpatient",
+    "discharge_disposition_id",
+    "diag_3",
+    "diag_2",
+    "diag_1",
+    "time_in_hospital",
+    "number_diagnoses",
+    "medical_specialty",
+    "payer_code",
+    "diabetesMed",
+    "race",
+    "num_procedures",
+    "admission_source_id",
+    "metformin",
+    "number_emergency",
+    "insulin"
+  ],
+  "dropped_features_stage2": [
+    "num_medications",
+    "number_outpatient",
+    "num_lab_procedures",
+    "admission_type_id",
+    "change",
+    "A1Cresult",
+    "max_glu_serum",
+    "age",
+    "gender"
+  ],
+  "helpful_fe_groups": [
+    "FE1_discharge_clinical",
+    "FE2_icd9_comorbidity",
+    "FE3_medication_regimen"
+  ],
+  "best_fe_groups": [
+    "FE1_discharge_clinical",
+    "FE2_icd9_comorbidity",
+    "FE3_medication_regimen"
+  ]
+}

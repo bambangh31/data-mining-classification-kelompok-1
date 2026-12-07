@@ -1,0 +1,33 @@
+{
+  "deltas": {
+    "all": {
+      "delta_f1": 4.143573470621886e-05,
+      "delta_recall": -0.0005194265530853448,
+      "delta_average_precision": 0.00027142754091113996,
+      "delta_f1_bootstrap_ci95": [
+        -0.001999143334965897,
+        0.0021238179795148118
+      ]
+    },
+    "focus": {
+      "delta_f1": 0.0003295485537481435,
+      "delta_recall": 0.0008333333333333387,
+      "delta_average_precision": -6.246332948692257e-05,
+      "delta_f1_bootstrap_ci95": [
+        -0.004854304976408141,
+        0.005518731799175169
+      ]
+    }
+  },
+  "focus_fold_matched_alerts": {
+    "fe4": {
+      "alerts": 784,
+      "true_positives": 213
+    },
+    "fe4_diagnosis_emergency": {
+      "alerts": 784,
+      "true_positives": 211
+    }
+  },
+  "historical_test_evaluated": false
+}

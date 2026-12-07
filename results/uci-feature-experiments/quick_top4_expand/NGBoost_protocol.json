@@ -1,0 +1,54 @@
+{
+  "model": "NGBoost",
+  "folds": 5,
+  "test_evaluated": false,
+  "positive_weight": 3.0,
+  "base_features": [
+    "number_inpatient",
+    "discharge_disposition_id",
+    "diag_3",
+    "diag_2",
+    "diag_1",
+    "time_in_hospital",
+    "number_diagnoses",
+    "num_medications",
+    "hist_prev_number_inpatient",
+    "hist_delta_number_inpatient",
+    "add_lab_profile",
+    "add_a1c_insulin_profile",
+    "add_glucose_change_profile"
+  ],
+  "selection_policy": "max F1 on grouped train OOF",
+  "selected_compact_variant": "tambah_keduanya",
+  "new_variants": {
+    "tambah_keduanya": {
+      "features": [
+        "number_inpatient",
+        "discharge_disposition_id",
+        "diag_3",
+        "diag_2",
+        "diag_1",
+        "time_in_hospital",
+        "number_diagnoses",
+        "num_medications",
+        "hist_prev_number_inpatient",
+        "hist_delta_number_inpatient",
+        "add_lab_profile",
+        "add_a1c_insulin_profile",
+        "add_glucose_change_profile",
+        "medical_specialty",
+        "payer_code",
+        "admission_source_id",
+        "diabetesMed",
+        "hist_delta_number_outpatient",
+        "hist_delta_number_emergency",
+        "hist_prior_encounters",
+        "hist_prev_diag_1_band",
+        "hist_delta_number_diagnoses",
+        "hist_prev_admission_source_id"
+      ],
+      "threshold": 0.33974207247916693,
+      "oof_f1": 0.288406390823433
+    }
+  }
+}

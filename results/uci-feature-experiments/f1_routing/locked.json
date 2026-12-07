@@ -1,0 +1,138 @@
+{
+  "test_evaluated": false,
+  "selection_policy": "maximize pooled positive-class F1 on grouped training OOF",
+  "selected_score": "gabungan_LightGBM_50%",
+  "selected_grouping": "kunjungan_terdahulu",
+  "experiments": [
+    {
+      "score": "LightGBM",
+      "grouping": "global",
+      "cutoffs": {
+        "0": 0.2670464921725178
+      },
+      "oof_f1": 0.29856247696277183
+    },
+    {
+      "score": "LightGBM",
+      "grouping": "riwayat_rawat_inap",
+      "cutoffs": {
+        "0": 0.26793840718861045,
+        "1": 0.2590942508055501
+      },
+      "oof_f1": 0.29927788178657394
+    },
+    {
+      "score": "LightGBM",
+      "grouping": "kunjungan_terdahulu",
+      "cutoffs": {
+        "0": 0.24708961540906071,
+        "1": 0.2670464921725178
+      },
+      "oof_f1": 0.2999694176241863
+    },
+    {
+      "score": "NGBoost",
+      "grouping": "global",
+      "cutoffs": {
+        "0": 0.330229032036014
+      },
+      "oof_f1": 0.2970798075327692
+    },
+    {
+      "score": "NGBoost",
+      "grouping": "riwayat_rawat_inap",
+      "cutoffs": {
+        "0": 0.33222588440482187,
+        "1": 0.3306769085633695
+      },
+      "oof_f1": 0.2971238015839933
+    },
+    {
+      "score": "NGBoost",
+      "grouping": "kunjungan_terdahulu",
+      "cutoffs": {
+        "0": 0.3297869948288019,
+        "1": 0.330229032036014
+      },
+      "oof_f1": 0.2972200356299457
+    },
+    {
+      "score": "gabungan_LightGBM_25%",
+      "grouping": "global",
+      "cutoffs": {
+        "0": 0.3120466195900846
+      },
+      "oof_f1": 0.2981918865629064
+    },
+    {
+      "score": "gabungan_LightGBM_25%",
+      "grouping": "riwayat_rawat_inap",
+      "cutoffs": {
+        "0": 0.3022998246756383,
+        "1": 0.312482327012112
+      },
+      "oof_f1": 0.2986219985147289
+    },
+    {
+      "score": "gabungan_LightGBM_25%",
+      "grouping": "kunjungan_terdahulu",
+      "cutoffs": {
+        "0": 0.29803943762745566,
+        "1": 0.32726718963824347
+      },
+      "oof_f1": 0.29898391193903473
+    },
+    {
+      "score": "gabungan_LightGBM_50%",
+      "grouping": "global",
+      "cutoffs": {
+        "0": 0.28201661647836934
+      },
+      "oof_f1": 0.2985440734293401
+    },
+    {
+      "score": "gabungan_LightGBM_50%",
+      "grouping": "riwayat_rawat_inap",
+      "cutoffs": {
+        "0": 0.2816179448868681,
+        "1": 0.2898853688376407
+      },
+      "oof_f1": 0.2992414974308784
+    },
+    {
+      "score": "gabungan_LightGBM_50%",
+      "grouping": "kunjungan_terdahulu",
+      "cutoffs": {
+        "0": 0.2820785598686616,
+        "1": 0.3013354073296419
+      },
+      "oof_f1": 0.300278504515149
+    },
+    {
+      "score": "gabungan_LightGBM_75%",
+      "grouping": "global",
+      "cutoffs": {
+        "0": 0.26501030282660665
+      },
+      "oof_f1": 0.2985688369280387
+    },
+    {
+      "score": "gabungan_LightGBM_75%",
+      "grouping": "riwayat_rawat_inap",
+      "cutoffs": {
+        "0": 0.27415390936251904,
+        "1": 0.2633540173483106
+      },
+      "oof_f1": 0.29912788328307116
+    },
+    {
+      "score": "gabungan_LightGBM_75%",
+      "grouping": "kunjungan_terdahulu",
+      "cutoffs": {
+        "0": 0.26501030282660665,
+        "1": 0.2817243214875822
+      },
+      "oof_f1": 0.3000341530054645
+    }
+  ]
+}

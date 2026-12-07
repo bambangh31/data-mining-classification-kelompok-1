@@ -1,0 +1,42 @@
+{
+  "target": "readmitted <30 days",
+  "model": "LGB_LeafWise_FE4",
+  "top_k_ohe": 180,
+  "lightgbm_version": "4.7.0",
+  "fold_seed": 42,
+  "folds": 5,
+  "threshold_rule": "maximize pooled development OOF F1 on the same ascending 0.05–0.55 grid",
+  "excluded_discharge_codes": [
+    11,
+    13,
+    14,
+    19,
+    20,
+    21
+  ],
+  "valid_genders": [
+    "Female",
+    "Male"
+  ],
+  "history": "rebuild FE4 encounter history within each cohort",
+  "development": {
+    "project": {
+      "encounters": 85136,
+      "patients": 59873,
+      "positives": 9626
+    },
+    "documented_restrictions": {
+      "encounters": 84479,
+      "patients": 59493,
+      "positives": 9590
+    }
+  },
+  "raw_documented_cohort_encounters": 99340,
+  "article_cohort_encounters": 75081,
+  "test_history": "Previously evaluated historical test partition",
+  "primary_comparison": "both models on the same retained historical test encounters",
+  "locked_thresholds": {
+    "project": 0.14500000000000002,
+    "documented_restrictions": 0.155
+  }
+}

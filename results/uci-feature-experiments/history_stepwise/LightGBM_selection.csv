@@ -1,0 +1,10 @@
+variant,activity,features,history_features,oof_accuracy,oof_f1,threshold,method,step,feature,compared_with,accepted,delta_oof_f1
+acuan_penuh,Acuan dengan 29 fitur riwayat,76,29,0.8004167201838136,0.29621055809974334,0.1688494795414307,,,,,,
+tanpa_riwayat,Acuan tanpa riwayat,47,0,0.8000599392045211,0.27783505154639176,0.16904215457653887,,,,,,
+forward_1,Tambah hist_prev_number_inpatient,48,1,0.8000456679653495,0.29097717726835687,0.17189125572150216,forward,1.0,hist_prev_number_inpatient,tanpa_riwayat,True,0.013142125721965103
+forward_2,Tambah hist_delta_number_inpatient,49,2,0.8044412096302322,0.29478668107663014,0.172766667035669,forward,2.0,hist_delta_number_inpatient,forward_1,True,0.0038095038082732735
+forward_3,Tambah hist_delta_number_outpatient,50,3,0.8029998144738908,0.29607343192248853,0.17142182628760658,forward,3.0,hist_delta_number_outpatient,forward_2,True,0.0012867508458583865
+pruning_1,Hapus hist_delta_num_procedures,75,28,0.8002311940745815,0.2973597028410802,0.1686399700411886,pruning,1.0,hist_delta_num_procedures,acuan_penuh,True,0.0011491447413368716
+pruning_2,Hapus hist_prev_num_medications,74,27,0.8008448573589645,0.2974374465085838,0.16878602553775063,pruning,2.0,hist_prev_num_medications,pruning_1,True,7.774366750357142e-05
+pruning_3,Hapus hist_prev_time_in_hospital,73,26,0.8000028542478343,0.29577889447236183,0.16860842929837266,pruning,3.0,hist_prev_time_in_hospital,pruning_2,False,-0.0016585520362219497
+top_8,Pertahankan 8 fitur riwayat peringkat tertinggi,55,8,0.8022577100369626,0.29486005089058526,0.16999098193218967,,,,,,

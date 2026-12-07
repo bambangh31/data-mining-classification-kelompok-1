@@ -1,0 +1,5 @@
+variant,method,step,feature,compared_with,accepted,delta_oof_f1,features,oof_f1
+forward_1,forward,1,hist_prev_num_lab_procedures,acuan,False,-0.0011509357611569904,35,0.29741154120161484
+forward_2,forward,2,hist_delta_num_medications,acuan,False,-0.0019557083356705474,35,0.2966067686271013
+pruning_1,pruning,1,hist_prev_admission_source_id,acuan,False,-0.0019089000462616523,33,0.2966535769165102
+pruning_2,pruning,2,hist_delta_number_diagnoses,acuan,False,-0.0007659045167446865,33,0.29779657244602714

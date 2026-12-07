@@ -1,0 +1,5 @@
+,number_inpatient,time_in_hospital,number_diagnoses,num_medications
+number_inpatient,1.0,0.0928,0.1337,0.1012
+time_in_hospital,0.0928,1.0,0.2377,0.4661
+number_diagnoses,0.1337,0.2377,1.0,0.2935
+num_medications,0.1012,0.4661,0.2935,1.0

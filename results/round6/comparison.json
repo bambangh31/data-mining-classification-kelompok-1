@@ -1,0 +1,27 @@
+{
+  "full_test": {
+    "encounters": 14978,
+    "patients": 10566,
+    "positives": 1731
+  },
+  "shared_test": {
+    "encounters": 14861,
+    "patients": 10494,
+    "positives": 1724
+  },
+  "delta_f1": -0.002464982854565867,
+  "paired_patient_bootstrap_ci95": [
+    -0.010481209733183219,
+    0.005288964500101804
+  ],
+  "project_total": {
+    "encounters": 100114,
+    "patients": 70439,
+    "positives": 11357
+  },
+  "restricted_total": {
+    "encounters": 99340,
+    "patients": 69987,
+    "positives": 11314
+  }
+}

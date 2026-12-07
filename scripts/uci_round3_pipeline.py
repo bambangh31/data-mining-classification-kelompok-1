@@ -1241,7 +1241,7 @@ def run_cv_stage(n_trials_lgb: int = 20, n_trials_cb: int = 10, top_k_ohe: int =
     print(f"\n[CV] Selesai dalam {time.time()-t0:.1f}s. Hasil tersimpan di {OUT_DIR / 'cv_results.json'}", flush=True)
 
 
-def run_locked_test_stage():
+def run_locked_test_stage(*, predict_isotonic_only: bool = False):
     """Evaluasi SATU KALI pada set uji (14.978 kunjungan) memakai konfigurasi & ambang terkunci dari CV."""
     t0 = time.time()
     cv_path = OUT_DIR / "cv_results.json"
@@ -1282,28 +1282,28 @@ def run_locked_test_stage():
     X_dev_cb = prep_cb.fit_transform(X_dev, y_dev)
     X_test_cb = prep_cb.transform(X_test)
 
-    # 2. Fit juga baseline FE2 pada seluruh dev untuk pembandingan adil di test (jumlah data latih sama!)
-    prep_fe2_sp = HybridClinicalPreprocessor(feature_set="fe2", use_ohe=True, output_mode="sparse", random_state=SEED)
-    X2_dev_sp = prep_fe2_sp.fit_transform(X_dev, y_dev)
-    X2_test_sp = prep_fe2_sp.transform(X_test)
-
-    prep_fe2_cb = HybridClinicalPreprocessor(feature_set="fe2", use_ohe=False, output_mode="catboost", random_state=SEED)
-    X2_dev_cb = prep_fe2_cb.fit_transform(X_dev, y_dev)
-    X2_test_cb = prep_fe2_cb.transform(X_test)
-
     test_probs = {}
-    test_probs["Base_LGB_FE2"] = lgb.LGBMClassifier(
-        n_estimators=800, learning_rate=0.02, num_leaves=31, min_child_samples=60,
-        subsample=0.8, subsample_freq=1, colsample_bytree=0.5, reg_alpha=1.0, reg_lambda=10.0,
-        random_state=SEED, n_jobs=-1, verbose=-1,
-    ).fit(X2_dev_sp, y_dev).predict_proba(X2_test_sp)[:, 1]
+    if not predict_isotonic_only:
+        # Fit the FE2 comparators only for the full Round 3 report.
+        prep_fe2_sp = HybridClinicalPreprocessor(feature_set="fe2", use_ohe=True, output_mode="sparse", random_state=SEED)
+        X2_dev_sp = prep_fe2_sp.fit_transform(X_dev, y_dev)
+        X2_test_sp = prep_fe2_sp.transform(X_test)
 
-    test_probs["Base_CB_FE2"] = CatBoostClassifier(
-        iterations=1000, learning_rate=0.025, depth=6, l2_leaf_reg=12, max_ctr_complexity=2,
-        cat_features=prep_fe2_cb.cb_cat_cols_, random_seed=SEED, thread_count=-1,
-        allow_writing_files=False, verbose=0,
-    ).fit(X2_dev_cb, y_dev).predict_proba(X2_test_cb)[:, 1]
-    test_probs["Base_Blend_FE2"] = 0.5 * test_probs["Base_LGB_FE2"] + 0.5 * test_probs["Base_CB_FE2"]
+        prep_fe2_cb = HybridClinicalPreprocessor(feature_set="fe2", use_ohe=False, output_mode="catboost", random_state=SEED)
+        X2_dev_cb = prep_fe2_cb.fit_transform(X_dev, y_dev)
+        X2_test_cb = prep_fe2_cb.transform(X_test)
+
+        test_probs["Base_LGB_FE2"] = lgb.LGBMClassifier(
+            n_estimators=800, learning_rate=0.02, num_leaves=31, min_child_samples=60,
+            subsample=0.8, subsample_freq=1, colsample_bytree=0.5, reg_alpha=1.0, reg_lambda=10.0,
+            random_state=SEED, n_jobs=-1, verbose=-1,
+        ).fit(X2_dev_sp, y_dev).predict_proba(X2_test_sp)[:, 1]
+        test_probs["Base_CB_FE2"] = CatBoostClassifier(
+            iterations=1000, learning_rate=0.025, depth=6, l2_leaf_reg=12, max_ctr_complexity=2,
+            cat_features=prep_fe2_cb.cb_cat_cols_, random_seed=SEED, thread_count=-1,
+            allow_writing_files=False, verbose=0,
+        ).fit(X2_dev_cb, y_dev).predict_proba(X2_test_cb)[:, 1]
+        test_probs["Base_Blend_FE2"] = 0.5 * test_probs["Base_LGB_FE2"] + 0.5 * test_probs["Base_CB_FE2"]
 
     # 3. Fit 5 base learners Putaran 3 pada dev
     test_probs["LGB_Tuned_FE3_FS"] = lgb.LGBMClassifier(**cv_cfg["optuna_lgb_params"]).fit(
@@ -1313,10 +1313,14 @@ def run_locked_test_stage():
     test_probs["LGB_ET_FE3_FS"] = lgb.LGBMClassifier(**cv_cfg["lgb_et_params"]).fit(
         X_dev_fs, y_dev
     ).predict_proba(X_test_fs)[:, 1]
+    if predict_isotonic_only:
+        print("  FE3 LightGBM learners finished. Fitting CatBoost.", flush=True)
 
     test_probs["CB_Tuned_FE3"] = CatBoostClassifier(
         cat_features=prep_cb.cb_cat_cols_, **cv_cfg["optuna_cb_params"]
     ).fit(X_dev_cb, y_dev).predict_proba(X_test_cb)[:, 1]
+    if predict_isotonic_only:
+        print("  FE3 CatBoost finished. Fitting the final base learners.", flush=True)
 
     test_probs["HistGB_FE3"] = HistGradientBoostingClassifier(**cv_cfg["hgb_params"]).fit(
         X_dev_d, y_dev
@@ -1345,15 +1349,17 @@ def run_locked_test_stage():
 
     # 5. Fit Calibrators (Platt & Isotonic) strictly pada OOF Stack_LogReg_FE3 -> apply ke test
     oof_stack = oof_npz["Stack_LogReg_FE3"]
+    iso = IsotonicRegression(out_of_bounds="clip").fit(oof_stack, y_dev)
+    test_probs["Stack_Isotonic_FE3"] = iso.predict(test_probs["Stack_LogReg_FE3"])
+    if predict_isotonic_only:
+        return test_df["encounter_id"].to_numpy(), test_probs["Stack_Isotonic_FE3"]
+
     platt = LogisticRegression(C=1e4, max_iter=500).fit(
         logit(np.clip(oof_stack, 1e-6, 1 - 1e-6)).reshape(-1, 1), y_dev
     )
     test_probs["Stack_Platt_FE3"] = platt.predict_proba(
         logit(np.clip(test_probs["Stack_LogReg_FE3"], 1e-6, 1 - 1e-6)).reshape(-1, 1)
     )[:, 1]
-
-    iso = IsotonicRegression(out_of_bounds="clip").fit(oof_stack, y_dev)
-    test_probs["Stack_Isotonic_FE3"] = iso.predict(test_probs["Stack_LogReg_FE3"])
 
     # Evaluasi dengan threshold TERKUNCI dari OOF CV
     locked_thrs = cv_cfg["locked_max_f1_thresholds"]

@@ -1,0 +1,23 @@
+{
+  "models": [
+    "LGB10_Top40_Leaf15",
+    "LGB10_Top40_Leaf31",
+    "LGB10_Top40_ExtraTrees",
+    "LGB10_Full90_Leaf23",
+    "NGB5_Top40_D5_w1"
+  ],
+  "blend_weights": {
+    "LGB10_Top40_Leaf15": 0.17541266118746549,
+    "LGB10_Top40_Leaf31": 0.14280632232569318,
+    "LGB10_Top40_ExtraTrees": 0.3229071376358176,
+    "LGB10_Full90_Leaf23": 0.3588738788510238,
+    "NGB5_Top40_D5_w1": 0.0
+  },
+  "stack_coef": {
+    "LGB10_Top40_Leaf15": 0.028475849615962594,
+    "LGB10_Top40_Leaf31": -0.01993577706437779,
+    "LGB10_Top40_ExtraTrees": 0.38099368700254815,
+    "LGB10_Full90_Leaf23": 0.537372701484144,
+    "NGB5_Top40_D5_w1": 0.05081272506815461
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "seed": 42,
+  "train_rows": 70071,
+  "test_rows": 14978,
+  "test_positives": 1731,
+  "test_prevalence": 0.11556950193617305,
+  "train_test_patient_overlap": 0,
+  "val_test_patient_overlap": 0,
+  "kept_features": [
+    "number_inpatient",
+    "discharge_disposition_id",
+    "diag_3",
+    "diag_2",
+    "diag_1",
+    "time_in_hospital",
+    "number_diagnoses",
+    "medical_specialty",
+    "payer_code",
+    "diabetesMed",
+    "race",
+    "num_procedures",
+    "admission_source_id",
+    "metformin",
+    "number_emergency",
+    "insulin"
+  ],
+  "best_fe_groups": [
+    "FE1_discharge_clinical",
+    "FE2_icd9_comorbidity",
+    "FE3_medication_regimen"
+  ],
+  "configs_evaluated": [
+    "C1_Baseline_43fitur",
+    "C4_Forward_Selected",
+    "C5_Selected_Plus_FE"
+  ],
+  "locked_thresholds": {
+    "LightGBM__C1_Baseline_43fitur": {
+      "threshold": 0.1366171164289549,
+      "val_accuracy": 0.7401924991702622,
+      "val_f1": 0.2875864579541318,
+      "val_roc_auc": 0.6787962655966213,
+      "val_ap": 0.23395965157855
+    },
+    "CatBoost__C1_Baseline_43fitur": {
+      "threshold": 0.1393128319070636,
+      "val_accuracy": 0.7698639230003319,
+      "val_f1": 0.2943211886830857,
+      "val_roc_auc": 0.6840347142431793,
+      "val_ap": 0.2496476542655706
+    },
+    "LogisticRegression__C1_Baseline_43fitur": {
+      "threshold": 0.1347167266005136,
+      "val_accuracy": 0.7359442416196482,
+      "val_f1": 0.2711615976548186,
+      "val_roc_auc": 0.6642143896235679,
+      "val_ap": 0.2140833630270492
+    },
+    "NGBoost (SVD32)__C1_Baseline_43fitur": {
+      "threshold": 0.1298943116175567,
+      "val_accuracy": 0.7573182874211749,
+      "val_f1": 0.2553971486761711,
+      "val_roc_auc": 0.6435778083585508,
+      "val_ap": 0.2010960150225466
+    },
+    "LightGBM__C4_Forward_Selected": {
+      "threshold": 0.1513791954014245,
+      "val_accuracy": 0.7746432127447727,
+      "val_f1": 0.2857142857142857,
+      "val_roc_auc": 0.6775733644045018,
+      "val_ap": 0.2337600188600415
+    },
+    "CatBoost__C4_Forward_Selected": {
+      "threshold": 0.1414227213570965,
+      "val_accuracy": 0.768536342515765,
+      "val_f1": 0.2954132147908668,
+      "val_roc_auc": 0.6836729876423042,
+      "val_ap": 0.2491215557598698
+    },
+    "LogisticRegression__C4_Forward_Selected": {
+      "threshold": 0.1362204109284633,
+      "val_accuracy": 0.7403252572187189,
+      "val_f1": 0.2638313887843432,
+      "val_roc_auc": 0.6636939889177221,
+      "val_ap": 0.2147698485786234
+    },
+    "NGBoost (Direct)__C4_Forward_Selected": {
+      "threshold": 0.1251283684300221,
+      "val_accuracy": 0.7208098240955858,
+      "val_f1": 0.2795477903391572,
+      "val_roc_auc": 0.668543530885067,
+      "val_ap": 0.2221656477213069
+    },
+    "LightGBM__C5_Selected_Plus_FE": {
+      "threshold": 0.1451963529560905,
+      "val_accuracy": 0.7611018918021905,
+      "val_f1": 0.2899980272243046,
+      "val_roc_auc": 0.6796464242752227,
+      "val_ap": 0.2366906240327619
+    },
+    "CatBoost__C5_Selected_Plus_FE": {
+      "threshold": 0.1383129435366668,
+      "val_accuracy": 0.7571855293727182,
+      "val_f1": 0.2897087378640777,
+      "val_roc_auc": 0.6867239008524697,
+      "val_ap": 0.25039310324462
+    },
+    "LogisticRegression__C5_Selected_Plus_FE": {
+      "threshold": 0.1548186038679903,
+      "val_accuracy": 0.7871224692997013,
+      "val_f1": 0.269642450466864,
+      "val_roc_auc": 0.6644456338632572,
+      "val_ap": 0.2144062594004383
+    },
+    "NGBoost (Direct)__C5_Selected_Plus_FE": {
+      "threshold": 0.1446107467423784,
+      "val_accuracy": 0.7786923332227016,
+      "val_f1": 0.283626987537602,
+      "val_roc_auc": 0.6746059473158807,
+      "val_ap": 0.2237435142307497
+    }
+  }
+}

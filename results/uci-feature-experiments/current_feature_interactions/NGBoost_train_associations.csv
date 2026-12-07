@@ -1,0 +1,7 @@
+feature_a,feature_b,method,value,rows
+diabetesMed,insulin,Cramer's V (corrected),0.5801806750330394,70071
+diabetesMed,metformin,Cramer's V (corrected),0.2720774346784367,70071
+insulin,metformin,Cramer's V (corrected),0.03355586084296644,70071
+diag_1_group,num_procedures_binned,Cramer's V (corrected),0.2851227117658014,70071
+number_inpatient,hist_prev_number_inpatient,Spearman,0.6683526856571589,20764
+number_emergency,hist_prev_number_emergency,Spearman,0.7149582304612356,20764

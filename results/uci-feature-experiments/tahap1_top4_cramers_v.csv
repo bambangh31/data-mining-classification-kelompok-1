@@ -1,0 +1,5 @@
+,number_inpatient,discharge_disposition_id,diag_3,diag_2
+number_inpatient,1.0,0.0787,0.1634,0.1569
+discharge_disposition_id,0.0787,1.0,0.0796,0.0814
+diag_3,0.1634,0.0796,1.0,0.18
+diag_2,0.1569,0.0814,0.18,1.0

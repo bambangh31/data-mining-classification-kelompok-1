@@ -1,0 +1,39 @@
+{
+  "model": "LGB_LeafWise_FE4",
+  "target": "readmitted <30 days",
+  "source": "Round 4 archived five-fold patient-grouped development predictions",
+  "source_sha256": "fcb08089648f3f8454fc89383713f45df156ed9fde25c1dd8dfce7f5f1ab4721",
+  "test_evaluated": false,
+  "encounters": 85136,
+  "patients": 59873,
+  "positives": 9626,
+  "baseline_threshold": 0.14500000000000002,
+  "baseline_metrics": {
+    "accuracy": 0.7677245818455177,
+    "balanced_accuracy": 0.6348380689268511,
+    "precision": 0.23383162863886703,
+    "recall": 0.463120714730937,
+    "f1": 0.3107594716113067,
+    "roc_auc": 0.6988798147800992,
+    "average_precision": 0.2609327662493742,
+    "brier_score": 0.09331962676436754,
+    "log_loss": 0.3244370663250354,
+    "tn": 60903,
+    "fp": 14607,
+    "fn": 5168,
+    "tp": 4458
+  },
+  "near_margin_probability_points": 0.02,
+  "near_misses": 809,
+  "far_misses": 4359,
+  "median_missed_score": 0.0904227801327934,
+  "same_oof_best_single_threshold": 0.1460884894421241,
+  "same_oof_best_single_threshold_f1": 0.31135660005629046,
+  "same_oof_max_f1_gain": 0.0005971284449837744,
+  "same_oof_largest_missed_intersection": {
+    "group": "0 / Home",
+    "threshold": 0.14121209219853267,
+    "max_pooled_f1_gain": 0.00046590447874644836
+  },
+  "limitation": "Threshold and subgroup results describe the archived OOF scores. The maximum F1 uses the same development labels to select and describe its threshold."
+}

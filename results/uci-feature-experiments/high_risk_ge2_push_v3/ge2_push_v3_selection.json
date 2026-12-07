@@ -1,0 +1,37 @@
+{
+  "selected_model": "LGB_Full_TwoStage",
+  "locked_threshold": 0.19039436550468816,
+  "selection": "Maximum smoothed F1 (70% validation, 30% training OOF)",
+  "threshold_grid": "Validation probability quantiles from 0.12 to 0.70, 117 points, 9-point moving average",
+  "lightgbm_folds": 7,
+  "ngboost_folds": 5,
+  "seed": 42,
+  "patient_disjoint": true,
+  "test_labels_used_for_selection": false,
+  "test_split_reused_from_v2": true,
+  "stack": {
+    "Stack_LGB": {
+      "intercept": -0.017805395519394855,
+      "coefficients": {
+        "LGB_Top40": -0.039995679322588296,
+        "LGB_Full_NewHistory": 0.028016332121261187,
+        "LGB_Full_ExtraTrees": 0.5373359192505258,
+        "LGB_Full_CohortWeighted": 0.43906044697985896,
+        "LGB_Full_ThreeClass": -0.11708274917223685,
+        "LGB_Full_TwoStage": 0.11637500591305804
+      }
+    },
+    "Stack_LGB_NGB": {
+      "intercept": 0.07348271226918938,
+      "coefficients": {
+        "LGB_Top40": -0.1519094346549241,
+        "LGB_Full_NewHistory": 0.01055077003323254,
+        "LGB_Full_ExtraTrees": 0.5129236307207251,
+        "LGB_Full_CohortWeighted": 0.41922625465254737,
+        "LGB_Full_ThreeClass": -0.09406639866057152,
+        "LGB_Full_TwoStage": 0.05722464244400842,
+        "NGBoost_D5": 0.2650657803690325
+      }
+    }
+  }
+}

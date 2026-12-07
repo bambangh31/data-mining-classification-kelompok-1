@@ -1,0 +1,79 @@
+{
+  "selection_policy": "acc_oof_80%",
+  "winning_strategy": "seleksi_pruning",
+  "beats_baseline_oof": true,
+  "initial_trials": {
+    "acuan": {
+      "activity": "Acuan 16 fitur asli dengan encoding yang sama",
+      "added_columns": [],
+      "oof_f1": 0.2776426760490506
+    },
+    "interaksi_korelasi": {
+      "activity": "Tambah empat interaksi kandidat dari analisis asosiasi",
+      "added_columns": [
+        "fe_therapy_profile",
+        "fe_diag1_x_proc",
+        "fe_diag1_x_los",
+        "fe_inpatient_x_diag1"
+      ],
+      "oof_f1": 0.27596931370516276
+    },
+    "seleksi_pruning": {
+      "activity": "Tambah tiga fitur riwayat hasil seleksi maju dan pemangkasan dari putaran sebelumnya",
+      "added_columns": [
+        "hist_prev_number_inpatient",
+        "hist_delta_number_inpatient",
+        "hist_delta_number_outpatient"
+      ],
+      "oof_f1": 0.2958639428398913
+    },
+    "rekayasa_klinis": {
+      "activity": "Tambah fitur status pulang, kelompok diagnosis, dan regimen obat",
+      "added_columns": [
+        "fe_discharge_group",
+        "fe_is_home_discharge",
+        "fe_is_facility_or_rehab",
+        "fe_is_ama_or_return",
+        "fe_is_hospice",
+        "fe_diag1_group",
+        "fe_diag2_group",
+        "fe_diag3_group",
+        "fe_is_diabetes_primary",
+        "fe_has_diabetes_complication",
+        "fe_has_heart_failure",
+        "fe_has_renal_disease",
+        "fe_meds_active_count",
+        "fe_meds_up_count",
+        "fe_meds_down_count",
+        "fe_meds_changed_count",
+        "fe_insulin_titrated",
+        "fe_polypharmacy_with_change"
+      ],
+      "oof_f1": 0.2809484705399302
+    }
+  },
+  "followup_locked_before_validation": {
+    "seleksi_pruning_lanjut_1": [
+      "Tambah satu fitur riwayat berikutnya menurut peringkat data latih",
+      [
+        "hist_prev_number_inpatient",
+        "hist_delta_number_inpatient",
+        "hist_delta_number_outpatient",
+        "hist_delta_number_emergency"
+      ]
+    ],
+    "seleksi_pruning_lanjut_2": [
+      "Perluas subset menjadi delapan fitur riwayat",
+      [
+        "hist_prev_number_inpatient",
+        "hist_delta_number_inpatient",
+        "hist_delta_number_outpatient",
+        "hist_delta_number_emergency",
+        "hist_prior_encounters",
+        "hist_prev_diag_1_band",
+        "hist_delta_number_diagnoses",
+        "hist_prev_admission_source_id"
+      ]
+    ]
+  }
+}

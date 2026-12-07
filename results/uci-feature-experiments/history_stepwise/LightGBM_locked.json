@@ -1,0 +1,290 @@
+{
+  "model": "LightGBM",
+  "folds": 5,
+  "test_evaluated": false,
+  "selection_policy": "acc_oof_80%",
+  "screening": "mean increase in held-fold log loss after one permutation per feature and fold",
+  "forward_winner": "forward_3",
+  "pruning_winner": "pruning_2",
+  "oof_winner": "pruning_2",
+  "validated_variants": [
+    "acuan_penuh",
+    "tanpa_riwayat",
+    "forward_3",
+    "pruning_2",
+    "top_8"
+  ],
+  "non_history_columns": [
+    "number_inpatient",
+    "discharge_disposition_id",
+    "diag_3",
+    "diag_2",
+    "diag_1",
+    "time_in_hospital",
+    "number_diagnoses",
+    "medical_specialty",
+    "payer_code",
+    "diabetesMed",
+    "race",
+    "num_procedures",
+    "admission_source_id",
+    "metformin",
+    "number_emergency",
+    "insulin",
+    "fe_discharge_group",
+    "fe_is_home_discharge",
+    "fe_is_facility_or_rehab",
+    "fe_is_ama_or_return",
+    "fe_is_hospice",
+    "fe_diag1_group",
+    "fe_diag2_group",
+    "fe_diag3_group",
+    "fe_is_diabetes_primary",
+    "fe_has_diabetes_complication",
+    "fe_has_heart_failure",
+    "fe_has_renal_disease",
+    "fe_meds_active_count",
+    "fe_meds_up_count",
+    "fe_meds_down_count",
+    "fe_meds_changed_count",
+    "fe_insulin_titrated",
+    "fe_polypharmacy_with_change",
+    "add_lab_profile",
+    "add_a1c_insulin_profile",
+    "add_glucose_change_profile",
+    "te_diag_1",
+    "freq_diag_1",
+    "te_diag_2",
+    "freq_diag_2",
+    "te_diag_3",
+    "freq_diag_3",
+    "te_discharge_disposition_id",
+    "freq_discharge_disposition_id",
+    "te_medical_specialty",
+    "freq_medical_specialty"
+  ],
+  "trials": {
+    "acuan_penuh": {
+      "history_columns": [
+        "hist_prior_encounters",
+        "hist_is_repeat_patient",
+        "hist_prev_time_in_hospital",
+        "hist_delta_time_in_hospital",
+        "hist_prev_num_medications",
+        "hist_delta_num_medications",
+        "hist_prev_num_lab_procedures",
+        "hist_delta_num_lab_procedures",
+        "hist_prev_num_procedures",
+        "hist_delta_num_procedures",
+        "hist_prev_number_diagnoses",
+        "hist_delta_number_diagnoses",
+        "hist_prev_number_inpatient",
+        "hist_delta_number_inpatient",
+        "hist_prev_number_emergency",
+        "hist_delta_number_emergency",
+        "hist_prev_number_outpatient",
+        "hist_delta_number_outpatient",
+        "hist_prev_meds_changed",
+        "hist_prev_insulin_changed",
+        "hist_ever_insulin",
+        "hist_ever_non_home_discharge",
+        "hist_prev_discharge_disposition_id",
+        "hist_changed_discharge_disposition_id",
+        "hist_prev_admission_source_id",
+        "hist_changed_admission_source_id",
+        "hist_changed_admission_type",
+        "hist_prev_diag_1_band",
+        "hist_same_primary_diag_band"
+      ],
+      "thresholds": {
+        "f1_maks": 0.16524345101667093,
+        "acc_oof_76%": 0.16524345101667093,
+        "acc_oof_78%": 0.16524345101667093,
+        "acc_oof_80%": 0.1688494795414307,
+        "acc_oof_82%": 0.1834582429211686
+      }
+    },
+    "tanpa_riwayat": {
+      "history_columns": [],
+      "thresholds": {
+        "f1_maks": 0.14753433128572976,
+        "acc_oof_76%": 0.1491162547828892,
+        "acc_oof_78%": 0.15789461757283219,
+        "acc_oof_80%": 0.16904215457653887,
+        "acc_oof_82%": 0.18361666386931258
+      }
+    },
+    "forward_1": {
+      "history_columns": [
+        "hist_prev_number_inpatient"
+      ],
+      "thresholds": {
+        "f1_maks": 0.14920745261447055,
+        "acc_oof_76%": 0.14920745261447055,
+        "acc_oof_78%": 0.1610378925721802,
+        "acc_oof_80%": 0.17189125572150216,
+        "acc_oof_82%": 0.1867555229892469
+      }
+    },
+    "forward_2": {
+      "history_columns": [
+        "hist_prev_number_inpatient",
+        "hist_delta_number_inpatient"
+      ],
+      "thresholds": {
+        "f1_maks": 0.14950867136142704,
+        "acc_oof_76%": 0.14950867136142704,
+        "acc_oof_78%": 0.1584141298378042,
+        "acc_oof_80%": 0.172766667035669,
+        "acc_oof_82%": 0.18565005400508938
+      }
+    },
+    "forward_3": {
+      "history_columns": [
+        "hist_prev_number_inpatient",
+        "hist_delta_number_inpatient",
+        "hist_delta_number_outpatient"
+      ],
+      "thresholds": {
+        "f1_maks": 0.1595103595075585,
+        "acc_oof_76%": 0.1595103595075585,
+        "acc_oof_78%": 0.1595103595075585,
+        "acc_oof_80%": 0.17142182628760658,
+        "acc_oof_82%": 0.18508116874447994
+      }
+    },
+    "pruning_1": {
+      "history_columns": [
+        "hist_prior_encounters",
+        "hist_is_repeat_patient",
+        "hist_prev_time_in_hospital",
+        "hist_delta_time_in_hospital",
+        "hist_prev_num_medications",
+        "hist_delta_num_medications",
+        "hist_prev_num_lab_procedures",
+        "hist_delta_num_lab_procedures",
+        "hist_prev_num_procedures",
+        "hist_prev_number_diagnoses",
+        "hist_delta_number_diagnoses",
+        "hist_prev_number_inpatient",
+        "hist_delta_number_inpatient",
+        "hist_prev_number_emergency",
+        "hist_delta_number_emergency",
+        "hist_prev_number_outpatient",
+        "hist_delta_number_outpatient",
+        "hist_prev_meds_changed",
+        "hist_prev_insulin_changed",
+        "hist_ever_insulin",
+        "hist_ever_non_home_discharge",
+        "hist_prev_discharge_disposition_id",
+        "hist_changed_discharge_disposition_id",
+        "hist_prev_admission_source_id",
+        "hist_changed_admission_source_id",
+        "hist_changed_admission_type",
+        "hist_prev_diag_1_band",
+        "hist_same_primary_diag_band"
+      ],
+      "thresholds": {
+        "f1_maks": 0.15065932145051153,
+        "acc_oof_76%": 0.15065932145051153,
+        "acc_oof_78%": 0.16095308644964124,
+        "acc_oof_80%": 0.1686399700411886,
+        "acc_oof_82%": 0.18365339715735152
+      }
+    },
+    "pruning_2": {
+      "history_columns": [
+        "hist_prior_encounters",
+        "hist_is_repeat_patient",
+        "hist_prev_time_in_hospital",
+        "hist_delta_time_in_hospital",
+        "hist_delta_num_medications",
+        "hist_prev_num_lab_procedures",
+        "hist_delta_num_lab_procedures",
+        "hist_prev_num_procedures",
+        "hist_prev_number_diagnoses",
+        "hist_delta_number_diagnoses",
+        "hist_prev_number_inpatient",
+        "hist_delta_number_inpatient",
+        "hist_prev_number_emergency",
+        "hist_delta_number_emergency",
+        "hist_prev_number_outpatient",
+        "hist_delta_number_outpatient",
+        "hist_prev_meds_changed",
+        "hist_prev_insulin_changed",
+        "hist_ever_insulin",
+        "hist_ever_non_home_discharge",
+        "hist_prev_discharge_disposition_id",
+        "hist_changed_discharge_disposition_id",
+        "hist_prev_admission_source_id",
+        "hist_changed_admission_source_id",
+        "hist_changed_admission_type",
+        "hist_prev_diag_1_band",
+        "hist_same_primary_diag_band"
+      ],
+      "thresholds": {
+        "f1_maks": 0.1557953523702665,
+        "acc_oof_76%": 0.1557953523702665,
+        "acc_oof_78%": 0.15643698835440997,
+        "acc_oof_80%": 0.16878602553775063,
+        "acc_oof_82%": 0.18582796120412828
+      }
+    },
+    "pruning_3": {
+      "history_columns": [
+        "hist_prior_encounters",
+        "hist_is_repeat_patient",
+        "hist_delta_time_in_hospital",
+        "hist_delta_num_medications",
+        "hist_prev_num_lab_procedures",
+        "hist_delta_num_lab_procedures",
+        "hist_prev_num_procedures",
+        "hist_prev_number_diagnoses",
+        "hist_delta_number_diagnoses",
+        "hist_prev_number_inpatient",
+        "hist_delta_number_inpatient",
+        "hist_prev_number_emergency",
+        "hist_delta_number_emergency",
+        "hist_prev_number_outpatient",
+        "hist_delta_number_outpatient",
+        "hist_prev_meds_changed",
+        "hist_prev_insulin_changed",
+        "hist_ever_insulin",
+        "hist_ever_non_home_discharge",
+        "hist_prev_discharge_disposition_id",
+        "hist_changed_discharge_disposition_id",
+        "hist_prev_admission_source_id",
+        "hist_changed_admission_source_id",
+        "hist_changed_admission_type",
+        "hist_prev_diag_1_band",
+        "hist_same_primary_diag_band"
+      ],
+      "thresholds": {
+        "f1_maks": 0.15617824178342488,
+        "acc_oof_76%": 0.15617824178342488,
+        "acc_oof_78%": 0.15654879530199786,
+        "acc_oof_80%": 0.16860842929837266,
+        "acc_oof_82%": 0.1836047114065349
+      }
+    },
+    "top_8": {
+      "history_columns": [
+        "hist_prior_encounters",
+        "hist_delta_number_diagnoses",
+        "hist_prev_number_inpatient",
+        "hist_delta_number_inpatient",
+        "hist_delta_number_emergency",
+        "hist_delta_number_outpatient",
+        "hist_prev_admission_source_id",
+        "hist_prev_diag_1_band"
+      ],
+      "thresholds": {
+        "f1_maks": 0.1509486423133969,
+        "acc_oof_76%": 0.1509486423133969,
+        "acc_oof_78%": 0.15777026962472743,
+        "acc_oof_80%": 0.16999098193218967,
+        "acc_oof_82%": 0.18429710817839623
+      }
+    }
+  }
+}

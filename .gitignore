@@ -12,14 +12,19 @@ Thumbs.db
 
 # Environment dan cache jika menggunakan Python/Jupyter
 .venv/
+.venv-cpu/
 venv/
 __pycache__/
 *.py[cod]
 *.tabpfn_fit
+catboost_info/
 /results/four-models*/models/
 .ipynb_checkpoints/
 .pytest_cache/
 .ruff_cache/
+
+# Dataset lokal berukuran besar (tidak ikut di-push ke GitHub)
+/data/synthea100k/
 
 # Hanya dua berkas data asli yang dipublikasikan; artefak hasil tetap lokal
 /data/raw/*

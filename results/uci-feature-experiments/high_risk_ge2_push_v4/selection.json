@@ -1,0 +1,18 @@
+{
+  "selected_model": "V4_TwoStage_Weighted",
+  "locked_threshold": 0.18539500914769488,
+  "selection_rule": "Highest smoothed F1 (70% validation, 30% grouped training OOF), including locked v3",
+  "test_split_previously_used": true,
+  "test_labels_used_for_selection": false,
+  "stack_coefficients": [
+    0.22143722930535253,
+    0.35914800292791227,
+    0.2690259674997306,
+    0.06367439234683121,
+    0.2668887097926569,
+    -0.03852911184035622
+  ],
+  "stack_intercept": -0.40967909583898837,
+  "lightgbm_folds": 7,
+  "seed": 42
+}

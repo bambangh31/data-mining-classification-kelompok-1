@@ -1,0 +1,12 @@
+{
+  "best_lgb": "LGB_T1_Default31",
+  "best_ngb": "NGB_T3_D5_180",
+  "blend_weights": {
+    "LGB_T1_Default31": 0.7,
+    "NGB_T3_D5_180": 0.3
+  },
+  "stack_coef": {
+    "LGB_T1_Default31": 0.8214739502820149,
+    "NGB_T3_D5_180": 0.20578393513755114
+  }
+}

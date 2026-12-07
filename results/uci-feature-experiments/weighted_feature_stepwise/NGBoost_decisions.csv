@@ -1,0 +1,5 @@
+variant,method,step,feature,compared_with,accepted,delta_oof_f1,features,oof_f1
+forward_1,forward,1,hist_prev_number_diagnoses,acuan,False,-0.0004314833706881571,43,0.29664832416208103
+forward_2,forward,2,hist_prev_time_in_hospital,acuan,False,-0.00018797164383427267,43,0.2968918358889349
+pruning_1,pruning,1,hist_prev_number_outpatient,acuan,True,0.00014379187228780177,41,0.297223599405057
+pruning_2,pruning,2,hist_same_primary_diag_band,pruning_1,False,-0.0008536342136099551,40,0.29636996519144704

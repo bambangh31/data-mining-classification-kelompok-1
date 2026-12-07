@@ -50,8 +50,6 @@ import lightgbm as lgb
 import numpy as np
 import pandas as pd
 import scipy.sparse as sp
-import torch
-import torch.nn as nn
 import xgboost as xgb
 from catboost import CatBoostClassifier
 from scipy.optimize import minimize
@@ -64,6 +62,14 @@ from sklearn.linear_model import LogisticRegression, LogisticRegressionCV
 from sklearn.metrics import log_loss
 from sklearn.model_selection import StratifiedGroupKFold
 from sklearn.preprocessing import OneHotEncoder, QuantileTransformer, StandardScaler
+
+try:
+    import torch
+    import torch.nn as nn
+except ModuleNotFoundError as error:
+    if error.name != "torch":
+        raise
+    torch = nn = None
 
 from scripts.uci_round3_pipeline import (
     ALL_23_MEDS,
@@ -667,7 +673,7 @@ class FoldFeatureBundleFE4:
 
         return np.column_stack(tr_cols).astype(np.float32), np.column_stack(va_cols).astype(np.float32), names
 
-    def fit_transform_pair(self, fe_tr: pd.DataFrame, y_tr: np.ndarray, fe_va: pd.DataFrame):
+    def fit_transform_pair(self, fe_tr: pd.DataFrame, y_tr: np.ndarray, fe_va: pd.DataFrame, *, sparse_only=False):
         non_num = set(
             ["encounter_id", "patient_nbr", "los_bin", "diag_1_grp", "diag_2_grp", "diag_3_grp",
              "diag_1_stem", "diag_2_stem", "diag_3_stem", "prev_dc_id", "prev_diag1_stem"]
@@ -701,6 +707,8 @@ class FoldFeatureBundleFE4:
         sel = GainFeatureSelector(n_dense=n_dense, top_k_ohe=self.top_k_ohe, random_state=SEED)
         X_tr_fs = sel.fit_transform(X_tr_full, y_tr)
         X_va_fs = sel.transform(X_va_full)
+        if sparse_only:
+            return {"X_tr_fs": X_tr_fs, "X_va_fs": X_va_fs}
 
         # DataFrame untuk CatBoost (compact 10 cats) & LightGBM Native Categorical (full 18 cats)
         cb_tr = pd.DataFrame(dense_tr, columns=dense_names)
@@ -745,10 +753,12 @@ class FoldFeatureBundleFE4:
         }
 
 
-class TabularResNetEE(nn.Module):
+class TabularResNetEE(nn.Module if nn is not None else object):
     """Residual MLP + Entity Embeddings (arsitektur non-tree sejati untuk keragaman ensemble)."""
 
     def __init__(self, n_num: int, emb_cards: list[int], hidden: int = 192, dropout: float = 0.25):
+        if nn is None:
+            raise ModuleNotFoundError("PyTorch is required to train TabularResNetEE")
         super().__init__()
         self.embs = nn.ModuleList([
             nn.Embedding(card, min(24, max(4, int(round(card ** 0.45 * 2))))) for card in emb_cards
@@ -785,6 +795,8 @@ def fit_predict_torch_resnet(
     epochs: int = 14, batch_size: int = 512, seed: int = SEED,
 ) -> np.ndarray:
     """Latih PyTorch Tabular ResNet+EE dengan inner patient-grouped validation checkpoint (nol peeking)."""
+    if torch is None:
+        raise ModuleNotFoundError("PyTorch is required to train the Round 4 neural model")
     torch.manual_seed(seed)
     np.random.seed(seed)
     torch.set_num_threads(min(8, os.cpu_count() or 4))
@@ -858,6 +870,19 @@ def fit_nonneg_logodds_stack(Z_tr: np.ndarray, y_tr: np.ndarray, Z_va: np.ndarra
     return expit(Z_va @ w_opt + b_opt), w_opt, b_opt
 
 
+def fit_predict_leafwise(X_tr_fs, y_tr: np.ndarray, X_va_fs) -> np.ndarray:
+    p_lgb_lw = []
+    for sd in (SEED, SEED + 101):
+        m = lgb.LGBMClassifier(
+            objective="binary", n_estimators=700, learning_rate=0.015, num_leaves=45, max_depth=7,
+            min_child_samples=130, subsample=0.82, subsample_freq=1, colsample_bytree=0.50,
+            reg_alpha=1.0, reg_lambda=8.0, min_split_gain=0.10,
+            random_state=sd, n_jobs=-1, verbose=-1,
+        ).fit(X_tr_fs, y_tr)
+        p_lgb_lw.append(m.predict_proba(X_va_fs)[:, 1])
+    return np.mean(p_lgb_lw, axis=0)
+
+
 def fit_predict_all_base_models(bundle: dict, y_tr: np.ndarray, g_tr: np.ndarray, verbose: bool = False) -> dict[str, np.ndarray]:
     """Latih 8 base model lintas 5 keluarga arsitektur pada 1 fold (nol intipan ke validasi/test)."""
     preds = {}
@@ -869,16 +894,7 @@ def fit_predict_all_base_models(bundle: dict, y_tr: np.ndarray, g_tr: np.ndarray
 
     # 1. LightGBM Leaf-Wise (2-seed ensemble untuk meredam varians pohon)
     tm = time.time()
-    p_lgb_lw = []
-    for sd in (SEED, SEED + 101):
-        m = lgb.LGBMClassifier(
-            objective="binary", n_estimators=700, learning_rate=0.015, num_leaves=45, max_depth=7,
-            min_child_samples=130, subsample=0.82, subsample_freq=1, colsample_bytree=0.50,
-            reg_alpha=1.0, reg_lambda=8.0, min_split_gain=0.10,
-            random_state=sd, n_jobs=-1, verbose=-1,
-        ).fit(X_tr_fs, y_tr)
-        p_lgb_lw.append(m.predict_proba(X_va_fs)[:, 1])
-    preds["LGB_LeafWise_FE4"] = np.mean(p_lgb_lw, axis=0)
+    preds["LGB_LeafWise_FE4"] = fit_predict_leafwise(X_tr_fs, y_tr, X_va_fs)
     _log("LGB_LeafWise_FE4", tm)
 
     # 2. LightGBM Native Categorical Splits (Fisher-optimal pada 18 kategori kardinalitas tinggi)

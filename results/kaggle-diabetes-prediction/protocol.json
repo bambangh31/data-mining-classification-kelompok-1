@@ -1,0 +1,102 @@
+{
+  "source": "https://www.kaggle.com/datasets/iammustafatz/diabetes-prediction-dataset",
+  "data_sha256": "f233fc470e904201f35310d061cb46ca0a6bc7ca5c3e428b769fb4f87f69929b",
+  "target": "diabetes",
+  "target_positive": 1,
+  "original_rows": 100000,
+  "exact_duplicate_rows_removed": 3854,
+  "split_seed": 42,
+  "split": "60/20/20 with stratified groups of identical eight-predictor profiles",
+  "splits": {
+    "train": {
+      "rows": 57693,
+      "positive": 5112
+    },
+    "validation": {
+      "rows": 19226,
+      "positive": 1676
+    },
+    "test": {
+      "rows": 19227,
+      "positive": 1694
+    }
+  },
+  "patient_id_available": false,
+  "threshold_rule": "maximize positive-class F1 on validation",
+  "specifications": [
+    {
+      "model": "LightGBM",
+      "variant": "semua_8_fitur",
+      "columns": [
+        "gender",
+        "age",
+        "hypertension",
+        "heart_disease",
+        "smoking_history",
+        "bmi",
+        "HbA1c_level",
+        "blood_glucose_level"
+      ],
+      "threshold": 0.49029111323629576
+    },
+    {
+      "model": "LightGBM",
+      "variant": "dua_fitur_lab",
+      "columns": [
+        "HbA1c_level",
+        "blood_glucose_level"
+      ],
+      "threshold": 0.9992767518282155
+    },
+    {
+      "model": "LightGBM",
+      "variant": "enam_fitur_tanpa_lab",
+      "columns": [
+        "gender",
+        "age",
+        "hypertension",
+        "heart_disease",
+        "smoking_history",
+        "bmi"
+      ],
+      "threshold": 0.19636218019788237
+    },
+    {
+      "model": "NGBoost",
+      "variant": "semua_8_fitur",
+      "columns": [
+        "gender",
+        "age",
+        "hypertension",
+        "heart_disease",
+        "smoking_history",
+        "bmi",
+        "HbA1c_level",
+        "blood_glucose_level"
+      ],
+      "threshold": 0.23173634979450788
+    },
+    {
+      "model": "NGBoost",
+      "variant": "dua_fitur_lab",
+      "columns": [
+        "HbA1c_level",
+        "blood_glucose_level"
+      ],
+      "threshold": 0.999885675785755
+    },
+    {
+      "model": "NGBoost",
+      "variant": "enam_fitur_tanpa_lab",
+      "columns": [
+        "gender",
+        "age",
+        "hypertension",
+        "heart_disease",
+        "smoking_history",
+        "bmi"
+      ],
+      "threshold": 0.19306723960397493
+    }
+  ]
+}

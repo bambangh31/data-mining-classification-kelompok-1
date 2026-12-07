@@ -1,0 +1,30 @@
+{
+  "target": "any_readmission",
+  "kept_stage2": [
+    "number_inpatient",
+    "diag_1",
+    "diag_2",
+    "diag_3",
+    "number_diagnoses",
+    "medical_specialty",
+    "discharge_disposition_id",
+    "num_medications",
+    "payer_code",
+    "diabetesMed",
+    "race",
+    "admission_source_id",
+    "metformin",
+    "number_outpatient",
+    "num_lab_procedures",
+    "number_emergency",
+    "admission_type_id",
+    "age",
+    "gender"
+  ],
+  "helpful_fe": [
+    "FE1_discharge_clinical",
+    "FE2_icd9_comorbidity",
+    "FE4_glycemic_control"
+  ],
+  "final_n_features": 86
+}

@@ -1,0 +1,10 @@
+{
+  "winner_by_pooled_f1": "LightGBM",
+  "delta_lightgbm_minus_ngboost_f1": 0.01019576055849819,
+  "paired_patient_bootstrap_ci95": [
+    0.005344356938849616,
+    0.014841326028398471
+  ],
+  "lightgbm_higher_f1_folds": 4,
+  "test_evaluated": false
+}

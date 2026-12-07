@@ -1,0 +1,53 @@
+{
+  "encounters": 14978,
+  "patients": 10566,
+  "positives": 1731,
+  "patient_overlap_across_partitions": 0,
+  "test_history": "Previously evaluated historical test partition",
+  "source": "Archived Round 5 refits scored with frozen development thresholds",
+  "bootstrap_replicates": 5000,
+  "interval_scope": "Patient sampling uncertainty conditional on archived predictions and thresholds",
+  "models": {
+    "Stack_Isotonic_FE3": {
+      "threshold": 0.14500000000000002,
+      "accuracy": 0.7613165976765923,
+      "balanced_accuracy": 0.6405750414174414,
+      "precision": 0.23791927231381466,
+      "recall": 0.48353552859618715,
+      "f1": 0.31891788912173746,
+      "roc_auc": 0.69934317339086,
+      "average_precision": 0.2553824657101647,
+      "brier_score": 0.09519751263017139,
+      "log_loss": 0.32926323730226237,
+      "tn": 10566,
+      "fp": 2681,
+      "fn": 894,
+      "tp": 837,
+      "f1_patient_bootstrap_ci95": [
+        0.29952412524301986,
+        0.33884549288456645
+      ]
+    },
+    "LGB_LeafWise_FE4": {
+      "threshold": 0.14500000000000002,
+      "accuracy": 0.7696621711844038,
+      "balanced_accuracy": 0.6352488515651844,
+      "precision": 0.24056746151524297,
+      "recall": 0.4604274985557481,
+      "f1": 0.31601903251387786,
+      "roc_auc": 0.7019651114449597,
+      "average_precision": 0.26526325740110673,
+      "brier_score": 0.09509317190890824,
+      "log_loss": 0.3288152118312089,
+      "tn": 10731,
+      "fp": 2516,
+      "fn": 934,
+      "tp": 797,
+      "f1_patient_bootstrap_ci95": [
+        0.2959150607242132,
+        0.33616387043834817
+      ]
+    }
+  },
+  "new_training_or_model_selection": false
+}

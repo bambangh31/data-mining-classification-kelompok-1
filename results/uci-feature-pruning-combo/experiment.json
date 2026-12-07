@@ -1,0 +1,32 @@
+{
+  "source_sha256": "b70f5c1f928479bd90a9ed4364bf700f15ddbc8b47069e34e45c490c8b7cbf04",
+  "seed": 42,
+  "train_rows": 70071,
+  "validation_rows": 15065,
+  "validation_positives": 1659,
+  "patient_overlap": 0,
+  "test_evaluated": false,
+  "top15_audit_features": [
+    "number_inpatient",
+    "discharge_disposition_id",
+    "diag_3",
+    "diag_2",
+    "diag_1",
+    "time_in_hospital",
+    "number_diagnoses",
+    "num_medications",
+    "medical_specialty",
+    "payer_code",
+    "diabetesMed",
+    "race",
+    "num_procedures",
+    "admission_source_id",
+    "metformin"
+  ],
+  "combo_features": [
+    "acute_visits = number_inpatient + number_emergency",
+    "meds_per_day = num_medications / time_in_hospital",
+    "inpatient_x_discharge = number_inpatient_bin x discharge_disposition_id",
+    "meds_up, meds_down, meds_changed, meds_active"
+  ]
+}

@@ -1,0 +1,12 @@
+feature,cramers_v_vs_target
+number_inpatient,0.2002
+diag_1,0.1664
+diag_2,0.1544
+diag_3,0.149
+number_diagnoses,0.1206
+medical_specialty,0.107
+discharge_disposition_id,0.0938
+num_medications,0.0836
+payer_code,0.0774
+time_in_hospital,0.0622
+diabetesMed,0.0585

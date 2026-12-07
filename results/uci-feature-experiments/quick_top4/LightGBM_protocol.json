@@ -1,0 +1,83 @@
+{
+  "model": "LightGBM",
+  "positive_weight": 2.0,
+  "folds": 5,
+  "test_evaluated": false,
+  "selection_policy": "highest positive-class F1 on patient-grouped training OOF",
+  "screened_base": "top8_riwayat",
+  "selected_compact_variant": "tambah_profil_lab_terapi",
+  "candidate_source": "audit ranking and grouped candidates",
+  "variants": {
+    "top4": {
+      "columns": [
+        "number_inpatient",
+        "discharge_disposition_id",
+        "diag_3",
+        "diag_2"
+      ],
+      "threshold": 0.25615041088123,
+      "oof_f1": 0.2711616292086455
+    },
+    "top8": {
+      "columns": [
+        "number_inpatient",
+        "discharge_disposition_id",
+        "diag_3",
+        "diag_2",
+        "diag_1",
+        "time_in_hospital",
+        "number_diagnoses",
+        "num_medications"
+      ],
+      "threshold": 0.2615643320399278,
+      "oof_f1": 0.2759964570416298
+    },
+    "top4_riwayat": {
+      "columns": [
+        "number_inpatient",
+        "discharge_disposition_id",
+        "diag_3",
+        "diag_2",
+        "hist_prev_number_inpatient",
+        "hist_delta_number_inpatient"
+      ],
+      "threshold": 0.2673631414080694,
+      "oof_f1": 0.28435593828489414
+    },
+    "top8_riwayat": {
+      "columns": [
+        "number_inpatient",
+        "discharge_disposition_id",
+        "diag_3",
+        "diag_2",
+        "diag_1",
+        "time_in_hospital",
+        "number_diagnoses",
+        "num_medications",
+        "hist_prev_number_inpatient",
+        "hist_delta_number_inpatient"
+      ],
+      "threshold": 0.2432301256714719,
+      "oof_f1": 0.2886565888159173
+    },
+    "tambah_profil_lab_terapi": {
+      "columns": [
+        "number_inpatient",
+        "discharge_disposition_id",
+        "diag_3",
+        "diag_2",
+        "diag_1",
+        "time_in_hospital",
+        "number_diagnoses",
+        "num_medications",
+        "hist_prev_number_inpatient",
+        "hist_delta_number_inpatient",
+        "add_lab_profile",
+        "add_a1c_insulin_profile",
+        "add_glucose_change_profile"
+      ],
+      "threshold": 0.24416629787973468,
+      "oof_f1": 0.2895591284278058
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "models": {
+    "Stack_Isotonic_FE3": 0.5,
+    "LGB_LeafWise_FE4": 0.5
+  },
+  "threshold": 0.155,
+  "endpoint": "readmitted <30 days",
+  "development_rows": 85136,
+  "component_thresholds": {
+    "Stack_Isotonic_FE3": 0.14500000000000002,
+    "LGB_LeafWise_FE4": 0.14500000000000002
+  },
+  "threshold_fitted_on": "historical development OOF, before test predictions",
+  "source_hashes": {
+    "Stack_Isotonic_FE3": {
+      "development_predictions": "2ac4d9d7611083ea6bc04c4c69b49c5aea88253159bbfcfac73e8ce76d128d68",
+      "model_config": "fd0f75068f068504eefc240d0335d1009679da9a98606af469381c122bcdc065"
+    },
+    "LGB_LeafWise_FE4": {
+      "development_predictions": "fcb08089648f3f8454fc89383713f45df156ed9fde25c1dd8dfce7f5f1ab4721",
+      "model_config": "4fa67560b08f23a62650dd61529393d247966ac47f1cb2eb9b044453db20ffab"
+    }
+  },
+  "environment": {
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10",
+    "scikit-learn": "1.7.2",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3"
+  },
+  "test_history": "Previously evaluated historical test partition"
+}

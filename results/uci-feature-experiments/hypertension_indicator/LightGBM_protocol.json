@@ -1,0 +1,52 @@
+{
+  "model": "LightGBM",
+  "positive_weight": 2.0,
+  "test_evaluated": false,
+  "selection_policy": "f1_maks",
+  "baseline_columns": [
+    "number_inpatient",
+    "discharge_disposition_id",
+    "diag_3",
+    "diag_2",
+    "diag_1",
+    "time_in_hospital",
+    "number_diagnoses",
+    "medical_specialty",
+    "payer_code",
+    "diabetesMed",
+    "race",
+    "num_procedures",
+    "admission_source_id",
+    "metformin",
+    "number_emergency",
+    "insulin",
+    "hist_prev_number_inpatient",
+    "hist_delta_number_inpatient",
+    "hist_delta_number_outpatient",
+    "hist_delta_number_emergency",
+    "hist_prior_encounters",
+    "hist_prev_diag_1_band",
+    "hist_delta_number_diagnoses",
+    "hist_prev_admission_source_id",
+    "te_diag_1",
+    "freq_diag_1",
+    "te_diag_2",
+    "freq_diag_2",
+    "te_diag_3",
+    "freq_diag_3",
+    "te_discharge_disposition_id",
+    "freq_discharge_disposition_id",
+    "te_medical_specialty",
+    "freq_medical_specialty"
+  ],
+  "selected_variant": "acuan",
+  "added_columns": {
+    "tambah_hipertensi": [
+      "clinical_hypertension_recorded"
+    ]
+  },
+  "oof_f1": {
+    "acuan": 0.29856247696277183,
+    "tambah_hipertensi": 0.2973698793639968
+  }
+}
