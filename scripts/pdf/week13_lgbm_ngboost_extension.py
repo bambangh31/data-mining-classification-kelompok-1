@@ -313,17 +313,18 @@ def add_lgbm_ngboost_sections(ns: dict) -> None:
     c78_path = ROOT / "results/uci-feature-experiments/causal_78_super_ensemble/metrics.csv"
     if c78_path.exists():
         c78_rows = read_csv("results/uci-feature-experiments/causal_78_super_ensemble/metrics.csv")
-        heading("Eksperimen lanjutan 78 fitur kausal dan Super-Ensemble lintas algoritma")
+        heading("Eksperimen lanjutan 78 hingga 133 fitur kausal dan Super-Ensemble lintas algoritma")
         paragraph(
-            "Sebagai pengujian batas atas bebas kebocoran data pada split pasien yang sama, fitur Top-35 diperluas menjadi 78 fitur kausal murni (hanya memakai kolom prediktor, tidak pernah memakai kolom target readmitted) dengan menambahkan: (1) jarak proksi waktu kunjungan sebelumnya berbasis selisih encounter_id yang digeser secara kausal (strictly prior) beserta rasio percepatan kunjungan; (2) flag komorbiditas klinis spesifik ICD-9 (gagal jantung 428, penyakit ginjal kronis 584–586, PPOK, ulkus vaskular, komplikasi akut diabetes, gangguan elektrolit, anemia, sepsis, penyakit hati, psikiatri, dan neoplasma); (3) jumlah titrasi obat diabetes (Up/Down) dari seluruh 21 obat; serta (4) OOF target encoding untuk interaksi status pulang dan diagnosis."
+            "Sebagai pengujian batas atas bebas kebocoran data pada split pasien yang sama, fitur Top-35 diperluas secara bertahap menjadi 78, 101 (Batch-4), hingga 133 fitur kausal murni (Batch-5; 100% hanya memakai kolom prediktor, tidak pernah memakai kolom target readmitted) dengan menambahkan: (1) jarak proksi waktu kunjungan sebelumnya berbasis selisih encounter_id kausal dan rasio percepatan kunjungan; (2) flag komorbiditas klinis spesifik ICD-9 (gagal jantung 428, CKD 584–586, PPOK, ulkus vaskular, komplikasi akut diabetes, elektrolit, anemia, sepsis, penyakit hati, psikiatri, neoplasma) serta sindrom multi-organ; (3) kelas obat diabetes spesifik dan jumlah titrasi obat (Up/Down); serta (4) deviasi lama rawat/obat terhadap norma diagnosis (train-only) dan terhadap riwayat pasien sendiri."
         )
         paragraph(
-            "Enam keluarga model beragam (LightGBM Balanced23, LightGBM ExtraTrees, LightGBM Two-Stage 5-fold & 10-fold, NGBoost Direct Depth 5, XGBoost Two-Stage, dan CatBoost Depth 6) diuji pada 78 fitur tersebut lalu digabungkan lewat Super-Ensemble OOF Blend dan Logit Stacking. Hasilnya memecahkan seluruh rekor sebelumnya: Whole Test ROC-AUC menembus 0,7001 (Super_Stack_6M_78) dengan PR-AUC 0,2661 (2,30x di atas baseline acak 0,1156) dan Brier Score 0,0951 (ECE 0,0033); Whole Test W-F1 naik ke 81,42% (Accuracy 79,63%, W-Precision 83,74%) dan F1 kelas < 30 mencapai 31,29% pada Super_Blend_6M_78 (+10,57 poin di atas Dummy 20,72%). Pada kohort risiko tinggi number_inpatient >= 2, LGB_TwoStage_78 mencapai Test F1 41,85% (+4,84 poin di atas Dummy 37,01%, Test Acc 58,93%) dan LGB10_TwoStage_78 menembus ROC-AUC kohort >= 2 sebesar 0,6503."
+            "Enam keluarga model beragam (LightGBM, Two-Stage 5-fold & 10-fold, NGBoost Direct Depth 5, XGBoost Two-Stage, dan CatBoost Depth 6) diuji lalu digabungkan lewat Super-Ensemble OOF Blend dan Logit Stacking. Hasilnya memecahkan seluruh rekor sebelumnya: pada 133 fitur, Blend_101_Plus_Batch5 menembus Whole Test ROC-AUC 0,7028, PR-AUC 0,2680 (2,32x baseline acak), Brier Score 0,0950, dan F1 kelas < 30 sebesar 31,93% (+11,21 poin di atas Dummy 20,72%; Accuracy 79,19%); sementara LGB_TwoStage_Batch5 mencetak W-F1 tertinggi 81,47% (Accuracy 79,62%) sekaligus rekor tertinggi kohort risiko tinggi number_inpatient >= 2 dengan Test F1 41,93% (+4,92 poin di atas Dummy 37,01%, Test Acc 60,20%) dan ROC-AUC kohort >= 2 sebesar 0,6526."
         )
         c78_tbl = [
-            ["Model (78 Fitur)", "Acc", "W-F1", "F1 <30", "ROC-AUC", "PR-AUC", "Brier / ECE", "Ge2 F1 (AUC)"],
+            ["Model (78-133 Fitur)", "Acc", "W-F1", "F1 <30", "ROC-AUC", "PR-AUC", "Brier / ECE", "Ge2 F1 (AUC)"],
         ]
         for r in c78_rows:
+            ece_str = _dec4(r["test_ece"]) if r["test_ece"] else "-"
             c78_tbl.append([
                 r["model"],
                 _pct(r["test_acc_sm"]),
@@ -331,7 +332,7 @@ def add_lgbm_ngboost_sections(ns: dict) -> None:
                 _pct(r["test_f1_oof"]),
                 _dec4(r["test_auc"]),
                 _dec4(r["test_ap"]),
-                f"{_dec4(r['test_brier'])} / {_dec4(r['test_ece'])}",
+                f"{_dec4(r['test_brier'])} / {ece_str}",
                 f"{_pct(r['ge2_test_f1'])} ({_dec4(r['ge2_test_auc'])})",
             ])
-        tab(c78_tbl, [30, 15, 15, 15, 17, 17, 27, 28], title="Hasil eksperimen lanjutan 78 fitur kausal dan Super-Ensemble pada set uji terkunci (n_test = 14.978; Ge2 = 2.206)")
+        tab(c78_tbl, [31, 15, 15, 15, 17, 17, 26, 28], title="Hasil eksperimen lanjutan 78 hingga 133 fitur kausal dan Super-Ensemble pada set uji terkunci (n_test = 14.978; Ge2 = 2.206)")
