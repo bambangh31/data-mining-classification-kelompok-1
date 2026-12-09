@@ -64,8 +64,10 @@ def check_article_tables():
 
     v3 = {r["model"]: r for r in read_csv("results/uci-feature-experiments/high_risk_ge2_push_v3/ge2_push_v3_metrics.csv")}
     v4 = {r["model"]: r for r in read_csv("results/uci-feature-experiments/high_risk_ge2_push_v4/metrics.csv")}
-    assert tables[6][-2][2] == pct(v4["V4_TwoStage_Weighted"]["test_f1"]), "F1 utama v4 tidak cocok"
-    assert tables[6][-1][2] == pct(v3["Blend_LGB_NGB"]["test_f1_ge2"]), "F1 eksploratif Blend v3 tidak cocok"
+    assert tables[6][-2][2] == pct(v4["V4_TwoStage_Weighted"]["test_accuracy"]), "Acc utama v4 tidak cocok"
+    assert tables[6][-2][3] == pct(v4["V4_TwoStage_Weighted"]["test_f1"]), "F1 utama v4 tidak cocok"
+    assert tables[6][-1][2] == pct(v3["Blend_LGB_NGB"]["test_accuracy_ge2"]), "Acc eksploratif Blend v3 tidak cocok"
+    assert tables[6][-1][3] == pct(v3["Blend_LGB_NGB"]["test_f1_ge2"]), "F1 eksploratif Blend v3 tidak cocok"
 
     paths = [
         "docs/artikel/artikel-imrad.md",

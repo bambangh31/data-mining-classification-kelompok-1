@@ -200,13 +200,14 @@ def add_lgbm_ngboost_sections(ns: dict) -> None:
         "Iterasi v1 melatih model pada seluruh 70.071 data latih lalu memilih ambang OOF khusus kohort >= 2 (Test F1 40,18%). Iterasi v2 menambahkan 5 fitur eskalasi kausal kekambuhan (Top-40) dengan 10-fold LightGBM, NGBoost Depth 5, dan logit stacking (Test F1 41,01%, Test ROC-AUC keseluruhan 0,6955). Iterasi v3 menguji arsitektur dua tahap, multi-kelas tiga target, dan blend LightGBM + NGBoost (puncak eksploratif 41,29%, ROC-AUC keseluruhan 0,6956). Iterasi v4 menguji pembobotan latih khusus kohort >= 2 pada arsitektur dua tahap (V4_TwoStage_Weighted) sebagai model utama terpilih pra-uji dengan Test F1 41,17%."
     )
     ge2_tbl = [
-        ["Tahap & Model", "Fitur / Metode", "Val F1 >=2", "Test F1 >=2", "Prec / Rec Uji", "AUC >=2 (All)", "Delta Dummy"],
-        ["Dummy (All Positive)", "Baseline kohort >= 2", "36,62%", "37,01%", "22,71% / 100%", "0,5000", "0,00 poin"],
-        ["Baseline Top-35 (LGB)", "Global threshold", "-", "39,28%", "25,38% / 86,83%", "0,6360", "+2,27 poin"],
+        ["Tahap & Model", "Fitur / Metode", "Val F1", "Test Acc", "Test F1", "Prec / Rec Uji", "AUC >=2 (All)", "Delta Dummy"],
+        ["Dummy (All Positive)", "Baseline kohort >= 2", "36,62%", "22,71%", "37,01%", "22,71% / 100%", "0,5000", "0,00 poin"],
+        ["Baseline Top-35 (LGB)", "Global threshold", "-", "39,03%", "39,28%", "25,38% / 86,83%", "0,6360", "+2,27 poin"],
         [
             "v1: LGB_Global_w1",
             "70k latih + thr OOF >=2",
             _pct(v1_map["LGB_Global_w1"]["val_f1"]),
+            _pct(v1_map["LGB_Global_w1"]["test_acc"]),
             _pct(v1_map["LGB_Global_w1"]["test_f1"]),
             f"{_pct(v1_map['LGB_Global_w1']['test_prec'])} / {_pct(v1_map['LGB_Global_w1']['test_rec'])}",
             f"{_dec4(v1_map['LGB_Global_w1']['test_auc'])} (-)",
@@ -216,6 +217,7 @@ def add_lgbm_ngboost_sections(ns: dict) -> None:
             "v2: NGB5_Top40_D5_w1",
             "Top-40 + 5 eskalasi (NGB)",
             _pct(v2_map["NGB5_Top40_D5_w1"]["val_f1_ge2"]),
+            _pct(v2_map["NGB5_Top40_D5_w1"]["test_acc_ge2"]),
             _pct(v2_map["NGB5_Top40_D5_w1"]["test_f1_ge2"]),
             f"{_pct(v2_map['NGB5_Top40_D5_w1']['test_prec_ge2'])} / {_pct(v2_map['NGB5_Top40_D5_w1']['test_rec_ge2'])}",
             f"{_dec4(v2_map['NGB5_Top40_D5_w1']['test_auc_ge2'])} ({_dec4(v2_map['NGB5_Top40_D5_w1']['test_auc_all'])})",
@@ -225,6 +227,7 @@ def add_lgbm_ngboost_sections(ns: dict) -> None:
             "v2: Stack LGB + NGB",
             "10-fold LGB + NGB Stack",
             _pct(v2_map["Ensemble_LGB_NGB_Stack"]["val_f1_ge2"]),
+            _pct(v2_map["Ensemble_LGB_NGB_Stack"]["test_acc_ge2"]),
             _pct(v2_map["Ensemble_LGB_NGB_Stack"]["test_f1_ge2"]),
             f"{_pct(v2_map['Ensemble_LGB_NGB_Stack']['test_prec_ge2'])} / {_pct(v2_map['Ensemble_LGB_NGB_Stack']['test_rec_ge2'])}",
             f"{_dec4(v2_map['Ensemble_LGB_NGB_Stack']['test_auc_ge2'])} ({_dec4(v2_map['Ensemble_LGB_NGB_Stack']['test_auc_all'])})",
@@ -234,6 +237,7 @@ def add_lgbm_ngboost_sections(ns: dict) -> None:
             "v3: LGB Two-Stage",
             "Terpilih pra-uji v3",
             _pct(v3_map["LGB_Full_TwoStage"]["val_f1_ge2"]),
+            _pct(v3_map["LGB_Full_TwoStage"]["test_accuracy_ge2"]),
             _pct(v3_map["LGB_Full_TwoStage"]["test_f1_ge2"]),
             f"{_pct(v3_map['LGB_Full_TwoStage']['test_precision_ge2'])} / {_pct(v3_map['LGB_Full_TwoStage']['test_recall_ge2'])}",
             f"{_dec4(v3_map['LGB_Full_TwoStage']['test_roc_auc_ge2'])} ({_dec4(v3_map['LGB_Full_TwoStage']['test_roc_auc_all'])})",
@@ -243,6 +247,7 @@ def add_lgbm_ngboost_sections(ns: dict) -> None:
             "v4: TwoStage Weighted",
             "Utama pra-uji v4 (Main)",
             _pct(v4_map["V4_TwoStage_Weighted"]["val_f1"]),
+            _pct(v4_map["V4_TwoStage_Weighted"]["test_accuracy"]),
             _pct(v4_map["V4_TwoStage_Weighted"]["test_f1"]),
             f"{_pct(v4_map['V4_TwoStage_Weighted']['test_precision'])} / {_pct(v4_map['V4_TwoStage_Weighted']['test_recall'])}",
             f"{_dec4(v4_map['V4_TwoStage_Weighted']['test_roc_auc'])} (-)",
@@ -252,13 +257,14 @@ def add_lgbm_ngboost_sections(ns: dict) -> None:
             "v3: Blend LGB + NGB",
             "Puncak uji eksploratif",
             _pct(v3_map["Blend_LGB_NGB"]["val_f1_ge2"]),
+            _pct(v3_map["Blend_LGB_NGB"]["test_accuracy_ge2"]),
             _pct(v3_map["Blend_LGB_NGB"]["test_f1_ge2"]),
             f"{_pct(v3_map['Blend_LGB_NGB']['test_precision_ge2'])} / {_pct(v3_map['Blend_LGB_NGB']['test_recall_ge2'])}",
             f"{_dec4(v3_map['Blend_LGB_NGB']['test_roc_auc_ge2'])} ({_dec4(v3_map['Blend_LGB_NGB']['test_roc_auc_all'])})",
             "+4,28 poin",
         ],
     ]
-    tab(ge2_tbl, [33, 28, 17, 17, 25, 25, 19], title="Progres optimasi F1 pada kohort risiko tinggi number_inpatient >= 2 (n_test = 2.206)")
+    tab(ge2_tbl, [28, 24, 15, 15, 15, 24, 25, 18], title="Progres optimasi F1 pada kohort risiko tinggi number_inpatient >= 2 (n_test = 2.206)")
 
     heading("Distingsi pelaporan jurnal dan uji sensitivitas sub-kelompok >= 5 dan >= 6")
     paragraph(

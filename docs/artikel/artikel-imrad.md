@@ -124,16 +124,16 @@ Model utama yang dipilih pra-uji melalui kriteria gabungan validasi dan OOF adal
 
 Tabel 6. Progres optimasi F1 pada kohort risiko tinggi number_inpatient >= 2 (n_test = 2.206)
 
-| Tahap dan model | Val F1 >=2 | Test F1 >=2 | Prec / Rec uji | AUC >=2 (All) | Delta Dummy |
-|---|---|---|---|---|---|
-| Dummy (All Positive) | 36,62% | 37,01% | 22,71% / 100% | 0,5000 (-) | 0,00 poin |
-| Baseline Top-35 (LGB) | - | 39,28% | 25,38% / 86,83% | 0,6360 (-) | +2,27 poin |
-| v1: LGB_Global_w1 | 39,44% | 40,18% | 26,85% / 79,84% | 0,6413 (-) | +3,17 poin |
-| v2: NGB5_Top40_D5_w1 | 38,56% | 39,73% | 26,70% / 77,64% | 0,6326 (0,6919) | +2,72 poin |
-| v2: Stack LGB + NGB | 39,18% | 41,01% | 28,83% / 71,06% | 0,6428 (0,6955) | +4,00 poin |
-| v3: LGB_Full_TwoStage | 41,29% | 40,86% | 29,20% / 68,06% | 0,6422 (0,6926) | +3,85 poin |
-| v4: V4_TwoStage_Weighted (Utama) | 41,05% | 41,17% | 28,92% / 71,46% | 0,6336 (-) | +4,16 poin |
-| v3: Blend_LGB_NGB (Eksploratif) | 40,08% | 41,29% | 29,95% / 66,47% | 0,6451 (0,6956) | +4,28 poin |
+| Tahap dan model | Val F1 | Test Acc | Test F1 | Prec / Rec uji | AUC >=2 (All) | Delta Dummy |
+|---|---|---|---|---|---|---|
+| Dummy (All Positive) | 36,62% | 22,71% | 37,01% | 22,71% / 100% | 0,5000 (-) | 0,00 poin |
+| Baseline Top-35 (LGB) | - | 39,03% | 39,28% | 25,38% / 86,83% | 0,6360 (-) | +2,27 poin |
+| v1: LGB_Global_w1 | 39,44% | 46,01% | 40,18% | 26,85% / 79,84% | 0,6413 (-) | +3,17 poin |
+| v2: NGB5_Top40_D5_w1 | 38,56% | 46,51% | 39,73% | 26,70% / 77,64% | 0,6326 (0,6919) | +2,72 poin |
+| v2: Stack LGB + NGB | 39,18% | 53,58% | 41,01% | 28,83% / 71,06% | 0,6428 (0,6955) | +4,00 poin |
+| v3: LGB_Full_TwoStage | 41,29% | 55,26% | 40,86% | 29,20% / 68,06% | 0,6422 (0,6926) | +3,85 poin |
+| v4: V4_TwoStage_Weighted (Utama) | 41,05% | 53,63% | 41,17% | 28,92% / 71,46% | 0,6336 (-) | +4,16 poin |
+| v3: Blend_LGB_NGB (Eksploratif) | 40,08% | 57,07% | 41,29% | 29,95% / 66,47% | 0,6451 (0,6956) | +4,28 poin |
 
 Sebagai analisis sensitivitas eksploratif, batas kohort dipersempit menjadi number_inpatient >= 5 dan >= 6 dengan ambang v3 yang sama (Tabel 7). Meskipun F1 mentah meningkat ke 55,96% dan 56,00% akibat prevalensi kelas positif yang jauh lebih tinggi (~38,6–38,9%), keunggulan model di atas pembanding Dummy menyusut menjadi +0,27 poin pada >= 5 (hanya mengurangi 2 alarm palsu dari 183 menjadi 181; IK 95% bootstrap pasien 49,59–61,50%) dan 0,00 poin pada >= 6 (seluruh 162 kunjungan ditandai positif persis seperti Dummy).
 

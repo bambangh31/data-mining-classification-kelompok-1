@@ -124,16 +124,16 @@ The pre-test-selected primary model (`V4_TwoStage_Weighted`, cohort-weighted two
 
 Table 6. Iterative F1 optimization on the high-risk `number_inpatient >= 2` cohort (n_test = 2,206)
 
-| Stage and model | Val F1 >=2 | Test F1 >=2 | Test Prec / Rec | AUC >=2 (All) | Delta Dummy |
-|---|---|---|---|---|---|
-| Dummy (All Positive) | 36.62% | 37.01% | 22.71% / 100% | 0.5000 (-) | 0.00 pt |
-| Baseline Top-35 (LGB) | - | 39.28% | 25.38% / 86.83% | 0.6360 (-) | +2.27 pt |
-| v1: LGB_Global_w1 | 39.44% | 40.18% | 26.85% / 79.84% | 0.6413 (-) | +3.17 pt |
-| v2: NGB5_Top40_D5_w1 | 38.56% | 39.73% | 26.70% / 77.64% | 0.6326 (0.6919) | +2.72 pt |
-| v2: Stack LGB + NGB | 39.18% | 41.01% | 28.83% / 71.06% | 0.6428 (0.6955) | +4.00 pt |
-| v3: LGB_Full_TwoStage | 41.29% | 40.86% | 29.20% / 68.06% | 0.6422 (0.6926) | +3.85 pt |
-| v4: V4_TwoStage_Weighted (Primary) | 41.05% | 41.17% | 28.92% / 71.46% | 0.6336 (-) | +4.16 pt |
-| v3: Blend_LGB_NGB (Exploratory) | 40.08% | 41.29% | 29.95% / 66.47% | 0.6451 (0.6956) | +4.28 pt |
+| Stage and model | Val F1 | Test Acc | Test F1 | Test Prec / Rec | AUC >=2 (All) | Delta Dummy |
+|---|---|---|---|---|---|---|
+| Dummy (All Positive) | 36.62% | 22.71% | 37.01% | 22.71% / 100% | 0.5000 (-) | 0.00 pt |
+| Baseline Top-35 (LGB) | - | 39.03% | 39.28% | 25.38% / 86.83% | 0.6360 (-) | +2.27 pt |
+| v1: LGB_Global_w1 | 39.44% | 46.01% | 40.18% | 26.85% / 79.84% | 0.6413 (-) | +3.17 pt |
+| v2: NGB5_Top40_D5_w1 | 38.56% | 46.51% | 39.73% | 26.70% / 77.64% | 0.6326 (0.6919) | +2.72 pt |
+| v2: Stack LGB + NGB | 39.18% | 53.58% | 41.01% | 28.83% / 71.06% | 0.6428 (0.6955) | +4.00 pt |
+| v3: LGB_Full_TwoStage | 41.29% | 55.26% | 40.86% | 29.20% / 68.06% | 0.6422 (0.6926) | +3.85 pt |
+| v4: V4_TwoStage_Weighted (Primary) | 41.05% | 53.63% | 41.17% | 28.92% / 71.46% | 0.6336 (-) | +4.16 pt |
+| v3: Blend_LGB_NGB (Exploratory) | 40.08% | 57.07% | 41.29% | 29.95% / 66.47% | 0.6451 (0.6956) | +4.28 pt |
 
 In exploratory sensitivity analyses narrowing the cohort to `number_inpatient >= 5` and `>= 6` using the fixed v3 decision threshold (Table 7), raw F1 rose to 55.96% and 56.00% purely due to higher event prevalence (~38.6–38.9%), whereas the margin over the same-cohort Dummy baseline collapsed to +0.27 points at `>= 5` (reducing only 2 false alarms, from 183 to 181; 95% patient-bootstrap CI 49.59–61.50%) and 0.00 points at `>= 6` (all 162 visits flagged positive, identical to Dummy).
 
