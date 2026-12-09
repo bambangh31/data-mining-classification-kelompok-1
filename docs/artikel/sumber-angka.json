@@ -3,7 +3,7 @@
   "table_checks": "Tabel 1-7 terverifikasi terhadap metadata split dan CSV eksperimen LightGBM & NGBoost (v1-v4)",
   "hash_policy": "UTF-8 text with universal newlines normalized to LF; PNG files use raw bytes",
   "sha256": {
-    "docs/artikel/artikel-imrad.md": "28b2bd8b3cb6e36c7c3afaac5906229b50eecfaaa42ed4423b2f67fe7e83fd61",
+    "docs/artikel/artikel-imrad.md": "e6f57d2af33209a3a9602fc78f9aa96c4e4b7e0acdebdba523aaa9d2a249110e",
     "results/preprocessing/preprocessing_summary.json": "47067fb08fa4146a06b186e154da2f5c355465140f7b93b7c9d1c6b57103895f",
     "results/uci-feature-experiments/tahap3_feature_engineering_lgbm.csv": "3977ba394270392220acbd4b1f609ea539f4e6875f5644b3ceab7a76e67712a1",
     "results/uci-feature-experiments/lgbm_ngboost_continue/tuning_and_ensemble_metrics.csv": "1a578827e0d455fd54de323f32789819ac0bdeac375acc04d056d5ee4129141d",
