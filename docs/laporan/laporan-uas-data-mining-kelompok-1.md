@@ -946,11 +946,23 @@ Tabel 49. Perbandingan strategi ambang global vs sub-grup serta kalibrasi pada s
 | NGBoost_D5_Global | Subgroup_Thresholds (0.112/0.126/0.165) | 73,88% | 21,90% | 49,10% | 30,29% | 0,0964 | 0,0116 |
 | LightGBM_Specialists_0_vs_1plus | Global_Threshold | 76,88% | 23,17% | 43,21% | 30,17% | 0,0962 | 0,0040 |
 
+Sebagai ringkasan evaluasi menyeluruh yang selaras dengan artikel jurnal IMRAD (memperhitungkan proporsi kelas negatif 88,44% dan kelas positif < 30 sebesar 11,56% secara utuh pada 14.978 kunjungan uji), seluruh model utama melampaui 74% pada keempat metrik rata-rata weighted (Accuracy, W-Precision, W-Recall, dan W-F1 hingga 80,65% pada Ensemble LGB + NGB Blend).
+
+Tabel 50. Ringkasan evaluasi rata-rata weighted pada set uji terkunci (n_test = 14.978)
+
+| Model dan strategi | Accuracy | W-Precision | W-Recall | W-F1 |
+|---|---|---|---|---|
+| LightGBM Global (Default31) | 77,60% | 83,84% | 77,60% | 80,18% |
+| LightGBM Balanced23 | 78,34% | 83,80% | 78,34% | 80,64% |
+| LightGBM Subgroup Thresholds | 74,75% | 84,10% | 74,75% | 78,35% |
+| NGBoost D5 Global Threshold | 74,72% | 83,94% | 74,72% | 78,30% |
+| Ensemble LGB + NGB Blend | 78,35% | 83,83% | 78,35% | 80,65% |
+
 ### 10.4 Analisis kesalahan sub-grup dan prioritisasi klinis (Top-Decile Lift)
 
 Pemecahan hasil uji menurut riwayat rawat inap menunjukkan perbaikan tajam pada pasien tanpa riwayat rawat inap (number_inpatient = 0, n = 10.013): recall NGBoost melonjak lebih dari enam kali lipat dari 3,28% pada Week 12 (SVD32) menjadi 20,98% (NGB_T3_D5_180). Untuk prioritisasi klinis, Top 5% skor risiko tertinggi LightGBM (749 kunjungan uji) menangkap 277 kejadian readmission dengan PPV 36,98% (lift 3,20x dibanding acak 11,56%).
 
-Tabel 50. Analisis kesalahan set uji lanjutan berdasarkan sub-grup number_inpatient (0, 1, 2+)
+Tabel 51. Analisis kesalahan set uji lanjutan berdasarkan sub-grup number_inpatient (0, 1, 2+)
 
 | Model | Grup Inpatient | n | Positif | TP | FP | Prec | Rec | F1 |
 |---|---|---|---|---|---|---|---|---|
@@ -964,7 +976,7 @@ Tabel 50. Analisis kesalahan set uji lanjutan berdasarkan sub-grup number_inpati
 | Ensemble_LGB_NGB_Stack | 1 | 2.759 | 377 | 147 | 547 | 21,18% | 38,99% | 27,45% |
 | Ensemble_LGB_NGB_Stack | 2+ | 2.206 | 501 | 444 | 1.327 | 25,07% | 88,62% | 39,08% |
 
-Tabel 51. Evaluasi prioritisasi klinis Top-5%, Top-10%, dan Top-20% pada set uji
+Tabel 52. Evaluasi prioritisasi klinis Top-5%, Top-10%, dan Top-20% pada set uji
 
 | Model | Peringkat | Ditandai | TP | PPV (Prec) | Recall | F1@Top-K | Lift |
 |---|---|---|---|---|---|---|---|
@@ -988,7 +1000,7 @@ Pada keseluruhan populasi uji (14.978 kunjungan), prevalensi readmission < 30 ha
 
 Iterasi v1 melatih model pada seluruh 70.071 data latih lalu memilih ambang OOF khusus kohort >= 2 (Test F1 40,18%). Iterasi v2 menambahkan 5 fitur eskalasi kausal kekambuhan (Top-40) dengan 10-fold LightGBM, NGBoost Depth 5, dan logit stacking (Test F1 41,01%, Test ROC-AUC keseluruhan 0,6955). Iterasi v3 menguji arsitektur dua tahap, multi-kelas tiga target, dan blend LightGBM + NGBoost (puncak eksploratif 41,29%, ROC-AUC keseluruhan 0,6956). Iterasi v4 menguji pembobotan latih khusus kohort >= 2 pada arsitektur dua tahap (V4_TwoStage_Weighted) sebagai model utama terpilih pra-uji dengan Test F1 41,17%.
 
-Tabel 52. Progres optimasi F1 pada kohort risiko tinggi number_inpatient >= 2 (n_test = 2.206)
+Tabel 53. Progres optimasi F1 pada kohort risiko tinggi number_inpatient >= 2 (n_test = 2.206)
 
 | Tahap & Model | Fitur / Metode | Val F1 | Test Acc | Test F1 | Prec / Rec Uji | AUC >=2 (All) | Delta Dummy |
 |---|---|---|---|---|---|---|---|
@@ -1007,7 +1019,7 @@ Sesuai prinsip pelaporan ilmiah (TRIPOD+AI), tiga angka pada kohort >= 2 dibedak
 
 Uji sensitivitas pada batas kohort lebih sempit menunjukkan bahwa meski F1 mentah meningkat karena prevalensi lebih tinggi, keunggulan di atas Dummy hampir hilang pada >= 5 (+0,27 poin; hanya mengurangi 2 alarm palsu) dan menjadi nol pada >= 6 (seluruh 162 kunjungan ditandai positif, sama persis dengan Dummy). Dengan demikian, batas number_inpatient >= 2 merupakan sub-grup risiko tinggi yang paling tepat untuk prioritisasi klinis.
 
-Tabel 53. Uji sensitivitas eksploratif kohort >= 2 vs >= 5 dan >= 6 terhadap pembanding Dummy
+Tabel 54. Uji sensitivitas eksploratif kohort >= 2 vs >= 5 dan >= 6 terhadap pembanding Dummy
 
 | Kohort Uji | Kunjungan / Pasien | Positif (<30) | F1 Terbaik (v3) | F1 Dummy | Selisih vs Dummy | Interpretasi |
 |---|---|---|---|---|---|---|
@@ -1029,7 +1041,7 @@ CV berbasis pasien, tuning hiperparameter, ablasi SVD, kalibrasi probabilitas, v
 
 ### 12.2 Jawaban rumusan masalah
 
-Tabel 54. Jawaban rumusan masalah
+Tabel 55. Jawaban rumusan masalah
 
 | Pertanyaan | Jawaban berdasarkan hasil |
 |---|---|
@@ -1047,7 +1059,7 @@ Untuk RQ3, ROS menambah recall pada threshold 0,5 tetapi juga meningkatkan false
 
 ### 12.4 Validitas internal, eksternal, dan konstruk
 
-Tabel 55. Ancaman validitas dan dampaknya terhadap klaim
+Tabel 56. Ancaman validitas dan dampaknya terhadap klaim
 
 | Aspek | Batas pada proyek | Dampak |
 |---|---|---|
@@ -1066,7 +1078,7 @@ Tidak dilakukan analisis koefisien asli, feature importance yang dipetakan kemba
 
 ### 12.6 Rencana percobaan lanjutan yang belum dilaksanakan
 
-Tabel 56. Usulan tindak lanjut dan cara menjaga evaluasi
+Tabel 57. Usulan tindak lanjut dan cara menjaga evaluasi
 
 | Usulan | Tujuan | Syarat rancangan |
 |---|---|---|
@@ -1082,7 +1094,7 @@ Daftar di atas merupakan rencana dan tidak diberi skor hasil seolah-olah sudah d
 
 Pembagian berikut mengikuti rencana kolaborasi kelompok. Peran merupakan pembagian tanggung jawab, bukan bukti bahwa setiap bagian sudah ditulis atau ditinjau sendiri oleh anggota yang disebut. Pemeriksaan akhir dan keputusan penyerahan tetap menjadi tanggung jawab kelompok.
 
-Tabel 57. Pembagian tanggung jawab kelompok
+Tabel 58. Pembagian tanggung jawab kelompok
 
 | Anggota dan NRP | Fokus tanggung jawab |
 |---|---|
@@ -1094,7 +1106,7 @@ Pembahasan, kesimpulan, referensi, konsistensi angka serta peninjauan format dik
 
 ### 13.1 Pemenuhan ketentuan Week 10 sampai UAS
 
-Tabel 58. Status keluaran tugas
+Tabel 59. Status keluaran tugas
 
 | Minggu / Tahap | Keluaran dan status |
 |---|---|
@@ -1110,7 +1122,7 @@ PDF pengumpulan Week 10-13 berada pada docs/laporan/ sebagai empat file terpisah
 
 ### 13.2 Pemeriksaan bersama sebelum penyerahan
 
-Tabel 59. Hal yang perlu diperiksa kelompok pada naskah akhir
+Tabel 60. Hal yang perlu diperiksa kelompok pada naskah akhir
 
 | Bagian | Pemeriksaan isi |
 |---|---|
@@ -1129,7 +1141,7 @@ Pemeriksaan ini menjadi panduan peninjauan oleh anggota kelompok, bukan pernyata
 
 Suite lokal memuat 16 tes perilaku preprocessing, evaluasi, model kecil, dan revisi. Pemeriksaan meliputi pasien terpisah, preservasi kategori None, penolakan ID konflik, transformasi yang tidak belajar dari validasi, metrik biner, pemilihan threshold ketika skor seri, serta oversampling train saja. Tes sintetis tidak menggantikan eksekusi dataset penuh atau membuktikan kesimpulan ilmiah.
 
-Tabel 60. Bukti pemeriksaan
+Tabel 61. Bukti pemeriksaan
 
 | Pemeriksaan | Bukti atau lingkup |
 |---|---|
@@ -1141,7 +1153,7 @@ Tabel 60. Bukti pemeriksaan
 
 ### 14.2 Berkas implementasi dan keluaran
 
-Tabel 61. Berkas implementasi
+Tabel 62. Berkas implementasi
 
 | Lokasi | Isi |
 |---|---|
@@ -1156,7 +1168,7 @@ Tabel 61. Berkas implementasi
 
 Kode, dataset asli, laporan agregat dan generator PDF disimpan pada repository kelompok. Model joblib serta matriks hasil preprocessing tetap lokal dan dapat dibentuk ulang. Versi library training terkunci pada requirements.txt; dependensi PDF dipisahkan dari training.
 
-Tabel 62. Perintah reproduksi
+Tabel 63. Perintah reproduksi
 
 | Tahap | Perintah dari root repo |
 |---|---|
@@ -1173,7 +1185,7 @@ Bukti angka: results/preprocessing/preprocessing_summary.json; results/week-11/v
 
 ### 14.4 Lingkungan perangkat lunak yang tercatat
 
-Tabel 63. Dependensi training yang dikunci pada repository
+Tabel 64. Dependensi training yang dikunci pada repository
 
 | Paket | Versi |
 |---|---|
@@ -1196,7 +1208,7 @@ Artefak model joblib hanya dimuat dari hasil lokal yang dibuat pipeline sendiri.
 
 ### 14.5 Keterlacakan angka laporan dan sumber hasil
 
-Tabel 64. Sumber angka menurut lingkup analisis
+Tabel 65. Sumber angka menurut lingkup analisis
 
 | Sumber | Isi yang dirujuk laporan |
 |---|---|

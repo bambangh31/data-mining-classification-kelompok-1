@@ -458,7 +458,7 @@
       "page": 58
     }
   ],
-  "tables": 64,
+  "tables": 65,
   "figures": 9,
   "scope": "Laporan UAS lengkap Data Mining Kelompok 1 (Week 10-13 + optimasi lanjutan LightGBM & NGBoost hingga kohort >=2 v1-v4).",
   "hash_method": "SHA-256 of UTF-8 text with universal newline normalization",

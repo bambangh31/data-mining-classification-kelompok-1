@@ -148,6 +148,35 @@ def add_lgbm_ngboost_sections(ns: dict) -> None:
         ])
     tab(strat_tbl, [30, 42, 16, 15, 15, 16, 15, 15], title="Perbandingan strategi ambang global vs sub-grup serta kalibrasi pada set uji")
 
+    paragraph(
+        "Sebagai ringkasan evaluasi menyeluruh yang selaras dengan artikel jurnal IMRAD (memperhitungkan proporsi kelas negatif 88,44% dan kelas positif < 30 sebesar 11,56% secara utuh pada 14.978 kunjungan uji), seluruh model utama melampaui 74% pada keempat metrik rata-rata weighted (Accuracy, W-Precision, W-Recall, dan W-F1 hingga 80,65% pada Ensemble LGB + NGB Blend)."
+    )
+    N_test, P_test, Neg_test = 14978, 1731, 13247
+    def _w_row(label, rec):
+        acc = float(rec["test_acc"])
+        p1, r1, f1_1 = float(rec["test_prec"]), float(rec["test_rec"]), float(rec["test_f1"])
+        tp = round(r1 * P_test)
+        fn = P_test - tp
+        fp = round(tp / p1 - tp)
+        tn = Neg_test - fp
+        p0 = tn / (tn + fn)
+        r0 = tn / Neg_test
+        f1_0 = 2 * tn / (2 * tn + fp + fn)
+        w_p = (P_test * p1 + Neg_test * p0) / N_test
+        w_r = (P_test * r1 + Neg_test * r0) / N_test
+        w_f1 = (P_test * f1_1 + Neg_test * f1_0) / N_test
+        return [label, _pct(acc), _pct(w_p), _pct(w_r), _pct(w_f1)]
+
+    w_tbl = [
+        ["Model dan strategi", "Accuracy", "W-Precision", "W-Recall", "W-F1"],
+        _w_row("LightGBM Global (Default31)", tuning_map["LGB_T1_Default31"]),
+        _w_row("LightGBM Balanced23", tuning_map["LGB_T3_Balanced23"]),
+        _w_row("LightGBM Subgroup Thresholds", subgroup_strat[1]),
+        _w_row("NGBoost D5 Global Threshold", tuning_map["NGB_T3_D5_180"]),
+        _w_row("Ensemble LGB + NGB Blend", tuning_map["Ensemble_LGB_NGB_Blend"]),
+    ]
+    tab(w_tbl, [56, 27, 27, 27, 27], title="Ringkasan evaluasi rata-rata weighted pada set uji terkunci (n_test = 14.978)")
+
     heading("Analisis kesalahan sub-grup dan prioritisasi klinis (Top-Decile Lift)")
     paragraph(
         "Pemecahan hasil uji menurut riwayat rawat inap menunjukkan perbaikan tajam pada pasien tanpa riwayat rawat inap (number_inpatient = 0, n = 10.013): recall NGBoost melonjak lebih dari enam kali lipat dari 3,28% pada Week 12 (SVD32) menjadi 20,98% (NGB_T3_D5_180). Untuk prioritisasi klinis, Top 5% skor risiko tertinggi LightGBM (749 kunjungan uji) menangkap 277 kejadian readmission dengan PPV 36,98% (lift 3,20x dibanding acak 11,56%)."
