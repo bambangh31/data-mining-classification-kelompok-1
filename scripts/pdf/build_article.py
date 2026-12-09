@@ -44,8 +44,8 @@ def check_article_tables():
         rows = [[cell.strip() for cell in line.strip().strip("|").split("|")]
                 for line in match[2].strip().splitlines()]
         tables[int(match[1])] = rows[2:]
-    if set(tables) != {1, 2}:
-        raise ValueError("Artikel harus memiliki dua tabel bernomor (Tabel 1 dan Tabel 2).")
+    if set(tables) != {1, 2, 3}:
+        raise ValueError("Artikel harus memiliki tiga tabel bernomor (Tabel 1 sampai Tabel 3).")
 
     def pct(val):
         return f"{float(val) * 100:.2f}%".replace(".", ",")
@@ -85,6 +85,12 @@ def check_article_tables():
     for row, (label, src) in zip(tables[2], expected_t2):
         acc_s, wp_s, wr_s, wf1_s = weighted_metrics(src)
         assert row == [label, acc_s, wp_s, wr_s, wf1_s], f"Tabel 2 baris {label} tidak cocok: {row} != {[label, acc_s, wp_s, wr_s, wf1_s]}"
+
+    assert len(tables[3]) == len(expected_t2), "Jumlah baris Tabel 3 tidak cocok"
+    for row, (label, src) in zip(tables[3], expected_t2):
+        assert row[0] == label, f"Label Tabel 3 tidak cocok: {row[0]} != {label}"
+        assert row[1] == pct(src["test_prec"]) and row[2] == pct(src["test_rec"]) and row[3] == pct(src["test_f1"]), f"Metrik <30 Tabel 3 {label} tidak cocok"
+        assert row[4] == f"{float(src['test_auc']):.4f}".replace(".", ","), f"ROC-AUC Tabel 3 {label} tidak cocok"
 
     paths = [
         "docs/artikel/artikel-imrad.md",

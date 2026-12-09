@@ -42,7 +42,7 @@ All engineered features were derived strictly from native dataset columns and `I
 
 Modeling compared two complementary gradient boosting families: LightGBM [3] with native categorical handling and leaf-wise regularization (`Default31`, `Balanced23`, and subgroup-specific thresholds by prior inpatient count), NGBoost [4] trained directly on the compact Top-35 feature set (`Direct Depth 5`) without 32-component TruncatedSVD compression to preserve clinical interactions, and `Ensemble LGB + NGB Blend` averaging predicted probabilities from both models.
 
-Decision thresholds were locked on validation/OOF predictions prior to test evaluation in accordance with TRIPOD+AI reporting principles [5]. Final test performance across all 14,978 locked encounters was evaluated using four weighted-average metrics: Accuracy, Weighted Precision (W-Precision), Weighted Recall (W-Recall), and Weighted F1 (W-F1).
+Decision thresholds were locked on validation/OOF predictions prior to test evaluation in accordance with TRIPOD+AI reporting principles [5]. Final test performance across all 14,978 locked encounters was evaluated from two complementary perspectives: (1) weighted-average classification metrics (Accuracy, W-Precision, W-Recall, and W-F1); and (2) minority-class (`<30`) metrics (Precision, Recall, F1), threshold-free discrimination (ROC-AUC and PR-AUC/AP), and probability calibration (Brier Score and Expected Calibration Error, ECE).
 
 ## 3. Results
 
@@ -67,6 +67,20 @@ Table 2. Primary weighted-average evaluation of LightGBM, NGBoost, and Ensemble 
 | Ensemble LGB + NGB Blend | 78.35% | 83.83% | 78.35% | 80.65% |
 
 As shown in Table 2, `Ensemble LGB + NGB Blend` achieved the highest overall performance with 78.35% Accuracy, 83.83% W-Precision, 78.35% W-Recall, and 80.65% W-F1. Among standalone models, `LightGBM Balanced23` ranked first (78.34% Accuracy, 83.80% W-Precision, 78.34% W-Recall, 80.64% W-F1), followed by `LightGBM Global (Default31)` (80.18% W-F1). `LightGBM Subgroup Thresholds` achieved the highest W-Precision at 84.10% (74.75% Accuracy, 78.35% W-F1), while `NGBoost D5 Global Threshold` without SVD32 compression reached 74.72% Accuracy, 83.94% W-Precision, 74.72% W-Recall, and 78.30% W-F1.
+
+For full transparency under class imbalance (11.56% `<30` prevalence; all-positive Dummy F1 = 20.72%; random PR-AUC = 0.1156), Table 3 reports minority-class (`<30`) Precision, Recall, and F1 alongside ROC-AUC, PR-AUC (Average Precision), and probability calibration (Brier Score and ECE).
+
+Table 3. Minority-class (`<30`), discrimination (ROC-AUC, PR-AUC), and calibration metrics on the locked test set (n_test = 14,978)
+
+| Model and strategy | Prec <30 | Rec <30 | F1 <30 | ROC-AUC | PR-AUC | Brier / ECE |
+|---|---|---|---|---|---|---|
+| LightGBM Global (Default31) | 23.89% | 42.92% | 30.70% | 0.6928 | 0.2524 | 0.0959 / 0.0035 |
+| LightGBM Balanced23 | 24.33% | 41.42% | 30.65% | 0.6925 | 0.2522 | - |
+| LightGBM Subgroup Thresholds | 22.62% | 48.93% | 30.93% | 0.6928 | 0.2524 | 0.0959 / 0.0035 |
+| NGBoost D5 Global Threshold | 22.33% | 47.89% | 30.46% | 0.6914 | 0.2476 | 0.0964 / 0.0116 |
+| Ensemble LGB + NGB Blend | 24.41% | 41.65% | 30.78% | 0.6929 | 0.2518 | - |
+
+In Table 3, all models achieved ROC-AUC of 0.691–0.693 and PR-AUC of 0.248–0.252 (more than double the 0.1156 random baseline). `LightGBM Subgroup Thresholds` achieved the highest minority-class `<30` F1 at 30.93% (+10.21 points above Dummy 20.72%) with strong calibration (Brier 0.0959; ECE 0.0035), followed by `Ensemble LGB + NGB Blend` (`<30` F1 30.78%, ROC-AUC 0.6929) and `NGBoost D5 Global Threshold` (`<30` F1 30.46%, Brier 0.0964, ECE 0.0116).
 
 ## 4. Discussion
 

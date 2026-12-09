@@ -42,7 +42,7 @@ Seluruh fitur baru diturunkan sepenuhnya dari kolom asli dataset dan tabel IDS_m
 
 Pemodelan membandingkan dua algoritma gradient boosting komplementer: LightGBM [3] dengan dukungan fitur kategorikal dan regularisasi leaf-wise (konfigurasi Default31, Balanced23, serta strategi ambang per sub-grup berdasarkan riwayat rawat inap), NGBoost [4] yang dilatih secara langsung pada Top-35 fitur kompak (Direct Depth 5) tanpa kompresi SVD32 agar informasi interaksi klinis terjaga, serta Ensemble LGB + NGB Blend yang menggabungkan probabilitas prediksi kedua model.
 
-Ambang keputusan ditetapkan menggunakan data validasi/OOF sebelum menyentuh set uji terkunci, mengikuti prinsip pelaporan model prediksi klinis TRIPOD+AI [5]. Performa akhir pada 14.978 kunjungan uji dievaluasi menggunakan empat metrik utama berbasis rata-rata weighted: Accuracy, Weighted Precision (W-Precision), Weighted Recall (W-Recall), dan Weighted F1 (W-F1).
+Ambang keputusan ditetapkan menggunakan data validasi/OOF sebelum menyentuh set uji terkunci, mengikuti prinsip pelaporan model prediksi klinis TRIPOD+AI [5]. Performa akhir pada 14.978 kunjungan uji dievaluasi secara lengkap pada dua sudut pandang: (1) metrik rata-rata weighted (Accuracy, W-Precision, W-Recall, dan W-F1); serta (2) metrik khusus kelas minoritas < 30 hari (Precision, Recall, F1), diskriminasi bebas ambang (ROC-AUC dan PR-AUC/AP), dan kalibrasi probabilitas (Brier Score serta Expected Calibration Error/ECE).
 
 ## 3. Hasil
 
@@ -67,6 +67,20 @@ Tabel 2. Hasil evaluasi utama LightGBM, NGBoost, dan Ensemble pada set uji terku
 | Ensemble LGB + NGB Blend | 78,35% | 83,83% | 78,35% | 80,65% |
 
 Berdasarkan Tabel 2, Ensemble LGB + NGB Blend mencatat performa terbaik secara keseluruhan dengan Accuracy 78,35%, W-Precision 83,83%, W-Recall 78,35%, dan W-F1 80,65%. Di antara model tunggal, LightGBM Balanced23 menempati posisi teratas (Accuracy 78,34%, W-Precision 83,80%, W-Recall 78,34%, W-F1 80,64%), diikuti LightGBM Global Default31 (W-F1 80,18%). Strategi LightGBM Subgroup Thresholds menghasilkan W-Precision tertinggi sebesar 84,10% (Accuracy 74,75%, W-F1 78,35%), sedangkan NGBoost D5 Global Threshold tanpa kompresi SVD32 mencapai Accuracy 74,72%, W-Precision 83,94%, W-Recall 74,72%, dan W-F1 78,30%.
+
+Untuk memberikan transparansi penuh pada data tidak seimbang (prevalensi kelas < 30 sebesar 11,56%; Dummy all-positive F1 = 20,72%; PR-AUC acak = 0,1156), Tabel 3 menyajikan metrik khusus kelas < 30 hari, ROC-AUC, PR-AUC (Average Precision), serta kalibrasi probabilitas (Brier Score dan ECE).
+
+Tabel 3. Metrik kelas minoritas < 30 hari, diskriminasi (ROC-AUC, PR-AUC), dan kalibrasi pada set uji terkunci (n_test = 14.978)
+
+| Model dan strategi | Prec <30 | Rec <30 | F1 <30 | ROC-AUC | PR-AUC | Brier / ECE |
+|---|---|---|---|---|---|---|
+| LightGBM Global (Default31) | 23,89% | 42,92% | 30,70% | 0,6928 | 0,2524 | 0,0959 / 0,0035 |
+| LightGBM Balanced23 | 24,33% | 41,42% | 30,65% | 0,6925 | 0,2522 | - |
+| LightGBM Subgroup Thresholds | 22,62% | 48,93% | 30,93% | 0,6928 | 0,2524 | 0,0959 / 0,0035 |
+| NGBoost D5 Global Threshold | 22,33% | 47,89% | 30,46% | 0,6914 | 0,2476 | 0,0964 / 0,0116 |
+| Ensemble LGB + NGB Blend | 24,41% | 41,65% | 30,78% | 0,6929 | 0,2518 | - |
+
+Pada Tabel 3, seluruh model mencapai ROC-AUC sekitar 0,691–0,693 dan PR-AUC 0,248–0,252 (lebih dari dua kali lipat prevalensi acak 0,1156). LightGBM Subgroup Thresholds meraih F1 kelas < 30 tertinggi sebesar 30,93% (+10,21 poin di atas Dummy 20,72%) dengan kalibrasi probabilitas sangat baik (Brier 0,0959; ECE 0,0035), diikuti Ensemble LGB + NGB Blend (F1 < 30 = 30,78%, ROC-AUC 0,6929) dan NGBoost D5 Global Threshold (F1 < 30 = 30,46%, Brier 0,0964, ECE 0,0116).
 
 ## 4. Pembahasan
 
