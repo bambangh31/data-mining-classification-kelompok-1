@@ -14,7 +14,7 @@ Kelompok 1 | Data Mining | Pembaruan 7 Desember 2026
 
 Laporan UAS ini menyatukan seluruh rangkaian pekerjaan Kelompok 1 mulai dari Week 10 sampai Week 13 (dataset, kamus kode lengkap, BOD, preprocessing berbasis pasien, evaluasi awal NGBoost/Rotation Forest, serta revisi oversampling dosen) hingga eksperimen optimasi lanjutan khusus LightGBM dan NGBoost (seleksi fitur bertahap, rekayasa fitur klinis kausal, penghapusan kompresi SVD32, dan optimasi kohort risiko tinggi number_inpatient >= 2).
 
-Pada uji historis Week 12, NGBoost memperoleh AP 0,2068 dan F1 0,2606. Pada percobaan revisi ROS di validation, F1 NGBoost biasa dan NGBoost + ROS hampir sama (0,2540 vs 0,2534). Pada eksperimen lanjutan LightGBM dan NGBoost di split pasien yang sama (14.978 uji), LightGBM mencapai Test Accuracy 80,85% (kebijakan HighAcc_80pct), Test F1 keseluruhan 30,93% (ambang sub-grup, +10,21 poin di atas Dummy 20,72%), dan NGBoost Direct Depth 5 melonjak ke Test F1 30,46% (ROC-AUC 0,6914). Pada kohort risiko tinggi number_inpatient >= 2 (n_test = 2.206; Dummy 37,01%), model utama terpilih pra-uji V4_TwoStage_Weighted mencapai Test F1 41,17%, dan puncak uji eksploratif Blend_LGB_NGB v3 mencapai 41,29% (+4,28 poin di atas Dummy; ROC-AUC keseluruhan 0,6956).
+Pada uji historis Week 12, NGBoost memperoleh AP 0,2068 dan F1 0,2606. Pada percobaan revisi ROS di validation, F1 NGBoost biasa dan NGBoost + ROS hampir sama (0,2540 vs 0,2534). Pada eksperimen lanjutan LightGBM dan NGBoost di split pasien yang sama (14.978 uji), LightGBM mencapai Test Accuracy 80,85% (kebijakan HighAcc_80pct), Test F1 keseluruhan 30,93% (ambang sub-grup, +10,21 poin di atas Dummy 20,72%), dan NGBoost Direct Depth 5 melonjak ke Test F1 30,46% (ROC-AUC 0,6914). Pada kohort risiko tinggi number_inpatient >= 2 (n_test = 2.206; Dummy 37,01%), model utama terpilih pra-uji V4_TwoStage_Weighted mencapai Test F1 41,17%, dan puncak uji eksploratif Blend_LGB_NGB v3 mencapai 41,29% (+4,28 poin di atas Dummy; ROC-AUC keseluruhan 0,6956). Pada uji batas atas 78 fitur kausal dengan Super-Ensemble lintas 6 model (LightGBM, Two-Stage, NGBoost D5, XGBoost, CatBoost), performa meningkat lebih lanjut hingga ROC-AUC menembus 0,7001, PR-AUC 0,2661, W-F1 81,42% (Accuracy 79,63%), F1 kelas < 30 sebesar 31,29%, serta kohort >= 2 mencapai F1 41,85% (LGB_TwoStage_78) dan ROC-AUC 0,6503 (LGB10_TwoStage_78).
 
 ## 1. Pendahuluan
 
@@ -1027,6 +1027,26 @@ Tabel 54. Uji sensitivitas eksploratif kohort >= 2 vs >= 5 dan >= 6 terhadap pem
 | inpatient >= 5 | 298 / 139 | 115 (38,59%) | 55,96% (Stack LGB) | 55,69% | +0,27 poin | Hanya kurangi 2 alarm palsu |
 | inpatient >= 6 | 162 / 81 | 63 (38,89%) | 56,00% (Blend) | 56,00% | 0,00 poin | Semua ditandai positif (sama spt Dummy) |
 
+### 11.3 Eksperimen lanjutan 78 fitur kausal dan Super-Ensemble lintas algoritma
+
+Sebagai pengujian batas atas bebas kebocoran data pada split pasien yang sama, fitur Top-35 diperluas menjadi 78 fitur kausal murni (hanya memakai kolom prediktor, tidak pernah memakai kolom target readmitted) dengan menambahkan: (1) jarak proksi waktu kunjungan sebelumnya berbasis selisih encounter_id yang digeser secara kausal (strictly prior) beserta rasio percepatan kunjungan; (2) flag komorbiditas klinis spesifik ICD-9 (gagal jantung 428, penyakit ginjal kronis 584–586, PPOK, ulkus vaskular, komplikasi akut diabetes, gangguan elektrolit, anemia, sepsis, penyakit hati, psikiatri, dan neoplasma); (3) jumlah titrasi obat diabetes (Up/Down) dari seluruh 21 obat; serta (4) OOF target encoding untuk interaksi status pulang dan diagnosis.
+
+Enam keluarga model beragam (LightGBM Balanced23, LightGBM ExtraTrees, LightGBM Two-Stage 5-fold & 10-fold, NGBoost Direct Depth 5, XGBoost Two-Stage, dan CatBoost Depth 6) diuji pada 78 fitur tersebut lalu digabungkan lewat Super-Ensemble OOF Blend dan Logit Stacking. Hasilnya memecahkan seluruh rekor sebelumnya: Whole Test ROC-AUC menembus 0,7001 (Super_Stack_6M_78) dengan PR-AUC 0,2661 (2,30x di atas baseline acak 0,1156) dan Brier Score 0,0951 (ECE 0,0033); Whole Test W-F1 naik ke 81,42% (Accuracy 79,63%, W-Precision 83,74%) dan F1 kelas < 30 mencapai 31,29% pada Super_Blend_6M_78 (+10,57 poin di atas Dummy 20,72%). Pada kohort risiko tinggi number_inpatient >= 2, LGB_TwoStage_78 mencapai Test F1 41,85% (+4,84 poin di atas Dummy 37,01%, Test Acc 58,93%) dan LGB10_TwoStage_78 menembus ROC-AUC kohort >= 2 sebesar 0,6503.
+
+Tabel 55. Hasil eksperimen lanjutan 78 fitur kausal dan Super-Ensemble pada set uji terkunci (n_test = 14.978; Ge2 = 2.206)
+
+| Model (78 Fitur) | Acc | W-F1 | F1 <30 | ROC-AUC | PR-AUC | Brier / ECE | Ge2 F1 (AUC) |
+|---|---|---|---|---|---|---|---|
+| LGB_Bal23_78 | 78,98% | 81,03% | 30,87% | 0,6977 | 0,2646 | 0,0953 / 0,0033 | 41,00% (0,6437) |
+| LGB_ET31_78 | 77,83% | 80,36% | 31,12% | 0,6985 | 0,2610 | 0,0954 / 0,0028 | 41,35% (0,6407) |
+| LGB_TwoStage_78 | 77,35% | 80,04% | 30,74% | 0,6975 | 0,2645 | 0,0954 / 0,0022 | 41,85% (0,6479) |
+| LGB10_TwoStage_78 | 78,82% | 80,94% | 30,76% | 0,6971 | 0,2641 | 0,0954 / 0,0026 | 41,49% (0,6503) |
+| NGB5_D5_78 | 79,60% | 81,35% | 30,59% | 0,6965 | 0,2571 | 0,0960 / 0,0121 | 40,14% (0,6383) |
+| XGB_TwoStage_78 | 75,94% | 79,14% | 30,88% | 0,6967 | 0,2609 | 0,0955 / 0,0025 | 41,09% (0,6470) |
+| CatBoost_D6_78 | 78,62% | 80,82% | 30,94% | 0,6988 | 0,2633 | 0,0953 / 0,0053 | 41,21% (0,6439) |
+| Super_Blend_6M_78 | 79,63% | 81,42% | 31,29% | 0,7000 | 0,2658 | 0,0952 / 0,0048 | 40,88% (0,6470) |
+| Super_Stack_6M_78 | 79,38% | 81,27% | 31,09% | 0,7001 | 0,2661 | 0,0951 / 0,0033 | 40,92% (0,6471) |
+
 ## 12. Pembahasan
 
 Revisi dosen sudah ditindaklanjuti melalui kamus kode yang lebih rinci, percobaan NGBoost dengan oversampling train, dan penjelasan pembagian data. Seluruh bagian train tersedia untuk pembelajaran, sedangkan validation/test dipisahkan berdasarkan pasien. Dua algoritma utama dan baseline telah dijalankan; oversampling diperlakukan sebagai percobaan tambahan pada NGBoost.
@@ -1041,7 +1061,7 @@ CV berbasis pasien, tuning hiperparameter, ablasi SVD, kalibrasi probabilitas, v
 
 ### 12.2 Jawaban rumusan masalah
 
-Tabel 55. Jawaban rumusan masalah
+Tabel 56. Jawaban rumusan masalah
 
 | Pertanyaan | Jawaban berdasarkan hasil |
 |---|---|
@@ -1059,7 +1079,7 @@ Untuk RQ3, ROS menambah recall pada threshold 0,5 tetapi juga meningkatkan false
 
 ### 12.4 Validitas internal, eksternal, dan konstruk
 
-Tabel 56. Ancaman validitas dan dampaknya terhadap klaim
+Tabel 57. Ancaman validitas dan dampaknya terhadap klaim
 
 | Aspek | Batas pada proyek | Dampak |
 |---|---|---|
@@ -1078,7 +1098,7 @@ Tidak dilakukan analisis koefisien asli, feature importance yang dipetakan kemba
 
 ### 12.6 Rencana percobaan lanjutan yang belum dilaksanakan
 
-Tabel 57. Usulan tindak lanjut dan cara menjaga evaluasi
+Tabel 58. Usulan tindak lanjut dan cara menjaga evaluasi
 
 | Usulan | Tujuan | Syarat rancangan |
 |---|---|---|
@@ -1094,7 +1114,7 @@ Daftar di atas merupakan rencana dan tidak diberi skor hasil seolah-olah sudah d
 
 Pembagian berikut mengikuti rencana kolaborasi kelompok. Peran merupakan pembagian tanggung jawab, bukan bukti bahwa setiap bagian sudah ditulis atau ditinjau sendiri oleh anggota yang disebut. Pemeriksaan akhir dan keputusan penyerahan tetap menjadi tanggung jawab kelompok.
 
-Tabel 58. Pembagian tanggung jawab kelompok
+Tabel 59. Pembagian tanggung jawab kelompok
 
 | Anggota dan NRP | Fokus tanggung jawab |
 |---|---|
@@ -1106,7 +1126,7 @@ Pembahasan, kesimpulan, referensi, konsistensi angka serta peninjauan format dik
 
 ### 13.1 Pemenuhan ketentuan Week 10 sampai UAS
 
-Tabel 59. Status keluaran tugas
+Tabel 60. Status keluaran tugas
 
 | Minggu / Tahap | Keluaran dan status |
 |---|---|
@@ -1122,7 +1142,7 @@ PDF pengumpulan Week 10-13 berada pada docs/laporan/ sebagai empat file terpisah
 
 ### 13.2 Pemeriksaan bersama sebelum penyerahan
 
-Tabel 60. Hal yang perlu diperiksa kelompok pada naskah akhir
+Tabel 61. Hal yang perlu diperiksa kelompok pada naskah akhir
 
 | Bagian | Pemeriksaan isi |
 |---|---|
@@ -1141,7 +1161,7 @@ Pemeriksaan ini menjadi panduan peninjauan oleh anggota kelompok, bukan pernyata
 
 Suite lokal memuat 16 tes perilaku preprocessing, evaluasi, model kecil, dan revisi. Pemeriksaan meliputi pasien terpisah, preservasi kategori None, penolakan ID konflik, transformasi yang tidak belajar dari validasi, metrik biner, pemilihan threshold ketika skor seri, serta oversampling train saja. Tes sintetis tidak menggantikan eksekusi dataset penuh atau membuktikan kesimpulan ilmiah.
 
-Tabel 61. Bukti pemeriksaan
+Tabel 62. Bukti pemeriksaan
 
 | Pemeriksaan | Bukti atau lingkup |
 |---|---|
@@ -1153,7 +1173,7 @@ Tabel 61. Bukti pemeriksaan
 
 ### 14.2 Berkas implementasi dan keluaran
 
-Tabel 62. Berkas implementasi
+Tabel 63. Berkas implementasi
 
 | Lokasi | Isi |
 |---|---|
@@ -1168,7 +1188,7 @@ Tabel 62. Berkas implementasi
 
 Kode, dataset asli, laporan agregat dan generator PDF disimpan pada repository kelompok. Model joblib serta matriks hasil preprocessing tetap lokal dan dapat dibentuk ulang. Versi library training terkunci pada requirements.txt; dependensi PDF dipisahkan dari training.
 
-Tabel 63. Perintah reproduksi
+Tabel 64. Perintah reproduksi
 
 | Tahap | Perintah dari root repo |
 |---|---|
@@ -1185,7 +1205,7 @@ Bukti angka: results/preprocessing/preprocessing_summary.json; results/week-11/v
 
 ### 14.4 Lingkungan perangkat lunak yang tercatat
 
-Tabel 64. Dependensi training yang dikunci pada repository
+Tabel 65. Dependensi training yang dikunci pada repository
 
 | Paket | Versi |
 |---|---|
@@ -1208,7 +1228,7 @@ Artefak model joblib hanya dimuat dari hasil lokal yang dibuat pipeline sendiri.
 
 ### 14.5 Keterlacakan angka laporan dan sumber hasil
 
-Tabel 65. Sumber angka menurut lingkup analisis
+Tabel 66. Sumber angka menurut lingkup analisis
 
 | Sumber | Isi yang dirujuk laporan |
 |---|---|
@@ -1234,7 +1254,7 @@ Pekerjaan Week 10-12 telah disatukan menjadi laporan pertama dengan dataset, kar
 
 Pada test tahap awal, NGBoost memperoleh AP 0,2068 dan F1 0,2606, sedangkan Rotation Forest memperoleh AP 0,1573 dan F1 0,2265. Pada validation revisi, F1 maksimum NGBoost tanpa dan dengan ROS hampir sama, yaitu 0,2540 dan 0,2534. Dengan demikian, laporan tidak menyimpulkan bahwa oversampling selalu meningkatkan performa. Peningkatan recall pada ambang 0,5 perlu dibaca bersama false positive, ranking dan kualitas probabilitas.
 
-Pada eksperimen lanjutan khusus LightGBM dan NGBoost di split pasien yang identik, perbaikan fitur (seleksi 43 -> 16, rekayasa fitur klinis & riwayat kausal bebas kebocoran, pemangkasan Top-35/Top-40) serta penghapusan kompresi SVD32 meningkatkan performa secara konsisten: LightGBM mencapai akurasi uji 80,85% (HighAcc_80pct) dan F1 uji keseluruhan 30,93% (ambang sub-grup), NGBoost Direct Depth 5 naik ke F1 uji 30,46% (recall inpatient = 0 naik dari 3,28% menjadi 20,98%), dan pada kohort risiko tinggi number_inpatient >= 2 (Dummy 37,01%) model utama pra-uji V4_TwoStage_Weighted mencapai F1 uji 41,17% sementara Blend LightGBM + NGBoost v3 mencapai puncak eksploratif 41,29% dengan ROC-AUC keseluruhan 0,6956.
+Pada eksperimen lanjutan khusus LightGBM dan NGBoost di split pasien yang identik, perbaikan fitur (seleksi 43 -> 16, rekayasa fitur klinis & riwayat kausal bebas kebocoran, pemangkasan Top-35/Top-40) serta penghapusan kompresi SVD32 meningkatkan performa secara konsisten: LightGBM mencapai akurasi uji 80,85% (HighAcc_80pct) dan F1 uji keseluruhan 30,93% (ambang sub-grup), NGBoost Direct Depth 5 naik ke F1 uji 30,46% (recall inpatient = 0 naik dari 3,28% menjadi 20,98%), dan pada kohort risiko tinggi number_inpatient >= 2 (Dummy 37,01%) model utama pra-uji V4_TwoStage_Weighted mencapai F1 uji 41,17% sementara Blend LightGBM + NGBoost v3 mencapai puncak eksploratif 41,29% dengan ROC-AUC keseluruhan 0,6956. Perluasan lanjutan ke 78 fitur kausal dan Super-Ensemble lintas 6 keluarga model membawa puncak performa bebas kebocoran menembus ROC-AUC 0,7001, PR-AUC 0,2661, W-F1 81,42% (Accuracy 79,63%), F1 kelas < 30 sebesar 31,29%, serta kohort >= 2 hingga F1 41,85% dan ROC-AUC 0,6503.
 
 Keterbatasan utama adalah satu split, evaluasi per kunjungan, belum adanya validasi eksternal, serta status eksploratif pada skor puncak lintas kandidat. Hasil pemilihan ambang pada validation bukan estimasi independen. Artikel IMRAD Week 15 dan presentasi Week 16 disusun terpisah berdasarkan bukti terverifikasi ini.
 

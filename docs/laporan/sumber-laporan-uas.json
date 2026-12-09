@@ -1,5 +1,5 @@
 {
-  "pages": 61,
+  "pages": 62,
   "toc_pages": 2,
   "toc_entries": [
     {
@@ -358,107 +358,112 @@
       "page": 47
     },
     {
+      "level": 1,
+      "title": "11.3 Eksperimen lanjutan 78 fitur kausal dan Super-Ensemble lintas algoritma",
+      "page": 47
+    },
+    {
       "level": 0,
       "title": "12. Pembahasan",
-      "page": 48
+      "page": 49
     },
     {
       "level": 1,
       "title": "12.1 Keterbatasan dan tindak lanjut",
-      "page": 48
+      "page": 49
     },
     {
       "level": 1,
       "title": "12.2 Jawaban rumusan masalah",
-      "page": 48
+      "page": 49
     },
     {
       "level": 1,
       "title": "12.3 Sintesis hasil menurut tiga rumusan masalah",
-      "page": 49
+      "page": 50
     },
     {
       "level": 1,
       "title": "12.4 Validitas internal, eksternal, dan konstruk",
-      "page": 49
+      "page": 50
     },
     {
       "level": 1,
       "title": "12.5 Interpretasi fitur, demografi, dan etika pelaporan",
-      "page": 50
+      "page": 51
     },
     {
       "level": 1,
       "title": "12.6 Rencana percobaan lanjutan yang belum dilaksanakan",
-      "page": 50
+      "page": 51
     },
     {
       "level": 0,
       "title": "13. Pembagian tugas dan status pekerjaan",
-      "page": 51
+      "page": 52
     },
     {
       "level": 1,
       "title": "13.1 Pemenuhan ketentuan Week 10 sampai UAS",
-      "page": 51
+      "page": 52
     },
     {
       "level": 1,
       "title": "13.2 Pemeriksaan bersama sebelum penyerahan",
-      "page": 52
+      "page": 53
     },
     {
       "level": 0,
       "title": "14. Pengujian dan reproduksi",
-      "page": 53
-    },
-    {
-      "level": 1,
-      "title": "14.1 Bukti pemeriksaan",
-      "page": 53
-    },
-    {
-      "level": 1,
-      "title": "14.2 Berkas implementasi dan keluaran",
-      "page": 53
-    },
-    {
-      "level": 1,
-      "title": "14.3 Cara menjalankan kembali",
-      "page": 53
-    },
-    {
-      "level": 1,
-      "title": "14.4 Lingkungan perangkat lunak yang tercatat",
       "page": 54
     },
     {
       "level": 1,
-      "title": "14.5 Keterlacakan angka laporan dan sumber hasil",
+      "title": "14.1 Bukti pemeriksaan",
+      "page": 54
+    },
+    {
+      "level": 1,
+      "title": "14.2 Berkas implementasi dan keluaran",
+      "page": 54
+    },
+    {
+      "level": 1,
+      "title": "14.3 Cara menjalankan kembali",
+      "page": 54
+    },
+    {
+      "level": 1,
+      "title": "14.4 Lingkungan perangkat lunak yang tercatat",
       "page": 55
+    },
+    {
+      "level": 1,
+      "title": "14.5 Keterlacakan angka laporan dan sumber hasil",
+      "page": 56
     },
     {
       "level": 1,
       "title": "14.6 Urutan reproduksi yang menjaga hasil historis",
-      "page": 55
+      "page": 56
     },
     {
       "level": 0,
       "title": "15. Kesimpulan",
-      "page": 56
+      "page": 57
     },
     {
       "level": 1,
       "title": "15.1 Rekomendasi berdasarkan bukti sementara",
-      "page": 56
+      "page": 57
     },
     {
       "level": 0,
       "title": "16. Daftar pustaka",
-      "page": 58
+      "page": 59
     }
   ],
-  "tables": 65,
+  "tables": 66,
   "figures": 9,
   "scope": "Laporan UAS lengkap Data Mining Kelompok 1 (Week 10-13 + optimasi lanjutan LightGBM & NGBoost hingga kohort >=2 v1-v4).",
   "hash_method": "SHA-256 of UTF-8 text with universal newline normalization",
