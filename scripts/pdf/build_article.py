@@ -44,8 +44,8 @@ def check_article_tables():
         rows = [[cell.strip() for cell in line.strip().strip("|").split("|")]
                 for line in match[2].strip().splitlines()]
         tables[int(match[1])] = rows[2:]
-    if set(tables) != {1, 2, 3}:
-        raise ValueError("Artikel harus memiliki tiga tabel bernomor (Tabel 1 sampai Tabel 3).")
+    if set(tables) != {1, 2, 3, 4}:
+        raise ValueError("Artikel harus memiliki empat tabel bernomor (Tabel 1 sampai Tabel 4).")
 
     def pct(val):
         return f"{float(val) * 100:.2f}%".replace(".", ",")
@@ -92,11 +92,20 @@ def check_article_tables():
         assert row[1] == pct(src["test_prec"]) and row[2] == pct(src["test_rec"]) and row[3] == pct(src["test_f1"]), f"Metrik <30 Tabel 3 {label} tidak cocok"
         assert row[4] == f"{float(src['test_auc']):.4f}".replace(".", ","), f"ROC-AUC Tabel 3 {label} tidak cocok"
 
+    c78 = {r["model"]: r for r in read_csv("results/uci-feature-experiments/causal_78_super_ensemble/metrics.csv")}
+    assert len(tables[4]) == len(c78), "Jumlah baris Tabel 4 tidak cocok"
+    for row in tables[4]:
+        m = row[0]
+        assert m in c78, f"Model Tabel 4 {m} tidak ditemukan di CSV"
+        assert row[1] == pct(c78[m]["test_acc_sm"]) and row[2] == pct(c78[m]["test_w_f1_sm"]) and row[3] == pct(c78[m]["test_f1_oof"]), f"Metrik Tabel 4 {m} tidak cocok"
+        assert row[4] == f"{float(c78[m]['test_auc']):.4f}".replace(".", ","), f"AUC Tabel 4 {m} tidak cocok"
+
     paths = [
         "docs/artikel/artikel-imrad.md",
         "results/preprocessing/preprocessing_summary.json",
         "results/uci-feature-experiments/lgbm_ngboost_continue/tuning_and_ensemble_metrics.csv",
         "results/uci-feature-experiments/lgbm_ngboost_subgroup_ext/subgroup_strategy_comparison.csv",
+        "results/uci-feature-experiments/causal_78_super_ensemble/metrics.csv",
         "results/uci-feature-experiments/figures/fig2_forward_selection.png",
     ]
     hashes = {
