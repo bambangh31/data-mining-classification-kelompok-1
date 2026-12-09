@@ -88,15 +88,15 @@ Tabel 3. Perbandingan tuning LightGBM, NGBoost Direct, dan Ensemble pada Top-35 
 
 Penghapusan kompresi SVD32 terbukti krusial bagi NGBoost: NGB_T3_D5_180 naik +4,40 poin F1 dibandingkan NGBoost Week 12 (26,06% menjadi 30,46%) dengan ROC-AUC 0,6914. Penerapan ambang klasifikasi per sub-grup (number_inpatient = 0, 1, 2+) pada LightGBM semakin meningkatkan F1 uji kelas < 30 menjadi 30,93% (+10,21 poin persentase di atas Dummy all-positive 20,72%) dengan kalibrasi probabilitas sangat baik (Brier Score 0,0959; ECE 0,0035). Bila dievaluasi menggunakan rata-rata weighted (memperhitungkan proporsi kelas mayoritas dan minoritas secara utuh), seluruh model utama melampaui 74% pada keempat metrik (Accuracy, Weighted Precision, Weighted Recall, dan Weighted F1 hingga 80,65%; Tabel 4).
 
-Tabel 4. Ringkasan metrik rata-rata weighted dan kelas minoritas < 30 hari pada set uji (n_test = 14.978)
+Tabel 4. Ringkasan metrik rata-rata weighted dan kalibrasi probabilitas pada set uji (n_test = 14.978)
 
-| Model dan strategi | Acc (W-Rec) | W-Prec | W-F1 | Prec / Rec <30 | F1 <30 | ECE |
-|---|---|---|---|---|---|---|
-| LightGBM Global (Default31) | 77,60% | 83,84% | 80,18% | 23,89% / 42,92% | 30,70% | 0,0035 |
-| LightGBM Balanced23 | 78,34% | 83,80% | 80,64% | 24,33% / 41,42% | 30,65% | - |
-| LightGBM Subgroup Thresholds | 74,75% | 84,10% | 78,35% | 22,62% / 48,93% | 30,93% | 0,0035 |
-| NGBoost D5 Global Threshold | 74,72% | 83,94% | 78,30% | 22,33% / 47,89% | 30,46% | 0,0116 |
-| Ensemble LGB + NGB Blend | 78,35% | 83,83% | 80,65% | 24,41% / 41,65% | 30,78% | - |
+| Model dan strategi | Accuracy | W-Precision | W-Recall | W-F1 | ECE |
+|---|---|---|---|---|---|
+| LightGBM Global (Default31) | 77,60% | 83,84% | 77,60% | 80,18% | 0,0035 |
+| LightGBM Balanced23 | 78,34% | 83,80% | 78,34% | 80,64% | - |
+| LightGBM Subgroup Thresholds | 74,75% | 84,10% | 74,75% | 78,35% | 0,0035 |
+| NGBoost D5 Global Threshold | 74,72% | 83,94% | 74,72% | 78,30% | 0,0116 |
+| Ensemble LGB + NGB Blend | 78,35% | 83,83% | 78,35% | 80,65% | - |
 
 ![Gambar 2. Progres peningkatan akurasi, F1 positif, dan ROC-AUC LightGBM serta NGBoost pada set uji.](../../results/uci-feature-experiments/figures/fig5_lgbm_ngboost_progression.png)
 
