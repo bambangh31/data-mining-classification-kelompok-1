@@ -37,15 +37,15 @@ def integer(value):
 
 
 def check_article_tables():
-    """Periksa konsistensi 7 tabel artikel IMRAD LightGBM & NGBoost terhadap artefak CSV tersimpan."""
+    """Periksa konsistensi Tabel 1 dan Tabel 2 artikel IMRAD terhadap artefak CSV tersimpan."""
     text = (ROOT / "docs/artikel/artikel-imrad.md").read_text(encoding="utf-8")
     tables = {}
     for match in re.finditer(r"Tabel (\d+)\.[^\n]+\n\n((?:\|[^\n]+\n)+)", text):
         rows = [[cell.strip() for cell in line.strip().strip("|").split("|")]
                 for line in match[2].strip().splitlines()]
         tables[int(match[1])] = rows[2:]
-    if set(tables) != set(range(1, 8)):
-        raise ValueError("Artikel harus memiliki tujuh tabel bernomor (Tabel 1 sampai Tabel 7).")
+    if set(tables) != {1, 2}:
+        raise ValueError("Artikel harus memiliki dua tabel bernomor (Tabel 1 dan Tabel 2).")
 
     def pct(val):
         return f"{float(val) * 100:.2f}%".replace(".", ",")
@@ -56,32 +56,42 @@ def check_article_tables():
         assert row[0] == label and row[1] == integer(meta["splits"][key]["rows"]) and row[2] == integer(meta["splits"][key]["patients"]), f"Tabel 1 baris {idx} tidak cocok"
 
     tuning = {r["config"]: r for r in read_csv("results/uci-feature-experiments/lgbm_ngboost_continue/tuning_and_ensemble_metrics.csv")}
-    for row in tables[3]:
-        cfg = row[0]
-        assert cfg in tuning, f"Config {cfg} tidak ditemukan di tuning CSV"
-        assert row[3] == pct(tuning[cfg]["test_f1"]), f"Test F1 {cfg} tidak cocok"
-        assert row[5] == pct(tuning[cfg]["test_acc_80"]), f"Test Acc 80% {cfg} tidak cocok"
+    subg = {(r["model"], r["strategy"]): r for r in read_csv("results/uci-feature-experiments/lgbm_ngboost_subgroup_ext/subgroup_strategy_comparison.csv")}
+    N_test, P_test, Neg_test = 14978, 1731, 13247
 
-    v3 = {r["model"]: r for r in read_csv("results/uci-feature-experiments/high_risk_ge2_push_v3/ge2_push_v3_metrics.csv")}
-    v4 = {r["model"]: r for r in read_csv("results/uci-feature-experiments/high_risk_ge2_push_v4/metrics.csv")}
-    assert tables[6][-2][2] == pct(v4["V4_TwoStage_Weighted"]["test_accuracy"]), "Acc utama v4 tidak cocok"
-    assert tables[6][-2][3] == pct(v4["V4_TwoStage_Weighted"]["test_f1"]), "F1 utama v4 tidak cocok"
-    assert tables[6][-1][2] == pct(v3["Blend_LGB_NGB"]["test_accuracy_ge2"]), "Acc eksploratif Blend v3 tidak cocok"
-    assert tables[6][-1][3] == pct(v3["Blend_LGB_NGB"]["test_f1_ge2"]), "F1 eksploratif Blend v3 tidak cocok"
+    def weighted_metrics(rec):
+        acc = float(rec["test_acc"])
+        p1, r1, f1_1 = float(rec["test_prec"]), float(rec["test_rec"]), float(rec["test_f1"])
+        tp = round(r1 * P_test)
+        fn = P_test - tp
+        fp = round(tp / p1 - tp)
+        tn = Neg_test - fp
+        p0 = tn / (tn + fn)
+        r0 = tn / Neg_test
+        f1_0 = 2 * tn / (2 * tn + fp + fn)
+        w_p = (P_test * p1 + Neg_test * p0) / N_test
+        w_r = (P_test * r1 + Neg_test * r0) / N_test
+        w_f1 = (P_test * f1_1 + Neg_test * f1_0) / N_test
+        return pct(acc), pct(w_p), pct(w_r), pct(w_f1)
+
+    expected_t2 = [
+        ("LightGBM Global (Default31)", tuning["LGB_T1_Default31"]),
+        ("LightGBM Balanced23", tuning["LGB_T3_Balanced23"]),
+        ("LightGBM Subgroup Thresholds", subg[("LightGBM_Global", "Subgroup_Thresholds (0.137/0.123/0.167)")]),
+        ("NGBoost D5 Global Threshold", tuning["NGB_T3_D5_180"]),
+        ("Ensemble LGB + NGB Blend", tuning["Ensemble_LGB_NGB_Blend"]),
+    ]
+    assert len(tables[2]) == len(expected_t2), "Jumlah baris Tabel 2 tidak cocok"
+    for row, (label, src) in zip(tables[2], expected_t2):
+        acc_s, wp_s, wr_s, wf1_s = weighted_metrics(src)
+        assert row == [label, acc_s, wp_s, wr_s, wf1_s], f"Tabel 2 baris {label} tidak cocok: {row} != {[label, acc_s, wp_s, wr_s, wf1_s]}"
 
     paths = [
         "docs/artikel/artikel-imrad.md",
         "results/preprocessing/preprocessing_summary.json",
-        "results/uci-feature-experiments/tahap3_feature_engineering_lgbm.csv",
         "results/uci-feature-experiments/lgbm_ngboost_continue/tuning_and_ensemble_metrics.csv",
         "results/uci-feature-experiments/lgbm_ngboost_subgroup_ext/subgroup_strategy_comparison.csv",
-        "results/uci-feature-experiments/lgbm_ngboost_subgroup_ext/clinical_top_decile_lift.csv",
-        "results/uci-feature-experiments/high_risk_ge2_push/ge2_push_metrics.csv",
-        "results/uci-feature-experiments/high_risk_ge2_push_v2/ge2_push_v2_metrics.csv",
-        "results/uci-feature-experiments/high_risk_ge2_push_v3/ge2_push_v3_metrics.csv",
-        "results/uci-feature-experiments/high_risk_ge2_push_v4/metrics.csv",
         "results/uci-feature-experiments/figures/fig2_forward_selection.png",
-        "results/uci-feature-experiments/figures/fig5_lgbm_ngboost_progression.png",
     ]
     hashes = {
         path: hashlib.sha256(

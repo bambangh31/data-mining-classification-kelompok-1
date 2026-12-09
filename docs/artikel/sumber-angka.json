@@ -3,17 +3,10 @@
   "table_checks": "Tabel 1-7 terverifikasi terhadap metadata split dan CSV eksperimen LightGBM & NGBoost (v1-v4)",
   "hash_policy": "UTF-8 text with universal newlines normalized to LF; PNG files use raw bytes",
   "sha256": {
-    "docs/artikel/artikel-imrad.md": "131906f7126a0ebe5744580fa13edc24b2f50c0f61ae221df3ee6f00fd8e47ac",
+    "docs/artikel/artikel-imrad.md": "b19f7e5ed4195c02d2084eaba328607be78f3a8a4194293243bd14bca143cb8f",
     "results/preprocessing/preprocessing_summary.json": "47067fb08fa4146a06b186e154da2f5c355465140f7b93b7c9d1c6b57103895f",
-    "results/uci-feature-experiments/tahap3_feature_engineering_lgbm.csv": "3977ba394270392220acbd4b1f609ea539f4e6875f5644b3ceab7a76e67712a1",
     "results/uci-feature-experiments/lgbm_ngboost_continue/tuning_and_ensemble_metrics.csv": "1a578827e0d455fd54de323f32789819ac0bdeac375acc04d056d5ee4129141d",
     "results/uci-feature-experiments/lgbm_ngboost_subgroup_ext/subgroup_strategy_comparison.csv": "d06279b17b8de4af85e1e0c648e24e629367614cb1c301f49666131411b292e0",
-    "results/uci-feature-experiments/lgbm_ngboost_subgroup_ext/clinical_top_decile_lift.csv": "ff5b028e7eedb2bf3cddc4eac428325bb53ca13a242badc93aabd03731d0c35e",
-    "results/uci-feature-experiments/high_risk_ge2_push/ge2_push_metrics.csv": "4a05c6fb802c1d2e5cb8b362edd6ef0618b13aa09a7bf85a79ab1010cdc36352",
-    "results/uci-feature-experiments/high_risk_ge2_push_v2/ge2_push_v2_metrics.csv": "c065d66978fe0c876decadb967cf0b5731db68bc1b216b8d2cabb321a4c00cf1",
-    "results/uci-feature-experiments/high_risk_ge2_push_v3/ge2_push_v3_metrics.csv": "6a8dc10f73459583adbc8b7b46ca7730a423acc96985bf442869dc2d6fa6b97b",
-    "results/uci-feature-experiments/high_risk_ge2_push_v4/metrics.csv": "1f0129793981c2541df0e68ba5ba4f51c159e8636580a5ddc03357385e77df60",
-    "results/uci-feature-experiments/figures/fig2_forward_selection.png": "d5a949fa261190c0e641de817f3e25feb12f4c64c543d628959de7cdf037e1a9",
-    "results/uci-feature-experiments/figures/fig5_lgbm_ngboost_progression.png": "2712f3caba233c93ca5baf849dd1dabed41350bb192e34027c7e91ea7d1faa0c"
+    "results/uci-feature-experiments/figures/fig2_forward_selection.png": "d5a949fa261190c0e641de817f3e25feb12f4c64c543d628959de7cdf037e1a9"
   }
 }
