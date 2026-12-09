@@ -1,0 +1,191 @@
+%% Elsevier 'elsarticle' LaTeX manuscript (numbered reference style)
+%% Ready to compile directly on Overleaf (pdflatex + bibtex)
+%% Switch between journal layout and preprint review layout by changing the line below:
+%% \documentclass[preprint,12pt]{elsarticle}
+\documentclass[final,3p,times]{elsarticle}
+
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+\journal{Informatics in Medicine Unlocked}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Clinical Feature Optimization and Threshold Tuning for 30-Day Diabetic Readmission Prediction Using LightGBM, NGBoost, and Cross-Family Ensembles}
+
+\author[ukwms]{Bambang Herlambang\corref{cor1}}
+\ead{bambangherlambangfile@gmail.com}
+\author[ukwms]{Benedictus Erlangga}
+\author[ukwms]{Robertus Geraldyn Alexandro Gabeler}
+
+\cortext[cor1]{Corresponding author.}
+
+\affiliation[ukwms]{organization={Department of Informatics, Faculty of Engineering, Widya Mandala Surabaya Catholic University},
+            city={Surabaya},
+            country={Indonesia}}
+
+\begin{abstract}
+Predicting unplanned 30-day hospital readmission (\texttt{readmitted < 30}) among diabetic patients is a challenging imbalanced binary classification task prone to patient-level data leakage. This study evaluates a systematic pipeline combining stepwise feature selection, domain-grounded clinical and strictly causal patient-history feature engineering, removal of 32-component TruncatedSVD compression, and out-of-fold (OOF) decision-threshold tuning using two primary gradient boosting algorithms---LightGBM and NGBoost---along with their probability blend (\texttt{Ensemble LGB + NGB Blend}) and an extended 6-family Super-Ensemble. Experiments were conducted on 100,114 valid inpatient encounters (71,518 unique patients) from the UCI Diabetes 130-US Hospitals dataset under a strict patient-disjoint split (70,071 train, 15,065 validation, 14,978 locked test; zero patient overlap). Evaluated on the locked test set using weighted-average classification metrics (Accuracy, Weighted Precision, Weighted Recall, and Weighted F1), all Top-35 models exceeded 74\% across all four metrics, with \texttt{Ensemble LGB + NGB Blend} reaching 78.35\% Accuracy, 83.83\% W-Precision, 78.35\% W-Recall, and 80.65\% W-F1 (minority \texttt{<30} F1 30.78\%; ROC-AUC 0.6929). Extending the strictly causal predictor-only set to 78 features (adding shifted \texttt{encounter\_id} inter-visit gap proxies, specific ICD-9 comorbidity flags, and diabetes drug titration counts) with a 6-family Super-Ensemble (LightGBM, Two-Stage, NGBoost D5, XGBoost, and CatBoost) pushed leakage-free performance past 0.70 ROC-AUC (0.7001), 0.2661 PR-AUC (2.30$\times$ random), 0.0951 Brier score (ECE 0.0033), 81.42\% W-F1 (79.63\% Accuracy, 83.74\% W-Precision), 31.29\% minority \texttt{<30} F1 (+10.57 percentage points over Dummy 20.72\%), and 41.85\% F1 (\texttt{LGB\_TwoStage\_78}) with 0.6503 ROC-AUC (\texttt{LGB10\_TwoStage\_78}) in the high-risk \texttt{number\_inpatient >= 2} cohort.
+\end{abstract}
+
+\begin{keyword}
+30-day hospital readmission \sep diabetes mellitus \sep LightGBM \sep NGBoost \sep clinical feature selection \sep patient-disjoint split \sep TRIPOD+AI
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Introduction}
+\label{sec:intro}
+
+Unplanned 30-day hospital readmission among patients with diabetes mellitus is both a clinical quality indicator and a major driver of healthcare expenditure \cite{clore2014uci,strack2014impact}. Identifying high-risk encounters at hospital discharge enables care teams to prioritize medication reconciliation, glycemic follow-up, and post-discharge outreach.
+
+Although the UCI Diabetes 130-US Hospitals dataset \cite{clore2014uci} is widely studied in machine learning, two methodological pitfalls frequently undermine prior evaluations. First, random encounter-level splitting allows multiple hospitalizations from the same patient to appear in both training and test partitions (patient leakage), inflating reported performance. Second, class imbalance (11.56\% \texttt{<30} readmissions) requires validation-based decision-threshold tuning so models do not default to trivial majority-class predictions at a fixed 0.50 cutoff.
+
+This study addresses two core questions: (1) how to construct a strictly leakage-free stepwise feature selection and causal clinical feature engineering pipeline under a patient-disjoint split; and (2) how LightGBM, Direct Depth-5 NGBoost (without SVD32 compression), their Ensemble Blend, and an extended 78-feature cross-family Super-Ensemble perform on the locked test set across both weighted-average metrics and minority-class discrimination/calibration metrics.
+
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Data source, cohort definition, and patient-disjoint split}
+
+Data were obtained from the UCI Diabetes 130-US Hospitals (1999--2008) dataset, containing 101,766 inpatient encounters from 71,518 unique patients across 50 columns \cite{clore2014uci}. Prediction time was set at hospital discharge. A total of 1,652 encounters ending in death or hospice discharge (\texttt{discharge\_disposition\_id} codes 11, 13, 14, 19, 20, and 21 per \texttt{IDS\_mapping.csv}) were excluded because readmission is clinically impossible. The binary target was coded as 1 for \texttt{<30} and 0 for \texttt{>30} or \texttt{NO}.
+
+The remaining 100,114 valid encounters were partitioned by \texttt{patient\_nbr} via \texttt{GroupShuffleSplit} (seed 42) into training, validation, and locked test sets with zero patient overlap across partitions (Table~\ref{tab:split}).
+
+\begin{table}[htbp]
+\centering
+\caption{Encounter, patient, and positive-class distribution across patient-disjoint splits.}
+\label{tab:split}
+\begin{tabular}{lrrrrr}
+\toprule
+Partition & Encounters & Patients & Class 0 & Class 1 (\texttt{<30}) & Prevalence \\
+\midrule
+Train & 70,071 & 49,307 & 62,104 & 7,967 & 11.37\% \\
+Validation & 15,065 & 10,566 & 13,406 & 1,659 & 11.01\% \\
+Test (Locked) & 14,978 & 10,566 & 13,247 & 1,731 & 11.56\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Stepwise feature selection, causal clinical feature engineering, and pruning}
+
+All engineered features were derived strictly from native dataset columns and \texttt{IDS\_mapping.csv} without external or synthetic data. Feature construction proceeded in four stages: (1) bias-corrected Cram\'er's $V$ correlation audit identifying \texttt{number\_inpatient} (0.1328), \texttt{discharge\_disposition\_id} (0.1147), \texttt{diag\_1} (0.1074), and \texttt{diag\_3} (0.0840) as the strongest single predictors; (2) forward selection and pruning on LightGBM reducing 43 raw features to 16 core predictors; (3) ablation of five domain-engineered clinical feature groups (discharge disposition, ICD-9 diagnosis/comorbidity, medication regimen, glycemic control, and utilization interactions), where combining the first three groups achieved the strongest validation gain; and (4) addition of 41 strictly prior causal patient-history features (ordered per \texttt{patient\_nbr} by \texttt{encounter\_id}) and 10 train-only GroupKFold OOF target/frequency encodings, followed by gain-importance pruning to a compact Top-35 feature set to prevent overfitting.
+
+\subsection{Algorithms, threshold tuning, and evaluation metrics}
+
+Modeling compared two primary gradient boosting families: LightGBM \cite{ke2017lightgbm} with native categorical handling and leaf-wise regularization (\texttt{Default31}, \texttt{Balanced23}, and subgroup-specific thresholds by prior inpatient count), NGBoost \cite{duan2020ngboost} trained directly on the compact Top-35 feature set (\texttt{Direct Depth 5}) without 32-component TruncatedSVD compression to preserve clinical interactions, and \texttt{Ensemble LGB + NGB Blend} averaging predicted probabilities from both models.
+
+Decision thresholds were locked on validation/OOF predictions prior to test evaluation in accordance with TRIPOD+AI reporting principles \cite{collins2024tripod}. Final test performance across all 14,978 locked encounters was evaluated from two complementary perspectives: (1) weighted-average classification metrics (Accuracy, W-Precision, W-Recall, and W-F1); and (2) minority-class (\texttt{<30}) metrics (Precision, Recall, F1), threshold-free discrimination (ROC-AUC and PR-AUC/AP), and probability calibration (Brier Score and Expected Calibration Error, ECE).
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Stepwise feature selection}
+
+The LightGBM forward-selection and pruning curve on the validation set (Figure~\ref{fig:forward}) shows steep gains across the first 16 core features before plateauing through all 43 raw features. Combining these core predictors with clinical domain features and strictly causal patient history---then pruning to the compact Top-35 set---preserved predictive signal while avoiding high-dimensional overfitting.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{fig2_forward_selection.png}
+\caption{LightGBM forward-selection and pruning curve from 1 to 43 raw features on the validation set.}
+\label{fig:forward}
+\end{figure}
+
+\subsection{Locked test-set evaluation on Top-35 features (14,978 encounters)}
+
+Table~\ref{tab:weighted} summarizes the primary weighted-average evaluation results on the locked test set. Every LightGBM, Direct Depth-5 NGBoost, and Ensemble Blend configuration consistently surpassed 74\% across all four weighted metrics (Accuracy, W-Precision, W-Recall, and W-F1).
+
+\begin{table}[htbp]
+\centering
+\caption{Primary weighted-average evaluation of LightGBM, NGBoost, and Ensemble on the locked test set ($n_{\text{test}} = 14,978$).}
+\label{tab:weighted}
+\begin{tabular}{lrrrr}
+\toprule
+Model and strategy & Accuracy & W-Precision & W-Recall & W-F1 \\
+\midrule
+LightGBM Global (Default31) & 77.60\% & 83.84\% & 77.60\% & 80.18\% \\
+LightGBM Balanced23 & 78.34\% & 83.80\% & 78.34\% & 80.64\% \\
+LightGBM Subgroup Thresholds & 74.75\% & 84.10\% & 74.75\% & 78.35\% \\
+NGBoost D5 Global Threshold & 74.72\% & 83.94\% & 74.72\% & 78.30\% \\
+Ensemble LGB + NGB Blend & 78.35\% & 83.83\% & 78.35\% & 80.65\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As shown in Table~\ref{tab:weighted}, \texttt{Ensemble LGB + NGB Blend} achieved the highest overall performance with 78.35\% Accuracy, 83.83\% W-Precision, 78.35\% W-Recall, and 80.65\% W-F1. Among standalone models, \texttt{LightGBM Balanced23} ranked first (78.34\% Accuracy, 83.80\% W-Precision, 78.34\% W-Recall, 80.64\% W-F1), while \texttt{LightGBM Subgroup Thresholds} achieved the highest W-Precision at 84.10\%.
+
+For full transparency under class imbalance (11.56\% \texttt{<30} prevalence; all-positive Dummy F1 = 20.72\%; random PR-AUC = 0.1156), Table~\ref{tab:minority} reports minority-class (\texttt{<30}) Precision, Recall, and F1 alongside ROC-AUC, PR-AUC (Average Precision), and probability calibration (Brier Score and ECE).
+
+\begin{table}[htbp]
+\centering
+\caption{Minority-class (\texttt{<30}), discrimination (ROC-AUC, PR-AUC), and calibration metrics on the locked test set ($n_{\text{test}} = 14,978$).}
+\label{tab:minority}
+\begin{tabular}{lrrrrrc}
+\toprule
+Model and strategy & Prec \texttt{<30} & Rec \texttt{<30} & F1 \texttt{<30} & ROC-AUC & PR-AUC & Brier / ECE \\
+\midrule
+LightGBM Global (Default31) & 23.89\% & 42.92\% & 30.70\% & 0.6928 & 0.2524 & 0.0959 / 0.0035 \\
+LightGBM Balanced23 & 24.33\% & 41.42\% & 30.65\% & 0.6925 & 0.2522 & -- \\
+LightGBM Subgroup Thresholds & 22.62\% & 48.93\% & 30.93\% & 0.6928 & 0.2524 & 0.0959 / 0.0035 \\
+NGBoost D5 Global Threshold & 22.33\% & 47.89\% & 30.46\% & 0.6914 & 0.2476 & 0.0964 / 0.0116 \\
+Ensemble LGB + NGB Blend & 24.41\% & 41.65\% & 30.78\% & 0.6929 & 0.2518 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In Table~\ref{tab:minority}, all models achieved ROC-AUC of 0.691--0.693 and PR-AUC of 0.248--0.252 (more than double the 0.1156 random baseline). \texttt{LightGBM Subgroup Thresholds} achieved the highest minority-class \texttt{<30} F1 at 30.93\% (+10.21 points above Dummy 20.72\%) with strong calibration (Brier 0.0959; ECE 0.0035).
+
+\subsection{Extended 78-feature causal modeling and cross-family Super-Ensemble}
+
+To probe the leakage-free performance ceiling on the identical patient-disjoint split, the Top-35 set was expanded to 78 strictly causal predictor-only features (never using the \texttt{readmitted} target column) by adding shifted \texttt{encounter\_id} inter-visit gap and acceleration proxies, specific ICD-9 clinical comorbidity flags (heart failure \texttt{428}, CKD \texttt{584--586}, COPD, vascular ulcer, acute diabetic complications, electrolyte disorder, anemia, sepsis, liver disease, psychiatric, and neoplasm), diabetes medication titration counts (\texttt{Up}/\texttt{Down}), and OOF target encodings for discharge-diagnosis interactions. Six diverse model families (LightGBM, 5-fold and 10-fold Two-Stage LightGBM, Direct Depth-5 NGBoost, Two-Stage XGBoost, and Depth-6 CatBoost) were then combined via OOF Blending and Logit Stacking (Table~\ref{tab:ext78}).
+
+\begin{table}[htbp]
+\centering
+\caption{Extended 78-feature causal and Super-Ensemble results on the locked test set ($n_{\text{test}} = 14,978$; high-risk cohort $\ge 2$: $n = 2,206$).}
+\label{tab:ext78}
+\begin{tabular}{lrrrrrc}
+\toprule
+Model (78 features) & Acc & W-F1 & F1 \texttt{<30} & ROC-AUC & PR-AUC & Ge2 F1 (AUC) \\
+\midrule
+\texttt{LGB\_Bal23\_78} & 78.98\% & 81.03\% & 30.87\% & 0.6977 & 0.2646 & 41.00\% (0.6437) \\
+\texttt{LGB\_ET31\_78} & 77.83\% & 80.36\% & 31.12\% & 0.6985 & 0.2610 & 41.35\% (0.6407) \\
+\texttt{LGB\_TwoStage\_78} & 77.35\% & 80.04\% & 30.74\% & 0.6975 & 0.2645 & 41.85\% (0.6479) \\
+\texttt{LGB10\_TwoStage\_78} & 78.82\% & 80.94\% & 30.76\% & 0.6971 & 0.2641 & 41.49\% (0.6503) \\
+\texttt{NGB5\_D5\_78} & 79.60\% & 81.35\% & 30.59\% & 0.6965 & 0.2571 & 40.14\% (0.6383) \\
+\texttt{XGB\_TwoStage\_78} & 75.94\% & 79.14\% & 30.88\% & 0.6967 & 0.2609 & 41.09\% (0.6470) \\
+\texttt{CatBoost\_D6\_78} & 78.62\% & 80.82\% & 30.94\% & 0.6988 & 0.2633 & 41.21\% (0.6439) \\
+\texttt{Super\_Blend\_6M\_78} & 79.63\% & 81.42\% & 31.29\% & 0.7000 & 0.2658 & 40.88\% (0.6470) \\
+\texttt{Super\_Stack\_6M\_78} & 79.38\% & 81.27\% & 31.09\% & 0.7001 & 0.2661 & 40.92\% (0.6471) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In Table~\ref{tab:ext78}, the 78-feature causal expansion and cross-family ensembling surpassed every prior benchmark: \texttt{Super\_Stack\_6M\_78} exceeded 0.70 ROC-AUC (0.7001) with 0.2661 PR-AUC (2.30$\times$ random) and 0.0951 Brier score (ECE 0.0033), while \texttt{Super\_Blend\_6M\_78} achieved the highest W-F1 at 81.42\% (79.63\% Accuracy, 83.74\% W-Precision) and minority \texttt{<30} F1 at 31.29\% (+10.57 points above Dummy 20.72\%). Within the high-risk \texttt{number\_inpatient >= 2} cohort (Dummy 37.01\%), \texttt{LGB\_TwoStage\_78} achieved 41.85\% test F1 (+4.84 points over Dummy) and \texttt{LGB10\_TwoStage\_78} exceeded 0.65 ROC-AUC (0.6503).
+
+\section{Discussion}
+\label{sec:discussion}
+
+These results confirm that feature representation quality---combining stepwise selection, domain-grounded clinical engineering, strictly causal patient-history features without patient leakage, and elimination of SVD32 compression---provides a strong foundation across boosting families. Blending probabilities across complementary learners delivered the strongest discrimination and calibration balance.
+
+Mathematically, W-Recall equals Accuracy in binary classification, while strong W-Precision (83.74\%--84.10\%) and W-F1 (78.30\%--81.42\%) reflect consistent classification performance across the full test distribution (88.44\% negative vs.\ 11.56\% positive) under validation-locked decision thresholds. Given the low base prevalence of \texttt{<30} readmissions, these models are best positioned as initial risk-screening tools to support post-discharge clinical prioritization rather than standalone diagnostic decision-makers.
+
+Key limitations include: (1) intrinsic signal limits of the UCI Diabetes dataset, which lacks longitudinal vital signs, clinical notes, and post-discharge socioeconomic factors; (2) evaluation on a single patient-disjoint split (seed 42) without external multi-hospital validation outside the United States; and (3) threshold tuning not yet tied to hospital-specific intervention cost ratios. Future work should incorporate multi-center external validation and capacity-aware threshold calibration.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Strictly causal clinical feature optimization (Top-35) paired with validation-locked threshold tuning under a leakage-free patient-disjoint split enables LightGBM, Direct Depth-5 NGBoost, and their Ensemble Blend to exceed 74\% across all four weighted metrics on 14,978 locked test encounters (\texttt{Ensemble LGB + NGB Blend}: 78.35\% Accuracy, 83.83\% W-Precision, 78.35\% W-Recall, 80.65\% W-F1; ROC-AUC 0.6929; \texttt{<30} F1 30.78\%). Extending the pipeline to 78 strictly causal features and a 6-family Super-Ensemble pushed the leakage-free ceiling past 0.70 ROC-AUC (0.7001), 0.2661 PR-AUC, 0.0951 Brier score, 81.42\% W-F1 (79.63\% Accuracy), 31.29\% \texttt{<30} F1, and 41.85\% F1 with 0.6503 ROC-AUC in the high-risk $\ge 2$ cohort.
+
+\section*{Data and code availability}
+
+The UCI Diabetes 130-US Hospitals dataset is publicly available from the UCI Machine Learning Repository \cite{clore2014uci}. All preprocessing, feature engineering, model training, and verification scripts are publicly available at \url{https://github.com/bambangh31/data-mining-classification-kelompok-1}.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+
+\end{document}
