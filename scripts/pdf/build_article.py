@@ -233,8 +233,8 @@ def render_markdown(source, destination):
 
 if __name__ == "__main__":
     check_article_tables()
-    out_pdf = ROOT / "output/pdf/week-15-artikel-imrad-kelompok-1.pdf"
-    doc_pdf = ROOT / "docs/artikel/week-15-artikel-imrad-kelompok-1.pdf"
+    out_pdf = ROOT / "output/pdf/final-artikel-imrad-kelompok-1.pdf"
+    doc_pdf = ROOT / "docs/artikel/final-artikel-imrad-kelompok-1.pdf"
     render_markdown(ROOT / "docs/artikel/artikel-imrad.md", out_pdf)
     shutil.copy2(out_pdf, doc_pdf)
     print(f"Copied to: {doc_pdf}")

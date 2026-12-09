@@ -34,10 +34,10 @@ from reportlab.platypus import (
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "docs/artikel/artikel-imrad-en.md"
 
-OUT_PDF = ROOT / "output/pdf/week-15-imrad-article-group-1-en.pdf"
-DEST_PDF = ROOT / "docs/artikel/week-15-imrad-article-group-1-en.pdf"
-OUT_DOCX = ROOT / "output/artikel/week-15-imrad-article-group-1-en.docx"
-DEST_DOCX = ROOT / "docs/artikel/week-15-imrad-article-group-1-en.docx"
+OUT_PDF = ROOT / "output/pdf/final-imrad-article-group-1-en.pdf"
+DEST_PDF = ROOT / "docs/artikel/final-imrad-article-group-1-en.pdf"
+OUT_DOCX = ROOT / "output/artikel/final-imrad-article-group-1-en.docx"
+DEST_DOCX = ROOT / "docs/artikel/final-imrad-article-group-1-en.docx"
 
 WIDTH = 164 * mm
 NAVY_HEX = "0F2942"

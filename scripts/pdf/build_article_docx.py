@@ -14,8 +14,8 @@ from docx.shared import Inches, Mm, Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "docs/artikel/artikel-imrad.md"
-OUT = ROOT / "output/artikel/week-15-artikel-imrad-kelompok-1.docx"
-DEST = ROOT / "docs/artikel/week-15-artikel-imrad-kelompok-1.docx"
+OUT = ROOT / "output/artikel/final-artikel-imrad-kelompok-1.docx"
+DEST = ROOT / "docs/artikel/final-artikel-imrad-kelompok-1.docx"
 OUT.parent.mkdir(parents=True, exist_ok=True)
 DEST.parent.mkdir(parents=True, exist_ok=True)
 
