@@ -81,6 +81,8 @@ def build_pdf():
         n = len(rows[0])
         if n == 2:
             widths = [36, 128]
+        elif n == 8:
+            widths = [36, 16, 18, 18, 19, 19, 20, 18]
         elif n == 7:
             widths = [44, 20, 20, 20, 20, 20, 20]
         elif n == 6:

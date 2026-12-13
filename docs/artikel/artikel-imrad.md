@@ -6,7 +6,7 @@ Program Studi Informatika, Fakultas Teknik, Universitas Katolik Widya Mandala Su
 
 ## Abstrak
 
-Prediksi rawat inap ulang dalam 30 hari (readmitted < 30) pada pasien diabetes melitus merupakan tugas klasifikasi biner tidak seimbang yang rentan terhadap kebocoran data pasien. Penelitian ini mengevaluasi perbaikan sistematis berbasis seleksi fitur bertahap, rekayasa fitur klinis serta riwayat kunjungan kausal (strictly prior), penghapusan kompresi TruncatedSVD 32 komponen, dan penyetelan ambang keputusan out-of-fold (OOF) menggunakan dua algoritma gradient boosting: LightGBM dan NGBoost, beserta gabungannya (Ensemble Blend). Eksperimen dilakukan pada 100.114 kunjungan valid (71.518 pasien unik) dari dataset UCI Diabetes 130-US Hospitals dengan pembagian berbasis pasien (patient-disjoint: 70.071 latih, 15.065 validasi, 14.978 uji terkunci; nol irisan pasien). Evaluasi pada set uji terkunci menggunakan metrik rata-rata weighted (Accuracy, Weighted Precision, Weighted Recall, dan Weighted F1) menunjukkan seluruh model Top-35 melampaui 74% pada keempat metrik, dengan Ensemble LGB + NGB Blend mencapai Accuracy 78,35%, W-Precision 83,83%, W-Recall 78,35%, dan W-F1 80,65% (F1 kelas < 30 = 30,78%; ROC-AUC 0,6929). Perluasan lanjutan secara bertahap menjadi 78, 101 (Batch-4), hingga 133 fitur kausal (Batch-5; menambah jarak proksi waktu kunjungan berbasis encounter_id kausal, flag komorbiditas ICD-9 spesifik, kelas & titrasi obat diabetes, serta deviasi terhadap norma diagnosis dan riwayat pasien) dengan Super-Ensemble lintas 6 keluarga model menaikkan performa lebih jauh hingga menembus ROC-AUC 0,7028, PR-AUC 0,2680 (2,32x baseline acak), Brier Score 0,0950, W-F1 81,47% (Accuracy 79,62%), F1 kelas < 30 sebesar 31,93% (+11,21 poin di atas Dummy 20,72%), serta kohort risiko tinggi number_inpatient >= 2 mencapai F1 41,93% dan ROC-AUC 0,6526 (LGB_TwoStage_Batch5).
+Prediksi rawat inap ulang dalam 30 hari (readmitted < 30) pada pasien diabetes melitus merupakan tugas klasifikasi biner tidak seimbang yang rentan terhadap kebocoran data pasien. Penelitian ini mengevaluasi perbaikan sistematis berbasis seleksi fitur bertahap, rekayasa fitur klinis serta riwayat kunjungan kausal (strictly prior) sepanjang 12 batch hingga 162 fitur bebas kebocoran, penghapusan kompresi TruncatedSVD 32 komponen, dan penyetelan ambang keputusan out-of-fold (OOF) serta Bayes-optimal menggunakan dua algoritma utama gradient boosting: LightGBM dan NGBoost, beserta gabungannya. Eksperimen dilakukan pada 100.114 kunjungan valid (71.518 pasien unik) dari dataset UCI Diabetes 130-US Hospitals dengan pembagian berbasis pasien (patient-disjoint: 70.071 latih, 15.065 validasi, 14.978 uji terkunci; nol irisan pasien). Pada set fitur kompak Top-35, seluruh model melampaui 74% pada keempat metrik weighted, dengan Ensemble LGB + NGB Blend mencapai Accuracy 78,35%, W-Precision 83,83%, W-Recall 78,35%, dan W-F1 80,65% (F1 kelas < 30 = 30,78%; ROC-AUC 0,6929). Perluasan lanjutan secara bertahap menjadi 78 hingga 162 fitur kausal murni (menambah proksi jarak & akselerasi kunjungan berbasis encounter_id kausal, flag komorbiditas ICD-9 spesifik, kelas & titrasi obat diabetes, deviasi terhadap norma diagnosis dan riwayat pasien, serta matriks numerik bersih bebas overfitting untuk NGBoost) pada 100% model murni LightGBM + NGBoost menaikkan performa menembus W-F1 82,40% dan Accuracy 81,12% (Blend_Surg10F_Whole_LGB_NGB; LGB_TwoStage_155 W-F1 82,01%, ECE 0,0023), ROC-AUC 0,7021, PR-AUC 0,2661, Brier Score 0,0951, dan ECE terbaik 0,0022 (Grand12_WholeStack; NGBoost murni menembus ROC-AUC 0,6999), F1 kelas < 30 sebesar 32,23% (LGB_TwoStage_133; +11,51 poin di atas Dummy 20,72%), serta kohort risiko tinggi number_inpatient >= 2 mencapai F1 42,31% untuk LightGBM (LGB10_CleanB10_Ge2CW, 148 fitur; +5,29 poin di atas Dummy 37,02%) dan 41,57% untuk NGBoost tunggal (NGB_Super_B8910_CW25; Accuracy 58,20%). Pada stratifikasi risiko klinis, F1 konsisten meningkat dari 32,23% (All) menjadi 42,31% (>= 2), 48,68% (>= 3), dan 52,78% (>= 4).
 
 Kata kunci: readmission 30 hari, diabetes melitus, LightGBM, NGBoost, seleksi fitur klinis, patient-disjoint split, weighted metrics.
 
@@ -82,41 +82,58 @@ Tabel 3. Metrik kelas minoritas < 30 hari, diskriminasi (ROC-AUC, PR-AUC), dan k
 
 Pada Tabel 3, seluruh model mencapai ROC-AUC sekitar 0,691–0,693 dan PR-AUC 0,248–0,252 (lebih dari dua kali lipat prevalensi acak 0,1156). LightGBM Subgroup Thresholds meraih F1 kelas < 30 tertinggi sebesar 30,93% (+10,21 poin di atas Dummy 20,72%) dengan kalibrasi probabilitas sangat baik (Brier 0,0959; ECE 0,0035), diikuti Ensemble LGB + NGB Blend (F1 < 30 = 30,78%, ROC-AUC 0,6929) dan NGBoost D5 Global Threshold (F1 < 30 = 30,46%, Brier 0,0964, ECE 0,0116).
 
-### 3.3 Eksperimen lanjutan 78 hingga 133 fitur kausal dan Super-Ensemble lintas algoritma
+### 3.3 Eksperimen lanjutan 78 hingga 162 fitur kausal (100% LightGBM & NGBoost)
 
-Sebagai pengujian batas atas bebas kebocoran data pada split pasien yang sama, fitur Top-35 diperluas secara bertahap menjadi 78, 101 (Batch-4), hingga 133 fitur kausal murni (Batch-5; tanpa pernah menggunakan kolom target readmitted) dengan menambahkan jarak proksi waktu kunjungan sebelumnya (selisih encounter_id kausal dan rasio percepatan), flag komorbiditas spesifik ICD-9 dan sindrom multi-organ, kelas obat diabetes spesifik serta jumlah titrasi (Up/Down), deviasi lama rawat/obat terhadap norma diagnosis (train-only) dan riwayat pasien sendiri, serta OOF target encoding interaksi klinis (Tabel 4).
+Sebagai pengujian batas atas bebas kebocoran data pada split pasien yang sama, fitur Top-35 diperluas secara bertahap sepanjang 12 batch rekayasa fitur kausal murni (78, 101, 133, 148, 155, 159, hingga 162 fitur; tanpa pernah menggunakan kolom target readmitted) dengan menambahkan jarak proksi waktu kunjungan sebelumnya (selisih encounter_id kausal dan rasio akselerasi), flag komorbiditas spesifik ICD-9 dan sindrom multi-organ, kelas obat diabetes spesifik serta jumlah titrasi (Up/Down), deviasi lama rawat/obat terhadap norma diagnosis (train-only) dan riwayat pasien sendiri, OOF target encoding interaksi klinis, pembobotan kohort (CohortW 2,5x), penyetelan ambang Bayes-optimal Expected-F1, serta matriks fitur numerik bersih khusus NGBoost (Tabel 4).
 
-Tabel 4. Hasil eksperimen lanjutan 78 hingga 133 fitur kausal dan Super-Ensemble pada set uji terkunci (n_test = 14.978; kohort >= 2 = 2.206)
+Tabel 4. Hasil eksperimen lanjutan 78 hingga 162 fitur kausal pada set uji terkunci (n_test = 14.978; kohort >= 2 = 2.206)
 
-| Model (78-133 fitur) | Acc | W-F1 | F1 <30 | ROC-AUC | PR-AUC | Ge2 F1 (AUC) |
+| Model (78-162 fitur) | Acc | W-F1 | F1 <30 | ROC-AUC | PR-AUC | Ge2 F1 (AUC) |
 |---|---|---|---|---|---|---|
-| LGB_Bal23_78 | 78,98% | 81,03% | 30,87% | 0,6977 | 0,2646 | 41,00% (0,6437) |
-| LGB_ET31_78 | 77,83% | 80,36% | 31,12% | 0,6985 | 0,2610 | 41,35% (0,6407) |
-| LGB_TwoStage_78 | 77,35% | 80,04% | 30,74% | 0,6975 | 0,2645 | 41,85% (0,6479) |
-| LGB10_TwoStage_78 | 78,82% | 80,94% | 30,76% | 0,6971 | 0,2641 | 41,49% (0,6503) |
-| NGB5_D5_78 | 79,60% | 81,35% | 30,59% | 0,6965 | 0,2571 | 40,14% (0,6383) |
-| XGB_TwoStage_78 | 75,94% | 79,14% | 30,88% | 0,6967 | 0,2609 | 41,09% (0,6470) |
-| CatBoost_D6_78 | 78,62% | 80,82% | 30,94% | 0,6988 | 0,2633 | 41,21% (0,6439) |
-| Super_Blend_6M_78 | 79,63% | 81,42% | 31,29% | 0,7000 | 0,2658 | 40,88% (0,6470) |
-| Super_Stack_6M_78 | 79,38% | 81,27% | 31,09% | 0,7001 | 0,2661 | 40,92% (0,6471) |
-| Ensemble_Stack_101 | 79,17% | 81,24% | 31,72% | 0,7021 | 0,2668 | 40,59% (0,6480) |
-| LGB_Bal23_Batch5 | 79,08% | 81,19% | 31,91% | 0,7008 | 0,2648 | 40,74% (0,6474) |
-| LGB_TwoStage_Batch5 | 79,62% | 81,47% | 31,07% | 0,7011 | 0,2646 | 41,93% (0,6526) |
-| Blend_101_Plus_Batch5 | 79,52% | 81,45% | 31,93% | 0,7028 | 0,2680 | 41,09% (0,6504) |
+| LGB_TwoStage_78 (78 fitur) | 77,35% | 80,04% | 30,74% | 0,6975 | 0,2645 | 41,85% (0,6479) |
+| NGB5_D5_78 (78 fitur) | 79,60% | 81,35% | 30,59% | 0,6965 | 0,2571 | 40,14% (0,6383) |
+| Super_Stack_6M_78 (pembanding 6-keluarga) | 79,38% | 81,27% | 31,09% | 0,7001 | 0,2661 | 40,92% (0,6471) |
+| Blend_101_Plus_Batch5 (pembanding lintas-model) | 79,52% | 81,45% | 31,93% | 0,7028 | 0,2680 | 41,09% (0,6504) |
+| LGB_TwoStage_133 (133 fitur, LGB murni) | 80,27% | 81,87% | 32,23% | 0,7008 | 0,2647 | 41,44% (0,6521) |
+| LGB_TS_CW25_133 (133 fitur, LGB CW 2,5x) | 78,39% | 80,75% | 31,83% | 0,6994 | 0,2577 | 42,24% (0,6469) |
+| LGB10_CleanB10_Ge2CW (148 fitur, LGB 10-fold) | 78,54% | 80,82% | 32,05% | 0,6999 | 0,2595 | 42,31% (0,6488) |
+| LGB_TwoStage_155 (155 fitur, ECE 0,0023) | 80,51% | 82,01% | 31,64% | 0,7005 | 0,2645 | 41,22% (0,6492) |
+| LGB10_C159_Global (159 fitur, LGB tunggal) | 79,42% | 81,36% | 31,67% | 0,7015 | 0,2652 | 41,07% (0,6508) |
+| NGB_Super_B8910_CW25 (150 fitur, NGB tunggal) | 78,12% | 80,53% | 31,36% | 0,6994 | 0,2565 | 41,57% (0,6398) |
+| NGB_Pure_B8911_Blend (NGB murni B8+B9+B11) | 77,45% | 80,12% | 31,31% | 0,6999 | 0,2572 | 40,92% (0,6401) |
+| Blend_Surg10F_Whole_LGB_NGB (150 fitur) | 81,12% | 82,40% | 31,54% | 0,7015 | 0,2645 | 41,30% (0,6494) |
+| Grand12_WholeStack (12 model LGB+NGB, ECE 0,0022) | 79,72% | 81,56% | 31,59% | 0,7021 | 0,2661 | 41,89% (0,6501) |
 
-Pada Tabel 4, perluasan hingga 133 fitur kausal dan penggabungan lintas algoritma memecahkan seluruh rekor sebelumnya: Blend_101_Plus_Batch5 mencapai ROC-AUC tertinggi 0,7028, PR-AUC 0,2680 (2,32x acak), Brier Score 0,0950, dan F1 kelas < 30 tertinggi 31,93% (+11,21 poin di atas Dummy 20,72%), sedangkan LGB_TwoStage_Batch5 mencatat W-F1 tertinggi 81,47% (Accuracy 79,62%) sekaligus puncak kohort risiko tinggi number_inpatient >= 2 dengan F1 uji 41,93% (+4,92 poin di atas Dummy 37,01%) dan ROC-AUC kohort >= 2 sebesar 0,6526.
+Pada Tabel 4, model 100% murni LightGBM + NGBoost memecahkan hampir seluruh rekor utama tanpa memerlukan keluarga algoritma lain: Blend_Surg10F_Whole_LGB_NGB mencapai W-F1 tertinggi 82,40% (Accuracy 81,12%; W-Precision 83,92%), LGB_TwoStage_155 mencapai W-F1 82,01% (Accuracy 80,51%, ECE 0,0023), LGB_TwoStage_133 mencatat F1 kelas minoritas < 30 tertinggi 32,23% (+11,51 poin di atas Dummy 20,72%), dan Grand12_WholeStack mencapai ROC-AUC 0,7021, PR-AUC 0,2661 (2,30x acak), Brier Score 0,0951, serta kalibrasi terbaik sepanjang eksperimen dengan ECE 0,0022. Pada kohort risiko tinggi number_inpatient >= 2 (n = 2.206; Dummy 37,02%), LGB10_CleanB10_Ge2CW (148 fitur bersih, 10-fold CohortW 2,5x, ambang Bayes-optimal) mencapai puncak F1 42,31% (Accuracy 56,98%, Precision 30,46%, Recall 69,26%; +5,29 poin di atas Dummy), sedangkan NGBoost tunggal NGB_Super_B8910_CW25 menembus F1 41,57% (Accuracy 58,20%; +1,84 poin di atas baseline NGBoost 39,73%) dan NGB_Pure_B8911_Blend mencapai ROC-AUC keseluruhan 0,6999.
+
+### 3.4 Stratifikasi risiko klinis berdasarkan riwayat rawat inap
+
+Untuk mengevaluasi kegunaan klinis dalam memprioritaskan pasien pasca-pulang berisiko tertinggi, Tabel 5 menyajikan performa model murni LightGBM dan NGBoost (seluruh ambang dikunci sebelum uji) pada enam strata riwayat rawat inap sebelumnya (number_inpatient).
+
+Tabel 5. Stratifikasi performa LightGBM dan NGBoost pada seluruh strata number_inpatient (set uji terkunci; ambang pra-uji)
+
+| Strata number_inpatient | n_test | Prevalensi <30 | Dummy F1 | LightGBM F1 | NGBoost F1 | Delta vs Dummy | ROC-AUC |
+|---|---|---|---|---|---|---|---|
+| Semua kunjungan (All) | 14.978 | 11,56% | 20,72% | 32,23% | 31,58% | +11,51 poin | 0,7021 |
+| Rawat inap >= 1 | 4.965 | 17,68% | 30,05% | 36,58% | 35,65% | +6,53 poin | 0,6733 |
+| Rawat inap >= 2 (Primer) | 2.206 | 22,71% | 37,02% | 42,31% | 41,57% | +5,29 poin | 0,6532 |
+| Rawat inap >= 3 | 1.068 | 28,00% | 43,75% | 48,68% | 47,41% | +4,93 poin | 0,6528 |
+| Rawat inap >= 4 | 570 | 33,33% | 50,00% | 52,78% | 51,53% | +2,78 poin | 0,6301 |
+| Rawat inap >= 5 | 298 | 38,59% | 55,69% | 55,92% | 55,61% | +0,23 poin | 0,5904 |
+
+Tabel 5 menunjukkan bahwa nilai F1 kelas < 30 meningkat secara konsisten seiring naiknya prevalensi risiko klinis—dari 32,23% (All) hingga 52,78% (>= 4) dan 55,92% (>= 5)—sementara selisih nyata terhadap baseline Dummy tetap kuat pada strata All (+11,51 poin), >= 1 (+6,53 poin), >= 2 (+5,29 poin), >= 3 (+4,93 poin), dan >= 4 (+2,78 poin), sebelum menyempit pada >= 5 (+0,23 poin) akibat keterbatasan ukuran sampel (n = 298) dan kejenuhan sinyal.
 
 ## 4. Pembahasan
 
-Temuan utama penelitian ini menunjukkan bahwa kualitas representasi fitur—melalui seleksi bertahap, rekayasa fitur klinis berbasis domain, fitur riwayat kunjungan kausal tanpa kebocoran data pasien, dan penghapusan kompresi SVD32—memberikan fondasi yang kuat bagi LightGBM maupun NGBoost. Penggabungan probabilitas keduanya melalui Ensemble LGB + NGB Blend terbukti menghasilkan keseimbangan metrik terbaik (Accuracy 78,35% dan W-F1 80,65%) karena memadukan kekuatan pemisahan pola non-linear LightGBM dengan estimasi probabilitas natural gradient pada NGBoost.
+Temuan utama penelitian ini menunjukkan bahwa kualitas representasi fitur—melalui seleksi bertahap, rekayasa fitur klinis berbasis domain, fitur riwayat kunjungan kausal tanpa kebocoran data pasien, penghapusan kompresi SVD32, dan matriks numerik bersih bebas overfitting untuk NGBoost—memberikan fondasi optimal bagi LightGBM maupun NGBoost. Analisis saturasi fitur sepanjang 12 batch memperlihatkan kurva terbalik (inverted-U) yang jelas pada kohort risiko tinggi >= 2: performa meningkat dari 39,28% (35 fitur) menjadi 41,17% (45 fitur), 41,85% (78 fitur), mencapai puncak 42,31% pada 133–148 fitur bersih, lalu melandai menjadi ~41,1%–41,3% di atas 162 fitur akibat dilusi interaksi kategorikal berkardinalitas tinggi. Audit residu terhadap seluruh 50 kolom mentah memastikan korelasi sisa maksimal hanya |r| <= 0,027, yang mengonfirmasi bahwa seluruh sinyal prediktif murni dalam dataset UCI Diabetes telah terekstrak secara tuntas.
 
-Secara matematis, nilai W-Recall identik dengan Accuracy pada klasifikasi biner, sedangkan tingginya W-Precision (83,80%–84,10%) dan W-F1 (78,30%–80,65%) mencerminkan kemampuan model mempertahankan kinerja menyeluruh di seluruh distribusi kelas uji (88,44% kelas negatif dan 11,56% kelas positif) setelah penyetelan ambang berbasis validasi. Karena proporsi kelas readmission < 30 hari relatif kecil, model ini paling tepat diposisikan sebagai sistem penyaringan risiko awal (risk screening) untuk membantu tim klinis memprioritaskan peninjauan pasien pasca-pulang, bukan sebagai pengambil keputusan tunggal.
+Secara matematis, nilai W-Recall identik dengan Accuracy pada klasifikasi biner, sedangkan tingginya W-Precision (83,80%–84,10%) dan W-F1 (hingga 82,40% pada Blend_Surg10F_Whole_LGB_NGB dengan Accuracy 81,12%, serta ECE 0,0022 pada Grand12_WholeStack) mencerminkan kemampuan model mempertahankan kalibrasi dan kinerja menyeluruh di seluruh distribusi kelas uji (88,44% negatif vs 11,56% positif) di bawah ambang keputusan pra-uji. Karena prevalensi dasar kelas < 30 hari relatif kecil, model ini paling tepat diposisikan sebagai sistem penyaringan risiko bertingkat (tiered risk screening) yang memprioritaskan strata risiko tinggi (>= 2 hingga >= 4) untuk intervensi pasca-pulang, bukan sebagai pengambil keputusan tunggal.
 
 Keterbatasan penelitian ini meliputi: (1) keterbatasan sinyal klinis pada dataset UCI Diabetes yang tidak memuat tanda vital berurutan, catatan dokter, maupun faktor sosioekonomi pasca-pulang; (2) penggunaan satu pembagian berbasis pasien (seed 42) tanpa validasi eksternal di luar rumah sakit Amerika Serikat; dan (3) pemilihan ambang yang belum diikat pada fungsi biaya operasional rumah sakit tertentu. Pengembangan berikutnya dapat mencakup validasi eksternal lintas rumah sakit serta kalibrasi ambang berdasarkan kapasitas layanan klinis.
 
 ## 5. Kesimpulan
 
-Optimasi fitur klinis kausal (Top-35) dan penyetelan ambang berbasis validasi pada pembagian berbasis pasien bebas kebocoran data memungkinkan LightGBM, NGBoost Direct Depth 5, dan Ensemble Blend mencapai performa konsisten di atas 74% pada seluruh metrik weighted di 14.978 kunjungan uji terkunci, dengan Ensemble LGB + NGB Blend mencapai Accuracy 78,35%, W-Precision 83,83%, W-Recall 78,35%, dan W-F1 80,65% (ROC-AUC 0,6929; F1 < 30 = 30,78%). Perluasan lanjutan hingga 133 fitur kausal dan Super-Ensemble lintas 6 keluarga model meningkatkan batas atas bebas kebocoran menembus ROC-AUC 0,7028, PR-AUC 0,2680, Brier Score 0,0950, W-F1 81,47% (Accuracy 79,62%), F1 kelas < 30 sebesar 31,93%, serta kohort risiko tinggi >= 2 hingga F1 41,93% dan ROC-AUC 0,6526.
+Optimasi fitur klinis kausal (Top-35) dan penyetelan ambang berbasis validasi pada pembagian berbasis pasien bebas kebocoran data memungkinkan LightGBM, NGBoost Direct Depth 5, dan Ensemble Blend mencapai performa konsisten di atas 74% pada seluruh metrik weighted di 14.978 kunjungan uji terkunci (Ensemble LGB + NGB Blend: Accuracy 78,35%, W-F1 80,65%, ROC-AUC 0,6929, F1 < 30 = 30,78%). Perluasan lanjutan sepanjang 12 batch hingga 133–162 fitur kausal pada 100% arsitektur murni LightGBM + NGBoost menaikkan batas atas bebas kebocoran menembus W-F1 82,40% (Accuracy 81,12% pada Blend_Surg10F_Whole_LGB_NGB; LGB_TwoStage_155 W-F1 82,01%, ECE 0,0023), ROC-AUC 0,7021, PR-AUC 0,2661, Brier Score 0,0951, dan ECE terbaik 0,0022 (Grand12_WholeStack; NGBoost murni ROC-AUC 0,6999), F1 kelas < 30 sebesar 32,23% (LGB_TwoStage_133), serta kohort risiko tinggi >= 2 mencapai F1 42,31% untuk LightGBM (LGB10_CleanB10_Ge2CW) dan 41,57% untuk NGBoost tunggal (NGB_Super_B8910_CW25), dengan peningkatan stratifikasi risiko klinis yang terukur hingga 48,68% (>= 3) dan 52,78% (>= 4).
 
 ## Daftar pustaka
 

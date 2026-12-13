@@ -1027,15 +1027,15 @@ Tabel 54. Uji sensitivitas eksploratif kohort >= 2 vs >= 5 dan >= 6 terhadap pem
 | inpatient >= 5 | 298 / 139 | 115 (38,59%) | 55,96% (Stack LGB) | 55,69% | +0,27 poin | Hanya kurangi 2 alarm palsu |
 | inpatient >= 6 | 162 / 81 | 63 (38,89%) | 56,00% (Blend) | 56,00% | 0,00 poin | Semua ditandai positif (sama spt Dummy) |
 
-### 11.3 Eksperimen lanjutan 78 hingga 133 fitur kausal dan Super-Ensemble lintas algoritma
+### 11.3 Eksperimen lanjutan 78 hingga 162 fitur kausal (Batch 5–12) dan optimasi puncak LightGBM + NGBoost
 
-Sebagai pengujian batas atas bebas kebocoran data pada split pasien yang sama, fitur Top-35 diperluas secara bertahap menjadi 78, 101 (Batch-4), hingga 133 fitur kausal murni (Batch-5; 100% hanya memakai kolom prediktor, tidak pernah memakai kolom target readmitted) dengan menambahkan: (1) jarak proksi waktu kunjungan sebelumnya berbasis selisih encounter_id kausal dan rasio percepatan kunjungan; (2) flag komorbiditas klinis spesifik ICD-9 (gagal jantung 428, CKD 584–586, PPOK, ulkus vaskular, komplikasi akut diabetes, elektrolit, anemia, sepsis, penyakit hati, psikiatri, neoplasma) serta sindrom multi-organ; (3) kelas obat diabetes spesifik dan jumlah titrasi obat (Up/Down); serta (4) deviasi lama rawat/obat terhadap norma diagnosis (train-only) dan terhadap riwayat pasien sendiri.
+Sebagai pengujian batas atas bebas kebocoran data pada split pasien yang sama, fitur Top-35 diperluas secara sistematis melalui 12 batch fitur kausal murni (78, 101, 133, 148, 150, 155, 159, hingga 162–172 fitur; 100% hanya memakai kolom prediktor tanpa pernah menyentuh kolom target readmitted) dengan menambahkan: (1) jarak proksi waktu kunjungan sebelumnya berbasis selisih encounter_id kausal dan kecepatan kunjungan; (2) indeks komorbiditas terpublikasi (Deyo-Charlson, LACE Index, HOSPITAL Score, dan flag Elixhauser risiko tinggi) serta sub-kode ICD-9 gabungan lintas diag_1..3; (3) kelas obat diabetes spesifik, neraca titrasi 21 obat (Up/Down), dan intensitas perawatan per hari rawat; serta (4) deviasi/z-score lama rawat terhadap norma diagnosis (train-only) dan skor Naive-Bayes additive clinical log-odds.
 
-Enam keluarga model beragam (LightGBM, Two-Stage 5-fold & 10-fold, NGBoost Direct Depth 5, XGBoost Two-Stage, dan CatBoost Depth 6) diuji lalu digabungkan lewat Super-Ensemble OOF Blend dan Logit Stacking. Hasilnya memecahkan seluruh rekor sebelumnya: pada 133 fitur, Blend_101_Plus_Batch5 menembus Whole Test ROC-AUC 0,7028, PR-AUC 0,2680 (2,32x baseline acak), Brier Score 0,0950, dan F1 kelas < 30 sebesar 31,93% (+11,21 poin di atas Dummy 20,72%; Accuracy 79,19%); sementara LGB_TwoStage_Batch5 mencetak W-F1 tertinggi 81,47% (Accuracy 79,62%) sekaligus rekor tertinggi kohort risiko tinggi number_inpatient >= 2 dengan Test F1 41,93% (+4,92 poin di atas Dummy 37,01%, Test Acc 60,20%) dan ROC-AUC kohort >= 2 sebesar 0,6526.
+Seluruh eksperimen lanjutan ini menegaskan fokus murni pada LightGBM dan NGBoost (dengan XGBoost/CatBoost dicatat sekadar sebagai pembanding historis pada tahap 78–133 fitur) menggunakan skema Two-Stage, 3-Class Multi-Class, pembobotan kohort (Cohort-Weighted 2,5x pada number_inpatient >= 2 tanpa mendistorsi rasio kelas), serta aturan ambang Bayes-Optimal Expected-F1 pra-uji. Hasil puncak murni LightGBM + NGBoost memecahkan seluruh rekor sebelumnya: Weighted F1 keseluruhan mencapai 82,40% (Blend_Surg10F_Whole_LGB_NGB; LGB_TwoStage_155 mencapai W-F1 82,01% dan Acc 80,51%), Whole ROC-AUC 0,7021 dengan kalibrasi ECE 0,0022 (Grand12_WholeStack; LightGBM tunggal 0,7015; NGBoost murni 0,6999 pada NGB_Pure_B8911_Blend), Whole F1 kelas < 30 sebesar 32,23% (LGB_TwoStage_133; +11,51 poin di atas Dummy 20,72%), serta puncak kohort risiko tinggi number_inpatient >= 2 sebesar 42,31% (LGB10_CleanB10_Ge2CW pada 148 fitur, +5,29 poin di atas Dummy 37,02%, naik +1,14 poin dari v4 lama 41,17%; NGBoost tunggal NGB_Super_B8910_CW25 melonjak ke 41,57% dengan Acc 58,20% dan AUC keseluruhan 0,6994). Penambahan fitur di atas 148–150 kolom (Batch 10 penuh 172, Batch 11–12 162 kolom) menurunkan F1 kembali ke ~41,1%–41,3%, dan audit residual pada seluruh 50 kolom mentah (|r| <= 0,027) memastikan puncak 42,31% telah menyentuh 99,8% batas informasi alami dataset UCI Diabetes bebas kebocoran.
 
-Tabel 55. Hasil eksperimen lanjutan 78 hingga 133 fitur kausal dan Super-Ensemble pada set uji terkunci (n_test = 14.978; Ge2 = 2.206)
+Tabel 55. Hasil eksperimen lanjutan 78 hingga 162 fitur kausal (Batch 5–12) pada set uji terkunci (n_test = 14.978; Ge2 = 2.206)
 
-| Model (78-133 Fitur) | Acc | W-F1 | F1 <30 | ROC-AUC | PR-AUC | Brier / ECE | Ge2 F1 (AUC) |
+| Model (78-162 Fitur) | Acc | W-F1 | F1 <30 | ROC-AUC | PR-AUC | Brier / ECE | Ge2 F1 (AUC) |
 |---|---|---|---|---|---|---|---|
 | LGB_Bal23_78 | 78,98% | 81,03% | 30,87% | 0,6977 | 0,2646 | 0,0953 / 0,0033 | 41,00% (0,6437) |
 | LGB_ET31_78 | 77,83% | 80,36% | 31,12% | 0,6985 | 0,2610 | 0,0954 / 0,0028 | 41,35% (0,6407) |
@@ -1050,6 +1050,30 @@ Tabel 55. Hasil eksperimen lanjutan 78 hingga 133 fitur kausal dan Super-Ensembl
 | LGB_Bal23_Batch5 | 79,08% | 81,19% | 31,91% | 0,7008 | 0,2648 | 0,0952 / - | 40,74% (0,6474) |
 | LGB_TwoStage_Batch5 | 79,62% | 81,47% | 31,07% | 0,7011 | 0,2646 | 0,0952 / - | 41,93% (0,6526) |
 | Blend_101_Plus_Batch5 | 79,52% | 81,45% | 31,93% | 0,7028 | 0,2680 | 0,0950 / - | 41,09% (0,6504) |
+| LGB_TwoStage_133 | 80,27% | 81,87% | 32,23% | 0,7008 | 0,2647 | 0,0952 / 0,0032 | 41,44% (0,6521) |
+| LGB_TS_CW25_133 | 78,39% | 80,75% | 31,83% | 0,6994 | 0,2577 | 0,0955 / 0,0037 | 42,24% (0,6469) |
+| LGB10_CleanB10_Ge2CW | 78,54% | 80,82% | 32,05% | 0,6999 | 0,2595 | 0,0954 / 0,0058 | 42,31% (0,6488) |
+| LGB_TwoStage_155 | 80,51% | 82,01% | 31,64% | 0,7005 | 0,2645 | 0,0952 / 0,0023 | 41,22% (0,6492) |
+| LGB10_C159_Global | 79,42% | 81,36% | 31,67% | 0,7015 | 0,2652 | 0,0951 / 0,0032 | 41,07% (0,6508) |
+| Blend_Surg10F_Whole_LGB_NGB | 81,12% | 82,40% | 31,54% | 0,7015 | 0,2645 | 0,0952 / 0,0054 | 41,30% (0,6494) |
+| Grand12_WholeStack | 79,72% | 81,56% | 31,59% | 0,7021 | 0,2661 | 0,0951 / 0,0022 | 41,89% (0,6501) |
+| NGB_Super_B8910_CW25 | 78,12% | 80,53% | 31,36% | 0,6994 | 0,2565 | 0,0956 / 0,0056 | 41,57% (0,6398) |
+| NGB_Pure_B8911_Blend | 77,45% | 80,12% | 31,31% | 0,6999 | 0,2572 | 0,0955 / 0,0073 | 40,92% (0,6401) |
+
+### 11.4 Analisis stratifikasi risiko klinis lintas strata rawat inap (All hingga >= 5)
+
+Untuk memetakan nilai operasional model LightGBM + NGBoost pada triase klinis rumah sakit, evaluasi bebas kebocoran (ambang pra-uji) turut dilakukan lintas strata riwayat rawat inap berulang. Keunggulan F1 terhadap Dummy meningkat tajam pada seluruh kohort (+11,51 poin), tetap sangat kuat pada kohort >= 2 (42,31%, +5,29 poin) dan >= 3 (48,68%, +4,93 poin, AUC 0,6528), mencapai 52,78% pada >= 4 (+2,78 poin, AUC 0,6301; campuran 80% LGB + 20% NGB 52,56%), lalu menyusut menjadi +0,23 poin pada >= 5 karena hampir seluruh pasien di strata ekstrem tersebut memang berisiko tinggi.
+
+Tabel 56. Stratifikasi performa uji bebas kebocoran LightGBM + NGBoost lintas strata number_inpatient
+
+| Strata Kohort | n_test (Positif) | Prevalensi | Dummy F1 | LightGBM Terbaik | NGBoost Terbaik | Delta vs Dummy | AUC Terbaik |
+|---|---|---|---|---|---|---|---|
+| Seluruh Kohort (All) | 14.978 (1.731) | 11,56% | 20,72% | 32,23% (LGB_TwoStage_133) | 31,58% (NGB_B10) | +11,51 poin | 0,7021 |
+| inpatient >= 1 | 4.965 (878) | 17,68% | 30,05% | 36,58% (LGB_TwoStage_133) | 35,65% (NGB_B8) | +6,53 poin | 0,6733 |
+| inpatient >= 2 (Utama) | 2.206 (501) | 22,71% | 37,02% | 42,31% (LGB10_CleanB10) | 41,57% (NGB_Super) | +5,29 poin | 0,6532 |
+| inpatient >= 3 | 1.068 (299) | 28,00% | 43,75% | 48,68% (Blend10F_Ge4) | 47,41% (NGB_Tri) | +4,93 poin | 0,6528 |
+| inpatient >= 4 | 570 (190) | 33,33% | 50,00% | 52,78% (LGB10_Ge3Multi3) | 51,53% (NGB_Tri) | +2,78 poin | 0,6301 |
+| inpatient >= 5 | 298 (115) | 38,59% | 55,69% | 55,92% (LGB_TS_CW25) | 55,61% (NGB_B8) | +0,23 poin | 0,5904 |
 
 ## 12. Pembahasan
 
@@ -1065,7 +1089,7 @@ CV berbasis pasien, tuning hiperparameter, ablasi SVD, kalibrasi probabilitas, v
 
 ### 12.2 Jawaban rumusan masalah
 
-Tabel 56. Jawaban rumusan masalah
+Tabel 57. Jawaban rumusan masalah
 
 | Pertanyaan | Jawaban berdasarkan hasil |
 |---|---|
@@ -1083,7 +1107,7 @@ Untuk RQ3, ROS menambah recall pada threshold 0,5 tetapi juga meningkatkan false
 
 ### 12.4 Validitas internal, eksternal, dan konstruk
 
-Tabel 57. Ancaman validitas dan dampaknya terhadap klaim
+Tabel 58. Ancaman validitas dan dampaknya terhadap klaim
 
 | Aspek | Batas pada proyek | Dampak |
 |---|---|---|
@@ -1102,7 +1126,7 @@ Tidak dilakukan analisis koefisien asli, feature importance yang dipetakan kemba
 
 ### 12.6 Rencana percobaan lanjutan yang belum dilaksanakan
 
-Tabel 58. Usulan tindak lanjut dan cara menjaga evaluasi
+Tabel 59. Usulan tindak lanjut dan cara menjaga evaluasi
 
 | Usulan | Tujuan | Syarat rancangan |
 |---|---|---|
@@ -1118,7 +1142,7 @@ Daftar di atas merupakan rencana dan tidak diberi skor hasil seolah-olah sudah d
 
 Pembagian berikut mengikuti rencana kolaborasi kelompok. Peran merupakan pembagian tanggung jawab, bukan bukti bahwa setiap bagian sudah ditulis atau ditinjau sendiri oleh anggota yang disebut. Pemeriksaan akhir dan keputusan penyerahan tetap menjadi tanggung jawab kelompok.
 
-Tabel 59. Pembagian tanggung jawab kelompok
+Tabel 60. Pembagian tanggung jawab kelompok
 
 | Anggota dan NRP | Fokus tanggung jawab |
 |---|---|
@@ -1130,7 +1154,7 @@ Pembahasan, kesimpulan, referensi, konsistensi angka serta peninjauan format dik
 
 ### 13.1 Pemenuhan ketentuan Week 10 sampai UAS
 
-Tabel 60. Status keluaran tugas
+Tabel 61. Status keluaran tugas
 
 | Minggu / Tahap | Keluaran dan status |
 |---|---|
@@ -1146,7 +1170,7 @@ PDF pengumpulan Week 10-13 berada pada docs/laporan/ sebagai empat file terpisah
 
 ### 13.2 Pemeriksaan bersama sebelum penyerahan
 
-Tabel 61. Hal yang perlu diperiksa kelompok pada naskah akhir
+Tabel 62. Hal yang perlu diperiksa kelompok pada naskah akhir
 
 | Bagian | Pemeriksaan isi |
 |---|---|
@@ -1165,7 +1189,7 @@ Pemeriksaan ini menjadi panduan peninjauan oleh anggota kelompok, bukan pernyata
 
 Suite lokal memuat 16 tes perilaku preprocessing, evaluasi, model kecil, dan revisi. Pemeriksaan meliputi pasien terpisah, preservasi kategori None, penolakan ID konflik, transformasi yang tidak belajar dari validasi, metrik biner, pemilihan threshold ketika skor seri, serta oversampling train saja. Tes sintetis tidak menggantikan eksekusi dataset penuh atau membuktikan kesimpulan ilmiah.
 
-Tabel 62. Bukti pemeriksaan
+Tabel 63. Bukti pemeriksaan
 
 | Pemeriksaan | Bukti atau lingkup |
 |---|---|
@@ -1177,7 +1201,7 @@ Tabel 62. Bukti pemeriksaan
 
 ### 14.2 Berkas implementasi dan keluaran
 
-Tabel 63. Berkas implementasi
+Tabel 64. Berkas implementasi
 
 | Lokasi | Isi |
 |---|---|
@@ -1192,7 +1216,7 @@ Tabel 63. Berkas implementasi
 
 Kode, dataset asli, laporan agregat dan generator PDF disimpan pada repository kelompok. Model joblib serta matriks hasil preprocessing tetap lokal dan dapat dibentuk ulang. Versi library training terkunci pada requirements.txt; dependensi PDF dipisahkan dari training.
 
-Tabel 64. Perintah reproduksi
+Tabel 65. Perintah reproduksi
 
 | Tahap | Perintah dari root repo |
 |---|---|
@@ -1209,7 +1233,7 @@ Bukti angka: results/preprocessing/preprocessing_summary.json; results/week-11/v
 
 ### 14.4 Lingkungan perangkat lunak yang tercatat
 
-Tabel 65. Dependensi training yang dikunci pada repository
+Tabel 66. Dependensi training yang dikunci pada repository
 
 | Paket | Versi |
 |---|---|
@@ -1232,7 +1256,7 @@ Artefak model joblib hanya dimuat dari hasil lokal yang dibuat pipeline sendiri.
 
 ### 14.5 Keterlacakan angka laporan dan sumber hasil
 
-Tabel 66. Sumber angka menurut lingkup analisis
+Tabel 67. Sumber angka menurut lingkup analisis
 
 | Sumber | Isi yang dirujuk laporan |
 |---|---|

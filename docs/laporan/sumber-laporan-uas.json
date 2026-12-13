@@ -1,5 +1,5 @@
 {
-  "pages": 62,
+  "pages": 64,
   "toc_pages": 2,
   "toc_entries": [
     {
@@ -359,111 +359,116 @@
     },
     {
       "level": 1,
-      "title": "11.3 Eksperimen lanjutan 78 hingga 133 fitur kausal dan Super-Ensemble lintas algoritma",
+      "title": "11.3 Eksperimen lanjutan 78 hingga 162 fitur kausal (Batch 5–12) dan optimasi puncak LightGBM + NGBoost",
       "page": 47
+    },
+    {
+      "level": 1,
+      "title": "11.4 Analisis stratifikasi risiko klinis lintas strata rawat inap (All hingga >= 5)",
+      "page": 50
     },
     {
       "level": 0,
       "title": "12. Pembahasan",
-      "page": 49
+      "page": 51
     },
     {
       "level": 1,
       "title": "12.1 Keterbatasan dan tindak lanjut",
-      "page": 49
+      "page": 51
     },
     {
       "level": 1,
       "title": "12.2 Jawaban rumusan masalah",
-      "page": 49
+      "page": 51
     },
     {
       "level": 1,
       "title": "12.3 Sintesis hasil menurut tiga rumusan masalah",
-      "page": 50
+      "page": 52
     },
     {
       "level": 1,
       "title": "12.4 Validitas internal, eksternal, dan konstruk",
-      "page": 50
+      "page": 52
     },
     {
       "level": 1,
       "title": "12.5 Interpretasi fitur, demografi, dan etika pelaporan",
-      "page": 51
+      "page": 53
     },
     {
       "level": 1,
       "title": "12.6 Rencana percobaan lanjutan yang belum dilaksanakan",
-      "page": 51
-    },
-    {
-      "level": 0,
-      "title": "13. Pembagian tugas dan status pekerjaan",
-      "page": 52
-    },
-    {
-      "level": 1,
-      "title": "13.1 Pemenuhan ketentuan Week 10 sampai UAS",
-      "page": 52
-    },
-    {
-      "level": 1,
-      "title": "13.2 Pemeriksaan bersama sebelum penyerahan",
       "page": 53
     },
     {
       "level": 0,
-      "title": "14. Pengujian dan reproduksi",
+      "title": "13. Pembagian tugas dan status pekerjaan",
       "page": 54
+    },
+    {
+      "level": 1,
+      "title": "13.1 Pemenuhan ketentuan Week 10 sampai UAS",
+      "page": 54
+    },
+    {
+      "level": 1,
+      "title": "13.2 Pemeriksaan bersama sebelum penyerahan",
+      "page": 55
+    },
+    {
+      "level": 0,
+      "title": "14. Pengujian dan reproduksi",
+      "page": 56
     },
     {
       "level": 1,
       "title": "14.1 Bukti pemeriksaan",
-      "page": 54
+      "page": 56
     },
     {
       "level": 1,
       "title": "14.2 Berkas implementasi dan keluaran",
-      "page": 54
+      "page": 56
     },
     {
       "level": 1,
       "title": "14.3 Cara menjalankan kembali",
-      "page": 54
+      "page": 56
     },
     {
       "level": 1,
       "title": "14.4 Lingkungan perangkat lunak yang tercatat",
-      "page": 55
+      "page": 57
     },
     {
       "level": 1,
       "title": "14.5 Keterlacakan angka laporan dan sumber hasil",
-      "page": 56
+      "page": 58
     },
     {
       "level": 1,
       "title": "14.6 Urutan reproduksi yang menjaga hasil historis",
-      "page": 56
+      "page": 58
     },
     {
       "level": 0,
       "title": "15. Kesimpulan",
-      "page": 57
+      "page": 59
     },
     {
       "level": 1,
       "title": "15.1 Rekomendasi berdasarkan bukti sementara",
-      "page": 57
+      "page": 59
     },
     {
       "level": 0,
       "title": "16. Daftar pustaka",
-      "page": 59
+      "page": 61
     }
   ],
-  "tables": 66,
+  "tables": 67,
   "figures": 9,
   "scope": "Laporan UAS lengkap Data Mining Kelompok 1 (Week 10-13 + optimasi lanjutan LightGBM & NGBoost hingga kohort >=2 v1-v4).",
   "hash_method": "SHA-256 of UTF-8 text with universal newline normalization",

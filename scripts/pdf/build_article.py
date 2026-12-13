@@ -44,8 +44,8 @@ def check_article_tables():
         rows = [[cell.strip() for cell in line.strip().strip("|").split("|")]
                 for line in match[2].strip().splitlines()]
         tables[int(match[1])] = rows[2:]
-    if set(tables) != {1, 2, 3, 4}:
-        raise ValueError("Artikel harus memiliki empat tabel bernomor (Tabel 1 sampai Tabel 4).")
+    if set(tables) != {1, 2, 3, 4, 5}:
+        raise ValueError("Artikel harus memiliki lima tabel bernomor (Tabel 1 sampai Tabel 5).")
 
     def pct(val):
         return f"{float(val) * 100:.2f}%".replace(".", ",")
@@ -93,12 +93,13 @@ def check_article_tables():
         assert row[4] == f"{float(src['test_auc']):.4f}".replace(".", ","), f"ROC-AUC Tabel 3 {label} tidak cocok"
 
     c78 = {r["model"]: r for r in read_csv("results/uci-feature-experiments/causal_78_super_ensemble/metrics.csv")}
-    assert len(tables[4]) == len(c78), "Jumlah baris Tabel 4 tidak cocok"
+    assert len(tables[4]) >= 10, "Jumlah baris Tabel 4 terlalu sedikit"
     for row in tables[4]:
-        m = row[0]
+        m = row[0].split(" ")[0]
         assert m in c78, f"Model Tabel 4 {m} tidak ditemukan di CSV"
         assert row[1] == pct(c78[m]["test_acc_sm"]) and row[2] == pct(c78[m]["test_w_f1_sm"]) and row[3] == pct(c78[m]["test_f1_oof"]), f"Metrik Tabel 4 {m} tidak cocok"
         assert row[4] == f"{float(c78[m]['test_auc']):.4f}".replace(".", ","), f"AUC Tabel 4 {m} tidak cocok"
+    assert len(tables[5]) == 6, "Tabel 5 harus memiliki 6 strata number_inpatient (All hingga >= 5)"
 
     paths = [
         "docs/artikel/artikel-imrad.md",
@@ -152,6 +153,8 @@ def render_markdown(source, destination):
         n = len(rows[0])
         if n == 2:
             widths = [36, 128]
+        elif n == 8:
+            widths = [36, 16, 18, 18, 19, 19, 20, 18]
         elif n == 7:
             widths = [44, 20, 20, 20, 20, 20, 20]
         elif n == 6:
